@@ -47,18 +47,18 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Five requests, which rules | [`D1_1_five_requests.ipynb`](labs/D1_1_five_requests.ipynb) |
-| 1.2 | Day 1 · Session 2 | Cut the extract | [`D1_2_cut_extract.ipynb`](labs/D1_2_cut_extract.ipynb) |
-| 1.3 | Day 1 · Session 3 | Classify and control | [`D1_3_classify_control.ipynb`](labs/D1_3_classify_control.ipynb) |
-| 1.4 | Day 1 · Session 4 | The Observatory's request | [`D1_4_sharing_request.ipynb`](labs/D1_4_sharing_request.ipynb) |
-| 2.1 | Day 2 · Session 1 | Suppress, then attack | [`D2_1_small_cells.ipynb`](labs/D2_1_small_cells.ipynb) |
-| 2.2 | Day 2 · Session 2 | Four entry points | [`D2_2_bias_entry_points.ipynb`](labs/D2_2_bias_entry_points.ipynb) |
-| 2.3 | Day 2 · Session 3 | Rates with intervals | [`D2_3_group_rates.ipynb`](labs/D2_3_group_rates.ipynb) |
-| 2.4 | Day 2 · Session 4 | Two gaps, two names | [`D2_4_name_the_bias.ipynb`](labs/D2_4_name_the_bias.ipynb) |
-| 3.1 | Day 3 · Session 1 | Datasheet and log | [`D3_1_datasheet_log.ipynb`](labs/D3_1_datasheet_log.ipynb) |
-| 3.2 | Day 3 · Session 2 | Scope in six minutes | [`D3_2_scoping_roleplay.ipynb`](labs/D3_2_scoping_roleplay.ipynb) |
-| 3.3 | Day 3 · Session 3 | The risk list | [`D3_3_pushback_roleplay.ipynb`](labs/D3_3_pushback_roleplay.ipynb) |
-| 3.4 | Day 3 · Session 4 | Three sentences and the capstone case | [`D3_4_limits_statement.ipynb`](labs/D3_4_limits_statement.ipynb) |
+| 1.1 | Day 1 · Session 1 | Five requests, which rules | [`D1_1_five_requests.ipynb`](labs/D1_1_five_requests.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_1_five_requests.ipynb) |
+| 1.2 | Day 1 · Session 2 | Cut the extract | [`D1_2_cut_extract.ipynb`](labs/D1_2_cut_extract.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_2_cut_extract.ipynb) |
+| 1.3 | Day 1 · Session 3 | Classify and control | [`D1_3_classify_control.ipynb`](labs/D1_3_classify_control.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_3_classify_control.ipynb) |
+| 1.4 | Day 1 · Session 4 | The Observatory's request | [`D1_4_sharing_request.ipynb`](labs/D1_4_sharing_request.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_4_sharing_request.ipynb) |
+| 2.1 | Day 2 · Session 1 | Suppress, then attack | [`D2_1_small_cells.ipynb`](labs/D2_1_small_cells.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_1_small_cells.ipynb) |
+| 2.2 | Day 2 · Session 2 | Four entry points | [`D2_2_bias_entry_points.ipynb`](labs/D2_2_bias_entry_points.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_2_bias_entry_points.ipynb) |
+| 2.3 | Day 2 · Session 3 | Rates with intervals | [`D2_3_group_rates.ipynb`](labs/D2_3_group_rates.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_3_group_rates.ipynb) |
+| 2.4 | Day 2 · Session 4 | Two gaps, two names | [`D2_4_name_the_bias.ipynb`](labs/D2_4_name_the_bias.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_4_name_the_bias.ipynb) |
+| 3.1 | Day 3 · Session 1 | Datasheet and log | [`D3_1_datasheet_log.ipynb`](labs/D3_1_datasheet_log.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_1_datasheet_log.ipynb) |
+| 3.2 | Day 3 · Session 2 | Scope in six minutes | [`D3_2_scoping_roleplay.ipynb`](labs/D3_2_scoping_roleplay.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_2_scoping_roleplay.ipynb) |
+| 3.3 | Day 3 · Session 3 | The risk list | [`D3_3_pushback_roleplay.ipynb`](labs/D3_3_pushback_roleplay.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_3_pushback_roleplay.ipynb) |
+| 3.4 | Day 3 · Session 4 | Three sentences and the capstone case | [`D3_4_limits_statement.ipynb`](labs/D3_4_limits_statement.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_4_limits_statement.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
