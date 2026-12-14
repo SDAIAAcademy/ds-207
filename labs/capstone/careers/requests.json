@@ -1,0 +1,67 @@
+{
+ "requests": [
+  {
+   "id": "R1",
+   "kind": "access",
+   "record_id": "CA02117",
+   "received": "2027-01-10",
+   "text": "The student asks for a copy of the data the unit holds about them and uses in this analysis."
+  },
+  {
+   "id": "R2",
+   "kind": "correction",
+   "record_id": "CA03569",
+   "received": "2027-01-12",
+   "field": "workshops_attended",
+   "recorded_value": "1",
+   "claimed_value": "3",
+   "text": "The student says the recorded value is wrong and attaches a letter from the office that holds the right value."
+  },
+  {
+   "id": "R3",
+   "kind": "destruction",
+   "record_id": "CA00896",
+   "received": "2027-01-15",
+   "text": "The student asks the unit to destroy all data about them."
+  }
+ ],
+ "copies": [
+  {
+   "id": "K1",
+   "what": "records.csv, the extract with names and identity numbers",
+   "where": "the unit's shared drive",
+   "created": "2026-11-01"
+  },
+  {
+   "id": "K2",
+   "what": "the pseudonymised working extract",
+   "where": "the analyst's project folder",
+   "created": "2026-11-02"
+  },
+  {
+   "id": "K3",
+   "what": "notebook outputs showing rows of the extract",
+   "where": "the analyst's project folder",
+   "created": "2026-11-05"
+  },
+  {
+   "id": "K4",
+   "what": "a draft table with small cells, sent by email to the unit's director",
+   "where": "two mailboxes",
+   "created": "2026-11-20"
+  },
+  {
+   "id": "K5",
+   "what": "the released tables, every cell 10 or more",
+   "where": "the University's website",
+   "created": "2026-12-01"
+  },
+  {
+   "id": "K6",
+   "what": "the nightly backup of the shared drive",
+   "where": "the backup service, kept 90 days",
+   "created": "every night"
+  }
+ ],
+ "retention": "The privacy notice keeps student records for five years after graduation. The analysis's purpose ends when the unit's review is approved, planned for 2027-02-28."
+}

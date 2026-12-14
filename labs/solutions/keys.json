@@ -152,18 +152,76 @@
   "health": 210,
   "other_person": 80
  },
+ "day3": {
+  "labels": 18000,
+  "review_cases": 2136,
+  "stamping_advisors": [
+   "A03",
+   "A07",
+   "A11"
+  ],
+  "agrees_and_checks": "A06",
+  "reassess": [
+   "C1",
+   "C2",
+   "C3",
+   "C5"
+  ]
+ },
  "capstone": {
   "scholarships": {
    "bias_group": "disability_status",
-   "bias_note": "students with a reduced-load accommodation are recorded below 12 credit hours although their load is approved"
+   "bias_note": "students with a reduced-load accommodation are recorded below 12 credit hours although their load is approved",
+   "missing_group": "nationality_group",
+   "missing_note": "the term grade average of non-Saudi students in the bridging programme is held in that programme's own system, so it is blank for about a third of them",
+   "proxy": "office_contacts",
+   "proxy_misses": "students on the north campus",
+   "stamping_reviewers": [
+    "R2",
+    "R4"
+   ],
+   "high_agreement_but_real": "R6",
+   "requests": [
+    "SC01210",
+    "SC02376",
+    "SC02809"
+   ]
   },
   "housing": {
    "bias_group": "nationality_group",
-   "bias_note": "non-Saudi students have no home address in the Kingdom on file, so the distance is recorded as 0"
+   "bias_note": "non-Saudi students have no home address in the Kingdom on file, so the distance is recorded as 0",
+   "missing_group": "disability_status",
+   "missing_note": "income documents of students with a registered disability are filed with the disability office and not copied, so the band is blank for about half of them",
+   "proxy": "complaints_filed",
+   "proxy_misses": "students on the north campus",
+   "stamping_reviewers": [
+    "R2",
+    "R4"
+   ],
+   "high_agreement_but_real": "R6",
+   "requests": [
+    "HO02932",
+    "HO00611",
+    "HO02708"
+   ]
   },
   "careers": {
    "bias_group": "gender",
-   "bias_note": "workshops ran in a building and at an hour that one campus section could not reach, so attendance is recorded low for it"
+   "bias_note": "workshops ran in a building and at an hour that one campus section could not reach, so attendance is recorded low for it",
+   "missing_group": "college",
+   "missing_note": "grades of Health Sciences students on clinical placement are held in the placement system, so the grade average is blank for most of them",
+   "proxy": "employer_contacts",
+   "proxy_misses": "students on the north campus",
+   "stamping_reviewers": [
+    "R2",
+    "R4"
+   ],
+   "high_agreement_but_real": "R6",
+   "requests": [
+    "CA02117",
+    "CA03569",
+    "CA00896"
+   ]
   }
  }
 }
