@@ -50,15 +50,23 @@ REFS = {
         "lab24_candidates": "cand", "lab24_designs": "design", "lab24_check_a": "check_a",
         "lab24_check_b": "{' | '.join(k): v for k, v in check_b.items()}", "lab24_conclusions": "concl",
     },
-    "D3_1_datasheet_log": {
-        "lab31_datasheet": "sheet", "lab31_entries": "added", "lab31_release": "release",
+    "D3_1_proxy_target": {
+        "lab31_labels": "base", "lab31_cross": "xt", "lab31_misses": "{g: t.to_dict('records') for g, t in miss.items()}",
+        "lab31_lists": "{s: t.to_dict('records') for s, t in lists.items()}", "lab31_overall": "overall",
+        "lab31_recommendation": "rec",
     },
-    "D3_2_scoping_roleplay": {"lab32_note": "note"},
-    "D3_3_pushback_roleplay": {
-        "lab33_chosen": "chosen", "lab33_a1": "a1.drop(columns='advisors_of_12').to_dict('index')", "lab33_record": "record",
+    "D3_2_feedback_loop": {
+        "lab32_term_one": "t1.to_dict('index')", "lab32_loop": "loop.to_dict('records')", "lab32_track": "tr.to_dict('records')",
+        "lab32_lottery": "lot.astype(object).where(lot.notna(), None).to_dict('records')", "lab32_cost": "cost",
     },
-    "D3_4_limits_statement": {
-        "lab34_limits": "limits", "lab34_statement": "{'text': statement}", "lab34_blocks": "blocks",
+    "D3_3_review_log": {
+        "lab33_setup": "st", "lab33_advisors": "adv.to_dict('index')",
+        "lab33_timing": "tm.astype(object).where(tm.notna(), None).to_dict('index')",
+        "lab33_seeded": "sc.to_dict('index')", "lab33_verdict": "verdict", "lab33_changes": "ch",
+    },
+    "D3_4_impact_assessment": {
+        "lab34_triggers": "trig", "lab34_elements": "el", "lab34_rated": "rated", "lab34_residual": "res",
+        "lab34_reassess": "again", "lab34_capstone": "cap",
     },
 }
 

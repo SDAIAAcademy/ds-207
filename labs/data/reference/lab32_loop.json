@@ -1,0 +1,50 @@
+[
+ {
+  "term": 1,
+  "group": "mark recorded",
+  "contacts": 1996,
+  "confirmed": 1180
+ },
+ {
+  "term": 1,
+  "group": "no midterm mark",
+  "contacts": 44,
+  "confirmed": 29
+ },
+ {
+  "term": 2,
+  "group": "mark recorded",
+  "contacts": 1991,
+  "confirmed": 1177
+ },
+ {
+  "term": 2,
+  "group": "no midterm mark",
+  "contacts": 49,
+  "confirmed": 32
+ },
+ {
+  "term": 3,
+  "group": "mark recorded",
+  "contacts": 1986,
+  "confirmed": 1174
+ },
+ {
+  "term": 3,
+  "group": "no midterm mark",
+  "contacts": 54,
+  "confirmed": 36
+ },
+ {
+  "term": 4,
+  "group": "mark recorded",
+  "contacts": 1979,
+  "confirmed": 1170
+ },
+ {
+  "term": 4,
+  "group": "no midterm mark",
+  "contacts": 61,
+  "confirmed": 40
+ }
+]

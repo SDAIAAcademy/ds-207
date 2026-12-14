@@ -1,0 +1,118 @@
+{
+ "name": "The planned referral model",
+ "purpose": "Rank this term's students by their chance of ending the term struggling, so that the unit's 2,040 advisor contacts go to the students most likely to need them.",
+ "legal_basis": "The University's duty to teach, assess and support its students, which the privacy notice names; not consent.",
+ "processing": "Each term, a model trained on the three previous terms scores every enrolled student. The 2,040 highest scores form the list. An advisor reviews each case on the list before contacting the student.",
+ "data": [
+  {
+   "field": "college, level, admission route",
+   "source": "student registry",
+   "sensitive": false
+  },
+  {
+   "field": "midterm marks",
+   "source": "student registry and the bridging programme's own system",
+   "sensitive": false
+  },
+  {
+   "field": "attendance rate",
+   "source": "attendance card system",
+   "sensitive": false
+  },
+  {
+   "field": "weekly logins",
+   "source": "learning platform",
+   "sensitive": false
+  },
+  {
+   "field": "registered disability and remote accommodation",
+   "source": "disability office",
+   "sensitive": true
+  },
+  {
+   "field": "term outcome (the label)",
+   "source": "student registry",
+   "sensitive": false
+  }
+ ],
+ "recipients": [
+  "advisors, each for their own students' cases",
+  "the unit's director, in aggregate only",
+  "a vendor that trains the model and hosts it in the Kingdom, as a processor under contract"
+ ],
+ "scale": "About 18,000 students, scored again every term.",
+ "data_subjects": "Enrolled students; all are adults.",
+ "geography": "Processed in the Kingdom; the vendor's service is hosted in the Kingdom.",
+ "automated_decision": "No decision is made by the model alone: an advisor reviews every case before contact.",
+ "new_technology": true,
+ "candidate_impacts": [
+  {
+   "id": "I1",
+   "impact": "A struggling student who works or studies remotely is ranked low and not contacted, fails the term and may lose a stipend.",
+   "kind": "financial and material"
+  },
+  {
+   "id": "I2",
+   "impact": "Disability status reaches advisors who do not need it, through worklists that show the model's inputs.",
+   "kind": "psychological and social"
+  },
+  {
+   "id": "I3",
+   "impact": "A student who is fine is labelled 'at risk' in a system, and the label follows the student into later terms.",
+   "kind": "psychological and social"
+  },
+  {
+   "id": "I4",
+   "impact": "Advisors contact students on the model's word alone, so its errors reach students without a real review.",
+   "kind": "psychological"
+  }
+ ],
+ "candidate_measures": [
+  {
+   "id": "M1",
+   "measure": "Train on the term outcome, not on support-centre visits, and check how many struggling students the list reaches in each group every term.",
+   "for": "I1"
+  },
+  {
+   "id": "M2",
+   "measure": "Worklists show the reason for each case, never the disability fields; only the disability office sees them.",
+   "for": "I2"
+  },
+  {
+   "id": "M3",
+   "measure": "The flag is deleted at the end of the term, and the student is told 'offered support', not 'at risk'.",
+   "for": "I3"
+  },
+  {
+   "id": "M4",
+   "measure": "Advisors look at the case before the score, seeded cases run every term, and a reason is recorded for every decision.",
+   "for": "I4"
+  }
+ ],
+ "candidate_changes": [
+  {
+   "id": "C1",
+   "change": "Add the counselling register as a source of the model's inputs."
+  },
+  {
+   "id": "C2",
+   "change": "Move the model to the vendor's service hosted outside the Kingdom."
+  },
+  {
+   "id": "C3",
+   "change": "Send the list straight to an automated text message, without the advisors' review."
+  },
+  {
+   "id": "C4",
+   "change": "Retrain on next term's records with the same fields, label and sources."
+  },
+  {
+   "id": "C5",
+   "change": "Use the list to decide which scholarships are renewed."
+  },
+  {
+   "id": "C6",
+   "change": "Change the colours of the unit's dashboard."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "score_visits": [
+  {
+   "works_15h": "no",
+   "struggled": 1789,
+   "reached": 1133,
+   "reach_rate": 0.6333147009502516
+  },
+  {
+   "works_15h": "yes",
+   "struggled": 402,
+   "reached": 71,
+   "reach_rate": 0.17661691542288557
+  }
+ ],
+ "score_outcome": [
+  {
+   "works_15h": "no",
+   "struggled": 1789,
+   "reached": 1040,
+   "reach_rate": 0.5813303521520402
+  },
+  {
+   "works_15h": "yes",
+   "struggled": 402,
+   "reached": 227,
+   "reach_rate": 0.5646766169154229
+  }
+ ]
+}

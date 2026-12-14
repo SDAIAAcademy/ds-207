@@ -1,0 +1,82 @@
+[
+ {
+  "term": 1,
+  "group": "mark recorded",
+  "contacts": 1996,
+  "confirmed": 1180,
+  "lottery_found": 0,
+  "estimate": null,
+  "low": null,
+  "high": null
+ },
+ {
+  "term": 1,
+  "group": "no midterm mark",
+  "contacts": 44,
+  "confirmed": 29,
+  "lottery_found": 0,
+  "estimate": null,
+  "low": null,
+  "high": null
+ },
+ {
+  "term": 2,
+  "group": "mark recorded",
+  "contacts": 1943,
+  "confirmed": 1119,
+  "lottery_found": 7,
+  "estimate": 0.14,
+  "low": 0.0695083338917044,
+  "high": 0.2618619382368978
+ },
+ {
+  "term": 2,
+  "group": "no midterm mark",
+  "contacts": 97,
+  "confirmed": 31,
+  "lottery_found": 6,
+  "estimate": 0.12,
+  "low": 0.056176001181193605,
+  "high": 0.23804817495455316
+ },
+ {
+  "term": 3,
+  "group": "mark recorded",
+  "contacts": 1874,
+  "confirmed": 1078,
+  "lottery_found": 4,
+  "estimate": 0.11,
+  "low": 0.06254196329419368,
+  "high": 0.18631296574562342
+ },
+ {
+  "term": 3,
+  "group": "no midterm mark",
+  "contacts": 166,
+  "confirmed": 76,
+  "lottery_found": 6,
+  "estimate": 0.12,
+  "low": 0.06999406407369686,
+  "high": 0.19812099499074032
+ },
+ {
+  "term": 4,
+  "group": "mark recorded",
+  "contacts": 1845,
+  "confirmed": 1061,
+  "lottery_found": 5,
+  "estimate": 0.10666666666666667,
+  "low": 0.06673036940555403,
+  "high": 0.16624622313281529
+ },
+ {
+  "term": 4,
+  "group": "no midterm mark",
+  "contacts": 195,
+  "confirmed": 96,
+  "lottery_found": 6,
+  "estimate": 0.12,
+  "low": 0.07726903060948648,
+  "high": 0.18170835540215846
+ }
+]
