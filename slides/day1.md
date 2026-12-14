@@ -197,7 +197,7 @@ Lab 1.1 · 25 min
 
 Map five requests to the PDPL principles they engage, and write the note that says so for one of them.
 
-[D1_1_five_requests.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D1_1_five_requests.ipynb)
+[D1_1_five_requests.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_1_five_requests.ipynb)
 
 - [ ] Read the five requests and the privacy notice (4 min)
 - [ ] Name the kind of processing each request is (5 min)
@@ -317,7 +317,7 @@ Lab 1.2 · 25 min
 
 Cut an extract to the fields the purpose needs, recording why, and find the identifiers hiding in free text.
 
-[D1_2_cut_extract.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D1_2_cut_extract.ipynb)
+[D1_2_cut_extract.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_2_cut_extract.ipynb)
 
 - [ ] Read the purpose and the 30 columns of the registry (3 min)
 - [ ] Decide keep, coarsen or drop for each field, with a reason (8 min)
@@ -435,7 +435,7 @@ Lab 1.3 · 25 min
 
 Classify four datasets and three outputs and name each control.
 
-[D1_3_classify_control.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D1_3_classify_control.ipynb)
+[D1_3_classify_control.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_3_classify_control.ipynb)
 
 - [ ] Run the impact questions on the four datasets (7 min)
 - [ ] Classify the three outputs (6 min)
@@ -561,7 +561,7 @@ Lab 1.4 · 25 min
 
 Assess a partner's sharing request and draft the approval conditions.
 
-[D1_4_sharing_request.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D1_4_sharing_request.ipynb)
+[D1_4_sharing_request.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_4_sharing_request.ipynb)
 
 - [ ] Read the request and name the parties and the route (4 min)
 - [ ] Assess it against the three tests (6 min)

@@ -213,7 +213,7 @@ Lab 1.1 · 25 min
 
 Map five requests to the PDPL principles they engage, and write the note that says so for one of them.
 
-[D1_1_five_requests.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D1_1_five_requests.ipynb)
+[D1_1_five_requests.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_1_five_requests.ipynb)
 
 - [ ] Read the five requests and the privacy notice (4 min)
 - [ ] Name the kind of processing each request is (5 min)
@@ -333,7 +333,7 @@ Lab 1.2 · 25 min
 
 Cut an extract to the fields the purpose needs, recording why, and find the identifiers hiding in free text.
 
-[D1_2_cut_extract.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D1_2_cut_extract.ipynb)
+[D1_2_cut_extract.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_2_cut_extract.ipynb)
 
 - [ ] Read the purpose and the 30 columns of the registry (3 min)
 - [ ] Decide keep, coarsen or drop for each field, with a reason (8 min)
@@ -451,7 +451,7 @@ Lab 1.3 · 25 min
 
 Classify four datasets and three outputs and name each control.
 
-[D1_3_classify_control.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D1_3_classify_control.ipynb)
+[D1_3_classify_control.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_3_classify_control.ipynb)
 
 - [ ] Run the impact questions on the four datasets (7 min)
 - [ ] Classify the three outputs (6 min)
@@ -577,7 +577,7 @@ Lab 1.4 · 25 min
 
 Assess a partner's sharing request and draft the approval conditions.
 
-[D1_4_sharing_request.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D1_4_sharing_request.ipynb)
+[D1_4_sharing_request.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_4_sharing_request.ipynb)
 
 - [ ] Read the request and name the parties and the route (4 min)
 - [ ] Assess it against the three tests (6 min)
@@ -790,7 +790,7 @@ Lab 2.1 · 25 min
 
 Apply a threshold rule and test for singling out by differencing.
 
-[D2_1_small_cells.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D2_1_small_cells.ipynb)
+[D2_1_small_cells.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_1_small_cells.ipynb)
 
 - [ ] Count the cells under the threshold in three draft tables (4 min)
 - [ ] Suppress them and log each cell with its reason (6 min)
@@ -905,7 +905,7 @@ Lab 2.2 · 25 min
 
 Mark four points where bias can enter the referral data, and measure two of them.
 
-[D2_2_bias_entry_points.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D2_2_bias_entry_points.ipynb)
+[D2_2_bias_entry_points.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_2_bias_entry_points.ipynb)
 
 - [ ] Trace Awn's data from the event to the referral (5 min)
 - [ ] Mark four points where bias can enter (8 min)
@@ -1039,7 +1039,7 @@ Lab 2.3 · 25 min
 
 Compare referral and error rates by group with intervals.
 
-[D2_3_group_rates.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D2_3_group_rates.ipynb)
+[D2_3_group_rates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_3_group_rates.ipynb)
 
 - [ ] Build the four outcome counts by group (5 min)
 - [ ] Compute the three rates with Wilson intervals (8 min)
@@ -1157,7 +1157,7 @@ Lab 2.4 · 25 min
 
 Match two observed gaps to bias types in the national guide and run the check that separates them.
 
-[D2_4_name_the_bias.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D2_4_name_the_bias.ipynb)
+[D2_4_name_the_bias.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_4_name_the_bias.ipynb)
 
 - [ ] Read the two gaps and their intervals (3 min)
 - [ ] Pick two candidate bias types for each gap (6 min)
@@ -1343,7 +1343,7 @@ Lab 3.1 · 25 min
 
 Fill a datasheet and log three decisions with their approver, then let a peer audit them.
 
-[D3_1_datasheet_log.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D3_1_datasheet_log.ipynb)
+[D3_1_datasheet_log.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_1_datasheet_log.ipynb)
 
 - [ ] Fill the datasheet from the data and the notice (8 min)
 - [ ] Log three decisions with reason, date and approver (6 min)
@@ -1463,7 +1463,7 @@ Lab 3.2 · 25 min
 
 Turn a vague request into a question in a timed role-play, in threes, and write the scope note.
 
-[D3_2_scoping_roleplay.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D3_2_scoping_roleplay.ipynb)
+[D3_2_scoping_roleplay.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_2_scoping_roleplay.ipynb)
 
 - [ ] Read the brief and your role card (3 min)
 - [ ] Round 1: analyst, sponsor, observer (6 min)
@@ -1579,7 +1579,7 @@ Lab 3.3 · 25 min
 
 Role-play a request for a risk list and agree a lawful alternative.
 
-[D3_3_pushback_roleplay.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D3_3_pushback_roleplay.ipynb)
+[D3_3_pushback_roleplay.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_3_pushback_roleplay.ipynb)
 
 - [ ] Read the request and prepare two alternatives (5 min)
 - [ ] Round 1: analyst, sponsor, observer (5 min)
@@ -1694,7 +1694,7 @@ Lab 3.4 · 25 min
 
 Write a three-sentence limits statement and choose the capstone case.
 
-[D3_4_limits_statement.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D3_4_limits_statement.ipynb)
+[D3_4_limits_statement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_4_limits_statement.ipynb)
 
 - [ ] Read the result and its interval (3 min)
 - [ ] List what the analysis cannot show (5 min)

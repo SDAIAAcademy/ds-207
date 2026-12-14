@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ds-207/slides/day1.md
   - Name the PDPL rules an analysis request engages, from lawful basis to transfer
   - Distinguish analysis inside the collection purpose from a new purpose, a disclosure and a transfer
   - Decide which requests go to the data protection officer before any data is touched
-  - [Lab 1.1: Five requests, which rules (25 min)](https://sdaiaacademy.github.io/ds-207/labs/D1_1_five_requests.ipynb)
+  - [Lab 1.1: Five requests, which rules (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_1_five_requests.ipynb)
 - **Session 2: Purpose, minimisation and secondary use**
   - Write a purpose precise enough to decide each field against
   - Cut an extract to the fields the purpose needs, keeping, coarsening or dropping each with a reason
   - Recognise a secondary use and name what the law and the national rules require before it starts
-  - [Lab 1.2: Cut the extract (25 min)](https://sdaiaacademy.github.io/ds-207/labs/D1_2_cut_extract.ipynb)
+  - [Lab 1.2: Cut the extract (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_2_cut_extract.ipynb)
 - **Session 3: Classifying data and outputs**
   - Classify a dataset or an output with the impact questions of the Data Classification Policy
   - Apply the highest-level rule to combined data and say when an aggregate can be Public
   - Name the control each level requires, including what may be entered into an AI tool
-  - [Lab 1.3: Classify and control (25 min)](https://sdaiaacademy.github.io/ds-207/labs/D1_3_classify_control.ipynb)
+  - [Lab 1.3: Classify and control (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_3_classify_control.ipynb)
 - **Session 4: Sharing requests**
   - Assess a sharing request against the tests of the Data Sharing Policy and the rules for secondary use
   - Choose the form of release: record level, pseudonymised or aggregate
   - Draft approval conditions under the policy's control headings and name who signs
-  - [Lab 1.4: The Observatory's request (25 min)](https://sdaiaacademy.github.io/ds-207/labs/D1_4_sharing_request.ipynb)
+  - [Lab 1.4: The Observatory's request (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_4_sharing_request.ipynb)
 
 ### Day 2: Fair and safe outputs
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ds-207/slides/day2.md
   - Explain how a small cell, a total or a second release singles out a student
   - Apply a threshold rule with complementary suppression and log each suppressed cell
   - Test a release for recovery by subtraction and by differencing before it leaves
-  - [Lab 2.1: Suppress, then attack (25 min)](https://sdaiaacademy.github.io/ds-207/labs/D2_1_small_cells.ipynb)
+  - [Lab 2.1: Suppress, then attack (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_1_small_cells.ipynb)
 - **Session 2: Where bias enters**
   - Trace a rule's data from the event to the decision and mark where bias can enter
   - Distinguish a recording problem, a coverage problem, a label problem and a use problem
   - Measure one entry point with data instead of arguing about it
-  - [Lab 2.2: Four entry points (25 min)](https://sdaiaacademy.github.io/ds-207/labs/D2_2_bias_entry_points.ipynb)
+  - [Lab 2.2: Four entry points (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_2_bias_entry_points.ipynb)
 - **Session 3: Comparing groups**
   - Compute referral, false-referral and missed-student rates by group
   - Report each rate and each difference with a confidence interval
   - Check whether a gap survives inside colleges before explaining it
-  - [Lab 2.3: Rates with intervals (25 min)](https://sdaiaacademy.github.io/ds-207/labs/D2_3_group_rates.ipynb)
+  - [Lab 2.3: Rates with intervals (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_3_group_rates.ipynb)
 - **Session 4: Naming the bias**
   - Match an observed gap to candidate bias types in the AI Bias Reference Guide
   - Design the check that separates two candidate causes
   - State what a fairness metric cannot settle and who decides the rest
-  - [Lab 2.4: Two gaps, two names (25 min)](https://sdaiaacademy.github.io/ds-207/labs/D2_4_name_the_bias.ipynb)
+  - [Lab 2.4: Two gaps, two names (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_4_name_the_bias.ipynb)
 
 ### Day 3: Professional conduct
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ds-207/slides/day3.md
   - Fill a datasheet that states what the data is, how it was collected and what it must not be used for
   - Keep an analysis log in which every decision has a reason, a date and an approver
   - Tie a release to a version so a result can be traced and rerun
-  - [Lab 3.1: Datasheet and log (25 min)](https://sdaiaacademy.github.io/ds-207/labs/D3_1_datasheet_log.ipynb)
+  - [Lab 3.1: Datasheet and log (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_1_datasheet_log.ipynb)
 - **Session 2: Scoping with a sponsor**
   - Ask the questions that turn a request into a decision, a population, a measure and a time frame
   - Agree success criteria and what is out of scope before any analysis starts
   - Record the agreement in a scope note the sponsor confirms
-  - [Lab 3.2: Scope in six minutes (25 min)](https://sdaiaacademy.github.io/ds-207/labs/D3_2_scoping_roleplay.ipynb)
+  - [Lab 3.2: Scope in six minutes (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_2_scoping_roleplay.ipynb)
 - **Session 3: Pushing back without obstructing**
   - Refuse an unsafe request by naming the harm and the rule, not by citing policy at the sponsor
   - Offer a lawful alternative that serves the sponsor's decision
   - Recognise when to escalate to the data protection officer and record the agreement
-  - [Lab 3.3: The risk list (25 min)](https://sdaiaacademy.github.io/ds-207/labs/D3_3_pushback_roleplay.ipynb)
+  - [Lab 3.3: The risk list (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_3_pushback_roleplay.ipynb)
 - **Session 4: Explaining limits**
   - State what an analysis cannot show, separately from how uncertain it is
   - Write a limits statement a non-specialist cannot misread
   - Choose the capstone engagement and list what its pack must contain
-  - [Lab 3.4: Three sentences and the capstone case (25 min)](https://sdaiaacademy.github.io/ds-207/labs/D3_4_limits_statement.ipynb)
+  - [Lab 3.4: Three sentences and the capstone case (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_4_limits_statement.ipynb)
 
 ### Capstone: Capstone: the responsible-practice pack
 
@@ -190,4 +190,4 @@ A responsible-practice pack for one of three synthetic engagements (sharing deci
 
 SDAIA Academy · Data Science Track · Responsible Data Practice and Conduct in Analytical Work
 
-Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit e7afff0
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 88e9b2b

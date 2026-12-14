@@ -171,7 +171,7 @@ Lab 3.1 · 25 min
 
 Fill a datasheet and log three decisions with their approver, then let a peer audit them.
 
-[D3_1_datasheet_log.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D3_1_datasheet_log.ipynb)
+[D3_1_datasheet_log.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_1_datasheet_log.ipynb)
 
 - [ ] Fill the datasheet from the data and the notice (8 min)
 - [ ] Log three decisions with reason, date and approver (6 min)
@@ -291,7 +291,7 @@ Lab 3.2 · 25 min
 
 Turn a vague request into a question in a timed role-play, in threes, and write the scope note.
 
-[D3_2_scoping_roleplay.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D3_2_scoping_roleplay.ipynb)
+[D3_2_scoping_roleplay.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_2_scoping_roleplay.ipynb)
 
 - [ ] Read the brief and your role card (3 min)
 - [ ] Round 1: analyst, sponsor, observer (6 min)
@@ -407,7 +407,7 @@ Lab 3.3 · 25 min
 
 Role-play a request for a risk list and agree a lawful alternative.
 
-[D3_3_pushback_roleplay.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D3_3_pushback_roleplay.ipynb)
+[D3_3_pushback_roleplay.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_3_pushback_roleplay.ipynb)
 
 - [ ] Read the request and prepare two alternatives (5 min)
 - [ ] Round 1: analyst, sponsor, observer (5 min)
@@ -522,7 +522,7 @@ Lab 3.4 · 25 min
 
 Write a three-sentence limits statement and choose the capstone case.
 
-[D3_4_limits_statement.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D3_4_limits_statement.ipynb)
+[D3_4_limits_statement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_4_limits_statement.ipynb)
 
 - [ ] Read the result and its interval (3 min)
 - [ ] List what the analysis cannot show (5 min)

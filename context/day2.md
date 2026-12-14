@@ -198,7 +198,7 @@ Lab 2.1 · 25 min
 
 Apply a threshold rule and test for singling out by differencing.
 
-[D2_1_small_cells.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D2_1_small_cells.ipynb)
+[D2_1_small_cells.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_1_small_cells.ipynb)
 
 - [ ] Count the cells under the threshold in three draft tables (4 min)
 - [ ] Suppress them and log each cell with its reason (6 min)
@@ -313,7 +313,7 @@ Lab 2.2 · 25 min
 
 Mark four points where bias can enter the referral data, and measure two of them.
 
-[D2_2_bias_entry_points.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D2_2_bias_entry_points.ipynb)
+[D2_2_bias_entry_points.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_2_bias_entry_points.ipynb)
 
 - [ ] Trace Awn's data from the event to the referral (5 min)
 - [ ] Mark four points where bias can enter (8 min)
@@ -447,7 +447,7 @@ Lab 2.3 · 25 min
 
 Compare referral and error rates by group with intervals.
 
-[D2_3_group_rates.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D2_3_group_rates.ipynb)
+[D2_3_group_rates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_3_group_rates.ipynb)
 
 - [ ] Build the four outcome counts by group (5 min)
 - [ ] Compute the three rates with Wilson intervals (8 min)
@@ -565,7 +565,7 @@ Lab 2.4 · 25 min
 
 Match two observed gaps to bias types in the national guide and run the check that separates them.
 
-[D2_4_name_the_bias.ipynb](https://sdaiaacademy.github.io/ds-207/labs/D2_4_name_the_bias.ipynb)
+[D2_4_name_the_bias.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_4_name_the_bias.ipynb)
 
 - [ ] Read the two gaps and their intervals (3 min)
 - [ ] Pick two candidate bias types for each gap (6 min)
