@@ -1,689 +1,689 @@
 pid,college,attendance_rate
-P000e0ef59c,Science,0.713
-P010499d109,Computing,0.639
-P012210cfcb,Health Sciences,0.747
-P01c94f87fe,Computing,0.659
-P01fe0aba06,Engineering,0.737
-P02069d5e42,Health Sciences,0.684
-P022e965ba0,Engineering,0.689
-P024878b4a4,Computing,0.684
-P029afdd479,Business,0.724
-P02bbe94bbd,Health Sciences,0.706
-P03079f6605,Arts and Humanities,0.719
-P030d9f875d,Health Sciences,0.717
-P03bccbe057,Arts and Humanities,0.602
-P0506b637d1,Computing,0.715
-P050aba9ea9,Arts and Humanities,0.716
-P0514540c83,Health Sciences,0.732
-P054243eb81,Health Sciences,0.717
-P0563c2cc52,Arts and Humanities,0.672
-P05b49b59a2,Arts and Humanities,0.734
-P05fb60b9f7,Health Sciences,0.703
-P0616f31917,Computing,0.674
-P066e50f4e3,Arts and Humanities,0.707
-P0673f321e4,Arts and Humanities,0.732
-P0680e461eb,Arts and Humanities,0.729
-P0688965512,Health Sciences,0.645
-P078b18c996,Business,0.566
-P07942eb65f,Business,0.716
-P07962d6fde,Arts and Humanities,0.731
-P086dbd6ed5,Business,0.630
-P0885bc2f86,Business,0.664
-P08f6defd11,Science,0.704
-P090c45e6bd,Health Sciences,0.668
-P09bdb41030,Health Sciences,0.646
-P0a5b433b6a,Engineering,0.737
-P0ac3777ca2,Arts and Humanities,0.723
-P0b0fa7cf70,Health Sciences,0.723
-P0b6586ec56,Business,0.643
-P0be7875be8,Health Sciences,0.729
-P0ce2a6bd31,Science,0.684
-P0decbf47ab,Health Sciences,0.709
-P0e27caf5d9,Business,0.731
-P0e49988664,Business,0.730
-P0f36d3c5b0,Computing,0.627
-P0f5767fae9,Computing,0.728
-P0f8349fa56,Health Sciences,0.737
-P0f89db7eac,Science,0.743
-P1044374ebe,Science,0.600
-P10cd178219,Computing,0.747
-P10ffb36932,Business,0.739
-P115ba2319a,Computing,0.742
-P11ae056d98,Health Sciences,0.714
-P11c3330634,Business,0.660
-P1285220dcb,Science,0.707
-P12e74f4dce,Health Sciences,0.682
-P130d4b806e,Health Sciences,0.708
-P140b5090db,Arts and Humanities,0.710
-P14790bba34,Health Sciences,0.718
-P14bff7895e,Health Sciences,0.679
-P150f99a872,Health Sciences,0.602
-P152de4bc2a,Health Sciences,0.717
-P15612e8801,Engineering,0.741
-P157f5c6005,Science,0.630
-P15d61be0a7,Computing,0.730
-P15f2c00d94,Computing,0.720
-P160c16d89c,Science,0.685
-P16aa269e72,Engineering,0.664
-P1732eb8bfa,Arts and Humanities,0.745
-P173f0fbb5d,Health Sciences,0.745
-P18055526be,Arts and Humanities,0.749
-P182f1d5832,Health Sciences,0.747
-P187298df62,Engineering,0.745
-P18753bf31b,Engineering,0.732
-P1960b7dd23,Science,0.729
-P1a3d4130e0,Computing,0.688
-P1a3f0c6bfd,Business,0.748
-P1a4cebb401,Business,0.737
-P1ad84dcf1a,Health Sciences,0.737
-P1b55df09b5,Arts and Humanities,0.740
-P1b5a20de01,Health Sciences,0.727
-P1c1576897f,Computing,0.731
-P1cfbb9585e,Computing,0.717
-P1d6a921d7b,Engineering,0.729
-P1db1194f0e,Engineering,0.617
-P1e122af339,Health Sciences,0.556
-P1e35c70976,Business,0.718
-P1ea4fc6f2c,Arts and Humanities,0.743
-P1f680d942d,Arts and Humanities,0.728
-P1fa7b2c716,Health Sciences,0.724
-P20df5d4c9b,Science,0.745
-P210b2aac91,Engineering,0.705
-P2217160feb,Arts and Humanities,0.749
-P22a4ab75bd,Health Sciences,0.734
-P22b187f180,Health Sciences,0.708
-P22efc825e6,Arts and Humanities,0.742
-P2305aa409e,Health Sciences,0.681
-P233e01ae80,Business,0.736
-P23adb21213,Arts and Humanities,0.748
-P2412b0f13f,Arts and Humanities,0.709
-P24212e88b0,Engineering,0.691
-P24409c7757,Business,0.668
-P244c08e883,Computing,0.719
-P25028f8c2e,Science,0.624
-P25be9777a6,Health Sciences,0.698
-P263c6424b0,Science,0.732
-P266a485187,Health Sciences,0.734
-P2677f05787,Health Sciences,0.651
-P26cd0ba062,Computing,0.644
-P26f5b1ecca,Health Sciences,0.731
-P27136cbfa8,Engineering,0.734
-P27140a7f41,Health Sciences,0.692
-P274f6b70a8,Arts and Humanities,0.703
-P27b105e549,Engineering,0.657
-P27d48f9577,Arts and Humanities,0.734
-P2894165cb2,Business,0.663
-P290e3bce6f,Engineering,0.656
-P29553014df,Business,0.685
-P2987265cd2,Health Sciences,0.697
-P29e24dcca9,Business,0.715
-P29f6f89ab5,Engineering,0.724
-P2a31277a1d,Arts and Humanities,0.675
-P2a6cc488ee,Science,0.733
-P2a7b02d8ec,Health Sciences,0.746
-P2a8517aefb,Arts and Humanities,0.705
-P2aa39de829,Arts and Humanities,0.737
-P2bb40b1ec8,Health Sciences,0.717
-P2bc23f6193,Health Sciences,0.731
-P2c05548d3e,Arts and Humanities,0.727
-P2c87d86ccd,Arts and Humanities,0.565
-P2ccee7d23c,Computing,0.693
-P2d782057c7,Health Sciences,0.706
-P2def2d34ad,Science,0.714
-P2e40524504,Arts and Humanities,0.700
-P2e5fdd8735,Science,0.733
-P2f05e09d7c,Engineering,0.720
-P2faf79ffa9,Health Sciences,0.682
-P2fd2687208,Computing,0.709
-P30bd384a7a,Business,0.610
-P30c9de66aa,Arts and Humanities,0.740
-P318c939fb5,Health Sciences,0.741
-P31af5f842b,Science,0.722
-P31fe3e6bdb,Health Sciences,0.733
-P327fdae542,Arts and Humanities,0.739
-P331469f945,Business,0.713
-P33531f4d4c,Engineering,0.737
-P345f487bf1,Business,0.604
-P35eeda50f6,Health Sciences,0.674
-P3667b3884a,Business,0.704
-P3723df159f,Arts and Humanities,0.706
-P3759eccbcf,Engineering,0.738
-P385d7fbc37,Engineering,0.722
-P394ebf0b97,Health Sciences,0.699
-P3a29a4b4ad,Science,0.682
-P3a2ca6bbe7,Engineering,0.718
-P3ac5a79e0f,Computing,0.748
-P3acc9c2d3f,Arts and Humanities,0.734
-P3b289e20ed,Engineering,0.713
-P3bb16f9a2e,Science,0.614
-P3bea3840d8,Science,0.673
-P3c163f5495,Health Sciences,0.709
-P3cb2b20a2f,Engineering,0.745
-P3ceb94e6ba,Science,0.663
-P3cf68ff27d,Science,0.683
-P3d4aced9d0,Engineering,0.633
-P3de132bee7,Health Sciences,0.749
-P3eeadc4289,Business,0.666
-P3f671f3809,Engineering,0.743
-P40235c63b1,Computing,0.723
-P405440416f,Business,0.710
-P40f555cd02,Health Sciences,0.724
-P41ab7b779f,Health Sciences,0.710
-P41f6e122da,Engineering,0.709
-P42193c10ef,Computing,0.718
-P4228e4eda6,Science,0.714
-P425a58eee4,Computing,0.614
-P431a9e4489,Science,0.739
-P43d3e5d936,Business,0.631
-P43dc82c1ae,Health Sciences,0.679
-P44fec41458,Business,0.744
-P45418c9300,Computing,0.714
-P460ccc05f8,Health Sciences,0.521
-P462881c97e,Science,0.732
-P46732d596c,Science,0.747
-P46b263fd65,Arts and Humanities,0.674
-P47062722b1,Business,0.705
-P4742dc070d,Business,0.637
-P484af4c3e2,Engineering,0.727
-P485bc7a6cc,Health Sciences,0.703
-P49126cc42c,Science,0.732
-P49ae5f2009,Science,0.721
-P4a2eed2b71,Arts and Humanities,0.707
-P4b43d2d492,Science,0.690
-P4bbf10114f,Computing,0.713
-P4be0dab826,Science,0.746
-P4c16fe84db,Health Sciences,0.705
-P4c3d06ac2c,Health Sciences,0.725
-P4c730c1f7e,Health Sciences,0.652
-P4c7f708a57,Business,0.675
-P4cad13d870,Computing,0.746
-P4cbd856b70,Science,0.693
-P4dab13218d,Business,0.658
-P4dd5401506,Health Sciences,0.701
-P4e30a593f3,Engineering,0.729
-P4e80b47bad,Health Sciences,0.743
-P4f03eafcae,Health Sciences,0.684
-P4f20facbab,Health Sciences,0.725
-P4f38caec1f,Science,0.710
-P4f7a2c2bfb,Science,0.722
-P4f7d1de291,Engineering,0.645
-P4f94f63f2d,Health Sciences,0.703
-P501f550cb7,Computing,0.725
-P5037d39f0d,Science,0.744
-P50df20f330,Computing,0.735
-P5102369ada,Arts and Humanities,0.740
-P5108fe08ea,Health Sciences,0.738
-P510e6bba23,Arts and Humanities,0.734
-P51e4d44f77,Science,0.742
-P51fbe78f2b,Health Sciences,0.712
-P51ff44aa41,Science,0.689
-P52ae3da6ef,Business,0.738
-P5368d1b1ff,Business,0.746
-P537e030767,Science,0.720
-P54ed317752,Computing,0.678
-P564d2cec98,Engineering,0.740
-P5721974b85,Science,0.701
-P585afb1aa2,Engineering,0.707
-P589d157cf1,Science,0.726
-P58c43468f5,Computing,0.741
-P58d6a8e8dc,Computing,0.552
-P58d6e5161c,Arts and Humanities,0.673
-P5978ef6a45,Business,0.655
-P5b165dccb7,Arts and Humanities,0.687
-P5bd196f2bb,Business,0.748
-P5bede4d72f,Engineering,0.618
-P5c98a8f3bd,Science,0.739
-P5c9daa4d8d,Engineering,0.742
-P5d441fe1ac,Engineering,0.575
-P5da29afd02,Health Sciences,0.698
-P5eafb5429f,Engineering,0.596
-P5ed4102dd9,Health Sciences,0.735
-P5fa3e1b473,Computing,0.720
-P5fe33788f6,Health Sciences,0.721
-P603b2d20b9,Engineering,0.749
-P604a61dc00,Science,0.678
-P6060145bcd,Engineering,0.658
-P60dafde7b3,Business,0.745
-P618a382ea7,Health Sciences,0.713
-P628a0c1e53,Business,0.694
-P62b48fab35,Engineering,0.690
-P636b0b0354,Computing,0.726
-P6383f4bf40,Engineering,0.741
-P638ae4999c,Business,0.671
-P63a17ed9d7,Engineering,0.710
-P63be88e22a,Science,0.649
-P63daa5aa4e,Computing,0.654
-P63eddcb476,Health Sciences,0.630
-P63eff34a6f,Arts and Humanities,0.714
-P648910bc83,Business,0.738
-P67750ff3dc,Arts and Humanities,0.651
-P680073ac4a,Health Sciences,0.724
-P683b8cff06,Arts and Humanities,0.733
-P68706f2998,Arts and Humanities,0.705
-P68747de2b0,Arts and Humanities,0.738
-P68b6e1f4c1,Health Sciences,0.740
-P6904f8ef58,Arts and Humanities,0.682
-P69141a1788,Health Sciences,0.641
-P69f1f8a4aa,Arts and Humanities,0.722
-P6a9cb35045,Business,0.733
-P6aa80244f0,Business,0.733
-P6b835d6095,Health Sciences,0.664
-P6c2bf6300d,Science,0.723
-P6c451b9758,Science,0.716
-P6d9f77324e,Health Sciences,0.693
-P6dd93bfa63,Health Sciences,0.737
-P6e5d73eb3d,Engineering,0.693
-P6edc79e060,Engineering,0.702
-P6f60647fd8,Business,0.721
-P7062866bbc,Computing,0.679
-P709910ed91,Business,0.734
-P70f4cd7544,Business,0.614
-P7178a11f9d,Engineering,0.708
-P717a6af501,Health Sciences,0.734
-P71980297f6,Arts and Humanities,0.744
-P71bd2d12e2,Business,0.722
-P72229ce8ac,Health Sciences,0.726
-P723537e817,Health Sciences,0.708
-P724ff09fc9,Computing,0.743
-P726501d699,Engineering,0.749
-P73f5ec3a9a,Computing,0.695
-P741dc3e622,Health Sciences,0.734
-P749fe4bfe8,Health Sciences,0.746
-P74e9f77c11,Arts and Humanities,0.746
-P7553127050,Health Sciences,0.691
-P7584867b14,Engineering,0.725
-P761aa8c89a,Health Sciences,0.709
-P76edd1cce6,Computing,0.717
-P7743561000,Health Sciences,0.744
-P78434d43c9,Engineering,0.746
-P7851c9183f,Science,0.710
-P78c6ecbe80,Engineering,0.706
-P78ea84bcc2,Business,0.663
-P78f5cdbb6b,Business,0.680
-P7943d5f25d,Engineering,0.749
-P795932e087,Science,0.711
-P7990b4e379,Business,0.695
-P79c15c8cc1,Science,0.686
-P79fa123a47,Health Sciences,0.740
-P7a403b31ef,Computing,0.720
-P7b4cf162f8,Science,0.713
-P7bbca76a63,Business,0.728
-P7c5211d0b7,Health Sciences,0.689
-P7c74e97ba1,Engineering,0.681
-P7c98fb117a,Engineering,0.696
-P7cccb84a7f,Arts and Humanities,0.743
-P7ce154c323,Health Sciences,0.735
-P7d18934137,Health Sciences,0.631
-P7d2cb0d437,Science,0.745
-P7d2f913b0e,Science,0.714
-P7debb1893a,Engineering,0.732
-P7dfe6e9b35,Science,0.709
-P7e05a0209b,Engineering,0.619
-P7e315596e4,Health Sciences,0.744
-P7e80f79fa5,Science,0.717
-P7eb1790956,Engineering,0.712
-P7ef22d127e,Health Sciences,0.741
-P7f364c26d6,Engineering,0.746
-P7ffa1e4d27,Health Sciences,0.688
-P7ffa973bbc,Business,0.695
-P801d6e8ba6,Science,0.607
-P807762a397,Arts and Humanities,0.743
-P8093c76bc3,Business,0.715
-P8136f7c712,Engineering,0.745
-P8146204bdf,Health Sciences,0.749
-P81b9663de2,Science,0.744
-P8211271a0b,Science,0.744
-P8236c3ff1b,Computing,0.734
-P8257cc75a8,Science,0.739
-P82696bb658,Computing,0.702
-P82b01c08a7,Health Sciences,0.741
-P82c45e4c16,Computing,0.749
-P82fb372266,Engineering,0.663
-P83190a083a,Engineering,0.692
-P83fb505d0a,Computing,0.650
-P843288679e,Health Sciences,0.723
-P8474d43cc8,Computing,0.738
-P84c628cb38,Business,0.598
-P85276a4547,Engineering,0.722
-P856098d204,Health Sciences,0.685
-P85c44c08e2,Business,0.738
-P862528a3ec,Arts and Humanities,0.727
-P862bb3f5b5,Science,0.612
-P86731ce2ce,Arts and Humanities,0.717
-P8674d9fd91,Business,0.740
-P86c47fc88e,Arts and Humanities,0.718
-P8725ed1206,Health Sciences,0.560
-P87584071d4,Health Sciences,0.749
-P875aa6be8a,Engineering,0.741
-P878ce60197,Business,0.509
-P87a4a7c086,Business,0.743
-P87a8ce01e9,Computing,0.726
-P87ed46f915,Business,0.686
-P882fb3687d,Science,0.652
-P8873b69be5,Business,0.749
-P8948296e37,Engineering,0.741
-P897b6d58f7,Science,0.721
-P8a41c49998,Computing,0.620
-P8a57659fee,Arts and Humanities,0.686
-P8ab58ade32,Arts and Humanities,0.727
-P8b2cc5ef3e,Computing,0.739
-P8b57f83b7b,Computing,0.609
-P8b67c64311,Science,0.748
-P8bcb2b8b4d,Arts and Humanities,0.717
-P8bf5215cd9,Science,0.744
-P8c0fd9ba11,Science,0.667
-P8c18b326db,Engineering,0.602
-P8c26000313,Computing,0.749
-P8ccdb32b20,Business,0.736
-P8cec6a4379,Health Sciences,0.652
-P8d31a1461c,Computing,0.713
-P8db1b6bbb0,Business,0.722
-P8e12295a10,Arts and Humanities,0.690
-P8e1746f647,Business,0.725
-P8e1cec6912,Engineering,0.737
-P8e47b9f2ff,Engineering,0.747
-P8f3224b58a,Computing,0.697
-P902286cade,Arts and Humanities,0.725
-P91178347e2,Business,0.744
-P91d2a62922,Science,0.701
-P9246d7930d,Health Sciences,0.736
-P926c6ab4f9,Business,0.636
-P926c99e6a0,Business,0.746
-P927e4f104a,Engineering,0.602
-P92c6f10f9e,Engineering,0.749
-P93389864da,Arts and Humanities,0.737
-P93394afb05,Health Sciences,0.643
-P940f6de0bc,Arts and Humanities,0.724
-P9431e7a983,Health Sciences,0.639
-P9459d0809f,Arts and Humanities,0.716
-P94a995d4a6,Health Sciences,0.725
-P95050511e5,Computing,0.727
-P9528c981bb,Computing,0.734
-P95374a7fc2,Science,0.734
-P9645ccc45c,Engineering,0.656
-P965f5cd8f7,Arts and Humanities,0.637
-P967c102412,Arts and Humanities,0.740
-P96b319f7b6,Science,0.740
-P97b7be5005,Science,0.697
-P97c8701c1a,Arts and Humanities,0.743
-P9823391a70,Engineering,0.745
-P98557f1e7e,Health Sciences,0.739
-P98e7c5947e,Arts and Humanities,0.688
-P98fafed05f,Health Sciences,0.745
-P995f6f1232,Science,0.749
-P997764e8cb,Arts and Humanities,0.731
-P999cd38d93,Computing,0.732
-P99a85246bd,Engineering,0.726
-P9a05812cfd,Science,0.721
-P9a24b444dc,Health Sciences,0.689
-P9bfd0646c7,Engineering,0.676
-P9c10e664f6,Business,0.747
-P9c2844482a,Science,0.658
-P9c2bf1b1b0,Arts and Humanities,0.712
-P9c66d8aefb,Business,0.741
-P9d18c5e37e,Health Sciences,0.743
-P9d5a0ae5b2,Science,0.656
-P9dfd3926b8,Engineering,0.718
-P9e104f7348,Arts and Humanities,0.682
-P9e3a4dc5d3,Health Sciences,0.665
-P9e97773de2,Business,0.657
-P9ea1cea407,Engineering,0.705
-P9eba852e39,Arts and Humanities,0.683
-P9ec60c32d9,Computing,0.692
-P9eccd3329e,Computing,0.710
-P9f81c0c0ae,Health Sciences,0.741
-P9f8f47f80f,Business,0.722
-P9ff4aaa23f,Science,0.747
-Pa007a5a31a,Health Sciences,0.692
-Pa10860f1dd,Arts and Humanities,0.699
-Pa11d8c86ff,Health Sciences,0.713
-Pa1433ce898,Engineering,0.746
-Pa32a3226c6,Arts and Humanities,0.657
-Pa3f4e32aee,Arts and Humanities,0.733
-Pa4213943df,Computing,0.740
-Pa5850a159f,Health Sciences,0.708
-Pa5b1b69cea,Health Sciences,0.731
-Pa5d7931e10,Engineering,0.693
-Pa5e3b99012,Computing,0.697
-Pa62d44715c,Health Sciences,0.734
-Pa683fcdd94,Business,0.601
-Pa6f94146b6,Business,0.739
-Pa71ad2cfac,Engineering,0.656
-Pa83b3e01e1,Computing,0.747
-Pa8b12e8d36,Arts and Humanities,0.706
-Pa90ca71140,Engineering,0.701
-Pa959daaafb,Arts and Humanities,0.745
-Pa9afbb520c,Science,0.720
-Paa02ad564d,Health Sciences,0.741
-Paa1330aa2a,Business,0.585
-Paa73ea4f1a,Business,0.721
-Pab33979956,Arts and Humanities,0.745
-Pab34b74d9b,Computing,0.620
-Pab37694671,Health Sciences,0.600
-Pab4d8e9bd3,Arts and Humanities,0.732
-Paba2594aa9,Arts and Humanities,0.672
-Pad1425796e,Health Sciences,0.690
-Pad5766e624,Science,0.733
-Pad665ce72e,Business,0.672
-Pae16fcfa85,Health Sciences,0.713
-Pae7300b400,Computing,0.603
-Paf13cdb808,Arts and Humanities,0.743
-Paf405122af,Arts and Humanities,0.726
-Pafb040fdf0,Business,0.589
-Pb0dca94ca6,Arts and Humanities,0.741
-Pb14bdb8521,Engineering,0.640
-Pb1aa089278,Science,0.745
-Pb287f86d4e,Computing,0.692
-Pb2975f8996,Science,0.738
-Pb2d84492c7,Computing,0.748
-Pb2e68ec000,Engineering,0.701
-Pb35301facb,Arts and Humanities,0.635
-Pb38fe1f3e0,Business,0.718
-Pb3cb23cf80,Business,0.664
-Pb4b7a54d19,Science,0.647
-Pb52a134a92,Engineering,0.739
-Pb56a6b3e9f,Business,0.732
-Pb598f9ff7f,Health Sciences,0.748
-Pb5fa4cdbac,Engineering,0.745
-Pb66ecc258b,Health Sciences,0.711
-Pb67a673636,Health Sciences,0.733
-Pb72c2393a9,Computing,0.741
-Pb77a896703,Health Sciences,0.675
-Pb77ded5dda,Arts and Humanities,0.743
-Pb81983ec3f,Engineering,0.714
-Pb8629aeb2b,Arts and Humanities,0.696
-Pb8e443ee9b,Business,0.720
-Pb96cdfd704,Arts and Humanities,0.687
-Pb981088760,Engineering,0.731
-Pb9c70e6cc2,Business,0.743
-Pb9c9ea328a,Computing,0.719
-Pba327bdb98,Business,0.714
-Pbac7565466,Business,0.739
-Pbb39717eba,Arts and Humanities,0.747
-Pbb7ccacbb8,Health Sciences,0.717
-Pbbed0d9e8d,Business,0.730
-Pbc10c876b5,Arts and Humanities,0.746
-Pbc2f92f87e,Health Sciences,0.722
-Pbc50decffe,Business,0.738
-Pbcaddd481e,Engineering,0.723
-Pbcfa1462a6,Computing,0.704
-Pbd61a63d66,Engineering,0.745
-Pbd6258cef7,Health Sciences,0.724
-Pbdb79f3493,Engineering,0.744
-Pbdb8ecc357,Business,0.745
-Pbe1f3ffe5e,Science,0.642
-Pbe689e93ba,Arts and Humanities,0.734
-Pbf0c252c13,Health Sciences,0.746
-Pbf207b7300,Science,0.642
-Pbf33ce5b55,Health Sciences,0.746
-Pbf4bdc842f,Business,0.734
-Pbfb758c11e,Health Sciences,0.590
-Pbfbf28aec0,Health Sciences,0.742
-Pbff22c572c,Computing,0.746
-Pc00c7fa03d,Computing,0.729
-Pc01957034e,Arts and Humanities,0.728
-Pc0234b8b99,Arts and Humanities,0.703
-Pc0b107d6c8,Health Sciences,0.714
-Pc16f0d601b,Health Sciences,0.735
-Pc1ae2e01d2,Health Sciences,0.734
-Pc201254bfe,Computing,0.566
-Pc2af45217d,Arts and Humanities,0.716
-Pc2e82284e8,Engineering,0.723
-Pc33c1f8bde,Arts and Humanities,0.708
-Pc36ba4b9e3,Health Sciences,0.716
-Pc379bfd90d,Business,0.746
-Pc3b76da32d,Science,0.742
-Pc453705905,Health Sciences,0.658
-Pc4adc73df1,Science,0.734
-Pc4d9c84101,Health Sciences,0.532
-Pc556530a1f,Arts and Humanities,0.710
-Pc5caa2f4df,Engineering,0.726
-Pc5cf9fead0,Engineering,0.707
-Pc600d831d5,Business,0.748
-Pc695ebf761,Health Sciences,0.722
-Pc6e751b91a,Science,0.732
-Pc794cd7a64,Health Sciences,0.703
-Pc7d35bb174,Computing,0.646
-Pc8603499fe,Engineering,0.618
-Pc905bda5b6,Science,0.733
-Pc93ac25aca,Health Sciences,0.736
-Pc99cf3e921,Business,0.744
-Pc9cd579159,Science,0.706
-Pca1966d518,Computing,0.645
-Pcb0363209c,Science,0.713
-Pcbd619abd1,Science,0.676
-Pcc50b86272,Health Sciences,0.671
-Pccb27a940b,Engineering,0.728
-Pcce9fcf848,Arts and Humanities,0.747
-Pcd31b3b0dd,Computing,0.673
-Pcd5dfcfd37,Science,0.700
-Pce2bef89a7,Business,0.721
-Pcf052b290d,Health Sciences,0.709
-Pcfcb6ba9b8,Arts and Humanities,0.742
-Pd059ffa4c3,Health Sciences,0.717
-Pd0641c7d2f,Engineering,0.625
-Pd0709eeeba,Engineering,0.703
-Pd0df64f258,Arts and Humanities,0.673
-Pd1e75d815c,Science,0.724
-Pd296909698,Health Sciences,0.733
-Pd2e463ee7f,Health Sciences,0.715
-Pd30703d037,Science,0.737
-Pd347d43733,Health Sciences,0.727
-Pd3689a55dc,Science,0.744
-Pd578f34e50,Business,0.741
-Pd58fc0a2cd,Science,0.718
-Pd5c1aefdbf,Science,0.707
-Pd5dd45d1e5,Health Sciences,0.656
-Pd5f18cac0d,Health Sciences,0.728
-Pd605d4d745,Health Sciences,0.738
-Pd669820f5b,Science,0.709
-Pd67ba81c45,Health Sciences,0.717
-Pd68b98a3bc,Arts and Humanities,0.736
-Pd6e85e10d8,Health Sciences,0.741
-Pd76227600d,Arts and Humanities,0.642
-Pd82bb71d90,Engineering,0.740
-Pd857e13e67,Health Sciences,0.669
-Pd946b37a2d,Arts and Humanities,0.740
-Pd96d7da556,Health Sciences,0.748
-Pd9c07fd075,Arts and Humanities,0.655
-Pda005237af,Business,0.594
-Pda753793ee,Arts and Humanities,0.529
-Pdae2a5a1b7,Health Sciences,0.578
-Pdafd812dcb,Business,0.747
-Pdb54ffd3fe,Science,0.723
-Pdb92a81e40,Arts and Humanities,0.721
-Pdbbe6f35e4,Health Sciences,0.745
-Pdc14a29e6a,Health Sciences,0.582
-Pdd4b983af8,Business,0.731
-Pde42f0c0bb,Business,0.727
-Pde7212e2dc,Science,0.681
-Pde8c361a6a,Health Sciences,0.697
-Pdecb135d33,Health Sciences,0.685
-Pdef9c8904e,Health Sciences,0.709
-Pdf24d7f829,Engineering,0.743
-Pdf971a5cfa,Engineering,0.739
-Pdff56c8a84,Health Sciences,0.738
-Pe002b88e3f,Science,0.554
-Pe14abd5994,Health Sciences,0.728
-Pe16be34845,Arts and Humanities,0.746
-Pe1a6f37a42,Computing,0.697
-Pe1bae3938c,Health Sciences,0.741
-Pe25e427e15,Arts and Humanities,0.663
-Pe2a065cda7,Engineering,0.743
-Pe2e70c3e63,Engineering,0.716
-Pe30393cc70,Health Sciences,0.727
-Pe335646d34,Arts and Humanities,0.677
-Pe35853bf66,Engineering,0.743
-Pe369d3e46d,Science,0.731
-Pe3a3d37bc5,Engineering,0.572
-Pe3e110409d,Arts and Humanities,0.738
-Pe4caf3a616,Engineering,0.709
-Pe4defb37ca,Engineering,0.671
-Pe4f11da670,Health Sciences,0.740
-Pe5569895e8,Health Sciences,0.743
-Pe595a8f31a,Arts and Humanities,0.723
-Pe5d4eabaaa,Science,0.677
-Pe60273b495,Arts and Humanities,0.705
-Pe63c7076c1,Science,0.746
-Pe658cdd2d2,Computing,0.664
-Pe660e59ccd,Arts and Humanities,0.717
-Pe667627049,Computing,0.726
-Pe73ce2caec,Computing,0.743
-Pe7640c450b,Business,0.746
-Pe773384916,Health Sciences,0.717
-Pe878e2fddc,Arts and Humanities,0.742
-Pe8a4ea3c10,Arts and Humanities,0.682
-Pe8ab11d085,Health Sciences,0.718
-Pe8fc6e8dc5,Health Sciences,0.740
-Pe9c1b135ec,Business,0.724
-Pe9ceb7c8bb,Health Sciences,0.648
-Pea88d2eeac,Arts and Humanities,0.742
-Peaa92bd6b2,Science,0.738
-Peae73fcf40,Health Sciences,0.747
-Peb4a91cdbc,Engineering,0.686
-Peb4e974df3,Health Sciences,0.723
-Pebcc9856fc,Health Sciences,0.736
-Pecd7f07703,Health Sciences,0.739
-Ped27268f57,Arts and Humanities,0.736
-Pee8c591fb2,Science,0.737
-Peea00ce469,Business,0.662
-Peec7b82b69,Computing,0.749
-Pef76f1a2b1,Arts and Humanities,0.621
-Pefce4b5ce0,Engineering,0.745
-Pf025deb485,Health Sciences,0.697
-Pf03949663b,Science,0.725
-Pf07b385455,Engineering,0.737
-Pf174160319,Science,0.739
-Pf1dbd1f051,Health Sciences,0.734
-Pf29140c5dd,Science,0.682
-Pf36e8ebb59,Science,0.719
-Pf3aa190bb9,Science,0.713
-Pf3c5225f64,Business,0.661
-Pf3ed1d9b0d,Science,0.740
-Pf44ddd3711,Engineering,0.692
-Pf4ea2c02b9,Business,0.725
-Pf553183659,Computing,0.719
-Pf55470e582,Business,0.728
-Pf5cfe654f7,Computing,0.713
-Pf63ccb7df2,Business,0.749
-Pf68f4dd826,Science,0.691
-Pf74097b2a5,Science,0.747
-Pf74c9a5a9f,Business,0.723
-Pf760c0f3b7,Health Sciences,0.637
-Pf807072dd9,Health Sciences,0.710
-Pf81da3826d,Arts and Humanities,0.706
-Pf861a31b50,Engineering,0.739
-Pfa6fc4c89d,Science,0.745
-Pfab3fdfc14,Business,0.714
-Pfb75bf4ce3,Health Sciences,0.728
-Pfc08b16070,Health Sciences,0.685
-Pfc22e36294,Science,0.725
-Pfc4e6f4b07,Business,0.726
-Pfc8090e700,Arts and Humanities,0.647
-Pfd431969e6,Health Sciences,0.682
-Pfdaa151292,Business,0.726
-Pfdb77437ac,Science,0.703
-Pfe0110f5a5,Business,0.744
-Pfee43aa7a4,Arts and Humanities,0.733
-Pff199acace,Science,0.743
-Pfff7ab16bd,Science,0.712
+P000b6285c8,Health Sciences,0.708
+P0012425778,Science,0.721
+P0067b88cd4,Health Sciences,0.643
+P00df4ac61a,Arts and Humanities,0.745
+P0167054418,Engineering,0.709
+P01992aa9ab,Science,0.673
+P01f4ef9ea0,Health Sciences,0.652
+P02944c886f,Health Sciences,0.749
+P02e115ed38,Health Sciences,0.740
+P02f987acb4,Business,0.738
+P038d0cf7e8,Engineering,0.703
+P03a781cc44,Health Sciences,0.685
+P043825ccab,Business,0.658
+P043a475489,Business,0.631
+P0471b8a657,Engineering,0.714
+P0475da5292,Health Sciences,0.717
+P04efe69f39,Science,0.707
+P05087d8d94,Business,0.740
+P050d5ab1e0,Arts and Humanities,0.725
+P0540e85e05,Arts and Humanities,0.700
+P0591217231,Business,0.655
+P0593ed9bf0,Arts and Humanities,0.737
+P06433acb9f,Health Sciences,0.738
+P06d923a559,Arts and Humanities,0.682
+P06df8d533b,Health Sciences,0.735
+P0703ed2f05,Health Sciences,0.718
+P071906c1b1,Science,0.738
+P074da9a606,Science,0.723
+P075d5c9495,Computing,0.734
+P0766d61ecd,Business,0.715
+P078e518f23,Arts and Humanities,0.736
+P07ad789747,Engineering,0.681
+P0832cef194,Arts and Humanities,0.749
+P087c928f27,Health Sciences,0.703
+P087d5a8517,Business,0.739
+P0902bfa270,Health Sciences,0.681
+P090560ed56,Arts and Humanities,0.621
+P0946e4d6b1,Business,0.741
+P09a864d467,Health Sciences,0.741
+P09bb62a45e,Health Sciences,0.689
+P09f7623933,Engineering,0.656
+P0a25d13b89,Health Sciences,0.682
+P0a84cd6c3b,Computing,0.725
+P0ae777af73,Computing,0.730
+P0b431e83d2,Arts and Humanities,0.673
+P0b64ea0d7b,Science,0.676
+P0bf1acc1bd,Computing,0.627
+P0bf1ce72c0,Health Sciences,0.697
+P0c0ba1c5a9,Engineering,0.744
+P0c3126cfd0,Engineering,0.686
+P0d0cccd04d,Business,0.730
+P0dad6027e5,Science,0.723
+P0de50f79a1,Science,0.744
+P0de647a21d,Science,0.742
+P0f0f9d0a6b,Engineering,0.724
+P1027c6ed82,Business,0.720
+P10409db230,Science,0.677
+P107046141d,Health Sciences,0.745
+P10805418aa,Arts and Humanities,0.733
+P10865c88d3,Health Sciences,0.742
+P10c84eea2e,Computing,0.639
+P110d1a8fa2,Health Sciences,0.709
+P11416a32ae,Arts and Humanities,0.706
+P114a873533,Engineering,0.713
+P1171aa393d,Arts and Humanities,0.728
+P1192e5a8a4,Science,0.682
+P11f3f8afaa,Arts and Humanities,0.705
+P1343d8ddff,Health Sciences,0.709
+P13eb21d0f9,Arts and Humanities,0.682
+P141e2b8415,Business,0.736
+P144e1aeb24,Science,0.718
+P14e72211f5,Business,0.726
+P15140cc092,Health Sciences,0.740
+P1519872bec,Computing,0.719
+P151f7d5178,Health Sciences,0.582
+P15b10dc44f,Health Sciences,0.741
+P15b93a3757,Computing,0.746
+P164701c16f,Health Sciences,0.682
+P16a257514a,Business,0.643
+P186a3d4769,Business,0.668
+P1895fc2065,Business,0.748
+P18a995063f,Computing,0.743
+P19b0500fcf,Computing,0.710
+P1a253a02a8,Health Sciences,0.656
+P1b1c21d039,Business,0.746
+P1b1e8bca3b,Health Sciences,0.706
+P1b4aa9e5e4,Health Sciences,0.684
+P1b607224a4,Science,0.732
+P1b92987e3e,Science,0.745
+P1bc8b5062a,Health Sciences,0.713
+P1bdb8bf956,Science,0.717
+P1beccabc21,Business,0.604
+P1c30ec74cc,Engineering,0.706
+P1c9e361bf4,Engineering,0.749
+P1cd94e3903,Engineering,0.723
+P1e25f9a157,Business,0.664
+P1e4052e967,Computing,0.748
+P1e411380ce,Health Sciences,0.709
+P1ec32cfdf6,Arts and Humanities,0.742
+P1ed0251c46,Engineering,0.689
+P1ed69b393b,Health Sciences,0.733
+P1edf9392e5,Health Sciences,0.725
+P1f9ababec9,Business,0.725
+P1fa0098d22,Engineering,0.619
+P1fe23ab7e0,Engineering,0.728
+P20eeb2e673,Arts and Humanities,0.744
+P2122c6b9c1,Science,0.711
+P21f6595c53,Science,0.649
+P21feb825da,Arts and Humanities,0.714
+P225c3de279,Health Sciences,0.737
+P22f9f4a3ea,Business,0.744
+P2318b9f28a,Science,0.733
+P239e24c86f,Health Sciences,0.602
+P2459facbeb,Health Sciences,0.733
+P249d185dab,Health Sciences,0.744
+P253831f9de,Health Sciences,0.671
+P25406c2810,Health Sciences,0.668
+P25a7a44416,Science,0.713
+P2740fa8cfb,Arts and Humanities,0.734
+P2753b61f35,Health Sciences,0.746
+P2806f9987c,Health Sciences,0.708
+P281ac42115,Computing,0.742
+P28720a8dab,Engineering,0.709
+P28e7929a66,Engineering,0.738
+P290c6a5f76,Science,0.658
+P2995253b46,Arts and Humanities,0.734
+P29be6076d6,Business,0.672
+P29e23f52bc,Health Sciences,0.717
+P2afbfc1c36,Science,0.724
+P2c0577d84e,Science,0.630
+P2c1f926399,Business,0.721
+P2d57ababc6,Computing,0.747
+P2e0a22e3c4,Health Sciences,0.630
+P2eb444c719,Health Sciences,0.726
+P2ec853253b,Engineering,0.737
+P2f4d022c96,Arts and Humanities,0.731
+P2f578a2384,Science,0.720
+P2ffba845d0,Science,0.746
+P3100ce141b,Business,0.749
+P318891aac6,Health Sciences,0.741
+P31ed803926,Health Sciences,0.718
+P31f31903f3,Science,0.712
+P326b3b05c5,Health Sciences,0.652
+P32f616baec,Computing,0.749
+P33683b5561,Business,0.710
+P347839b9d2,Health Sciences,0.731
+P34a59af333,Science,0.681
+P34fd48b22a,Business,0.747
+P352776a3e3,Arts and Humanities,0.565
+P357312ef42,Business,0.601
+P35a4530329,Arts and Humanities,0.741
+P35a5754c41,Engineering,0.746
+P361750765f,Health Sciences,0.578
+P3654395047,Health Sciences,0.738
+P3687cee2b8,Computing,0.644
+P36a9dfa7e4,Computing,0.673
+P36bffbbb6b,Arts and Humanities,0.706
+P376ab9f2dd,Arts and Humanities,0.686
+P37e9c10d3f,Engineering,0.739
+P3835c27bea,Business,0.713
+P383bb90638,Health Sciences,0.724
+P397d92289a,Arts and Humanities,0.734
+P39f3b8fb14,Arts and Humanities,0.710
+P3a970c2a92,Health Sciences,0.674
+P3b2cc83dfd,Engineering,0.734
+P3ba159955b,Engineering,0.740
+P3c3f2d81d8,Business,0.657
+P3d5e219aff,Business,0.721
+P3df0e00b06,Business,0.704
+P3e15ccccba,Arts and Humanities,0.743
+P3e2995a0d5,Health Sciences,0.532
+P3e5501d13e,Health Sciences,0.691
+P3e902c4dbe,Health Sciences,0.708
+P3ec66ba023,Health Sciences,0.713
+P3ec8ec34ba,Arts and Humanities,0.677
+P3ecdfbfad0,Engineering,0.707
+P3f20532e9d,Health Sciences,0.710
+P3f6a64c1bc,Engineering,0.720
+P3fb7a8660c,Health Sciences,0.651
+P3fcc4cb550,Health Sciences,0.747
+P40017850b9,Health Sciences,0.648
+P401a9da80e,Health Sciences,0.641
+P4184ab869a,Science,0.642
+P4220b27663,Engineering,0.746
+P42787dd753,Business,0.746
+P42b9c5aab3,Health Sciences,0.688
+P4328991c23,Arts and Humanities,0.731
+P436f8266c1,Business,0.745
+P43acc1d29c,Computing,0.729
+P43c0cd2b11,Science,0.733
+P44741a3b5a,Science,0.739
+P451139730c,Engineering,0.718
+P4546931945,Engineering,0.596
+P45478fc1c9,Arts and Humanities,0.740
+P45e98b3261,Computing,0.747
+P46712f8a17,Science,0.716
+P46c2641f49,Engineering,0.745
+P46ec63a2ae,Arts and Humanities,0.738
+P485c32433a,Engineering,0.716
+P48c4c9f081,Health Sciences,0.675
+P48e37b251f,Health Sciences,0.725
+P4ae6612da2,Arts and Humanities,0.742
+P4b0a3ea64b,Engineering,0.572
+P4b1e5262c6,Business,0.721
+P4bb40a2532,Computing,0.713
+P4beee62289,Health Sciences,0.725
+P4cb3f8efa8,Computing,0.740
+P4d681f6f73,Business,0.724
+P4de49ae4fc,Arts and Humanities,0.722
+P4ea4373600,Science,0.684
+P4f0e21aed3,Health Sciences,0.723
+P4f27b5286d,Engineering,0.640
+P4f6a98f9b4,Health Sciences,0.731
+P506cb11e87,Science,0.747
+P51166d433d,Business,0.748
+P51226d53e0,Engineering,0.723
+P515c74e215,Business,0.610
+P51f4a8be6f,Engineering,0.747
+P526e8cd97d,Science,0.738
+P5282361505,Arts and Humanities,0.742
+P53338da331,Science,0.642
+P535ffd6abd,Arts and Humanities,0.707
+P53614dcada,Business,0.714
+P538b7b7e46,Science,0.739
+P54e20d6795,Arts and Humanities,0.747
+P559bdc97fa,Health Sciences,0.734
+P55b922f6f1,Science,0.667
+P55e9fc9a8e,Health Sciences,0.745
+P560131daba,Business,0.745
+P560999e595,Science,0.737
+P56725da234,Engineering,0.676
+P5720d91ab9,Health Sciences,0.745
+P574df3b069,Business,0.734
+P57518f3a7c,Science,0.744
+P58224181dd,Arts and Humanities,0.655
+P582612f71f,Health Sciences,0.645
+P582c6dbad5,Computing,0.728
+P5877e66795,Health Sciences,0.708
+P58f959de76,Arts and Humanities,0.717
+P594073ac18,Arts and Humanities,0.726
+P59710188b2,Health Sciences,0.709
+P5996b7133e,Science,0.734
+P59c8c56e73,Science,0.749
+P5a0f604557,Science,0.713
+P5a11854b3f,Arts and Humanities,0.747
+P5a36fda067,Science,0.686
+P5a48aa1e11,Computing,0.688
+P5a54273832,Health Sciences,0.723
+P5a8f787064,Business,0.695
+P5a8f82cf72,Business,0.747
+P5a942cfde6,Engineering,0.696
+P5b321d3567,Business,0.660
+P5bfe95aff5,Computing,0.735
+P5c03d8d456,Arts and Humanities,0.739
+P5c0849a123,Arts and Humanities,0.716
+P5c1318e6b9,Engineering,0.618
+P5c6868d401,Health Sciences,0.717
+P5d9cbb6016,Health Sciences,0.746
+P5e05b6b8aa,Computing,0.720
+P5e67c6fc6d,Business,0.722
+P5e6bce41b4,Health Sciences,0.741
+P5eeebd9bd9,Business,0.718
+P5f23054c3b,Business,0.695
+P5f2d796d2f,Computing,0.732
+P604db5b80a,Health Sciences,0.732
+P60766ace9e,Health Sciences,0.631
+P60b0f07a68,Health Sciences,0.747
+P6141e3ed72,Health Sciences,0.685
+P614efe290b,Health Sciences,0.699
+P615a11a57d,Engineering,0.743
+P6189e61597,Arts and Humanities,0.740
+P622e2ba63c,Science,0.709
+P6238a3628c,Computing,0.713
+P627af11046,Computing,0.566
+P62b500be04,Arts and Humanities,0.635
+P62c9ee8a87,Engineering,0.737
+P62dd22789a,Business,0.663
+P631cd55f68,Business,0.722
+P6366aefaa1,Arts and Humanities,0.734
+P639e50f17e,Science,0.689
+P63ac5af9ed,Health Sciences,0.693
+P64054c4773,Science,0.607
+P65a2a89bc8,Health Sciences,0.727
+P66500698fb,Science,0.554
+P66dcfc8fa8,Arts and Humanities,0.727
+P66f3f16c87,Science,0.707
+P6758c4dd60,Science,0.714
+P67a52c75ef,Health Sciences,0.734
+P68d958a1b5,Engineering,0.737
+P68feec4c41,Engineering,0.708
+P69b5ad5f99,Business,0.731
+P69f9f0bdf9,Engineering,0.722
+P6a7be8f19c,Arts and Humanities,0.732
+P6a8d421fc3,Engineering,0.743
+P6ab6faf9b6,Science,0.683
+P6addcf3c9a,Engineering,0.726
+P6b0cf7a14f,Arts and Humanities,0.743
+P6b96fc6e7b,Engineering,0.725
+P6bf4530499,Business,0.738
+P6c1f6a5b6d,Health Sciences,0.738
+P6c61245bb9,Science,0.732
+P6cbb087235,Health Sciences,0.714
+P6da6907a4c,Arts and Humanities,0.651
+P6ebef2094f,Business,0.748
+P6ecc5296cb,Arts and Humanities,0.717
+P6f3921b110,Engineering,0.745
+P6f41fe0f1f,Health Sciences,0.734
+P6f97216c47,Computing,0.552
+P6faf2a6987,Arts and Humanities,0.657
+P7038cc0954,Computing,0.719
+P70bd19dea9,Business,0.744
+P70ed883b94,Computing,0.743
+P713086c563,Arts and Humanities,0.699
+P71fccafd90,Engineering,0.693
+P724456acbc,Engineering,0.746
+P728ad45d88,Computing,0.678
+P72dee5812e,Arts and Humanities,0.673
+P72ebb83f76,Health Sciences,0.734
+P731782214d,Health Sciences,0.721
+P73e1337be1,Computing,0.695
+P748412cc46,Engineering,0.663
+P74c1fe8b3e,Computing,0.723
+P74f5fbe320,Health Sciences,0.737
+P75922026a7,Engineering,0.575
+P769a519c62,Computing,0.650
+P76e1490d22,Engineering,0.745
+P77937b4753,Business,0.746
+P789c26dfe2,Health Sciences,0.739
+P79d4708892,Arts and Humanities,0.716
+P79f39f9d16,Business,0.664
+P7aea6ff873,Science,0.701
+P7b492e0851,Health Sciences,0.723
+P7bbba54ccc,Computing,0.738
+P7c30aa0a77,Computing,0.720
+P7c40fe8210,Science,0.652
+P7d0db50215,Arts and Humanities,0.736
+P7d282bf97d,Business,0.738
+P7d60be1ca7,Arts and Humanities,0.663
+P7e1802cee4,Health Sciences,0.727
+P7ecba55490,Science,0.713
+P7ed4e07a44,Engineering,0.741
+P7f43a1025e,Arts and Humanities,0.707
+P7f65ac2c4d,Science,0.722
+P7fdda09c01,Engineering,0.749
+P80170a3604,Health Sciences,0.735
+P80b106d73e,Computing,0.654
+P80eb4c89c2,Health Sciences,0.717
+P811ccc391f,Science,0.701
+P8168e2d9b0,Health Sciences,0.646
+P81cb987ada,Science,0.721
+P81e3d9d888,Arts and Humanities,0.706
+P825f04b782,Engineering,0.739
+P827cf33e4c,Arts and Humanities,0.743
+P82ff72489b,Science,0.720
+P8338ea3cac,Arts and Humanities,0.743
+P837f76c3e6,Business,0.662
+P83ca376ff7,Science,0.745
+P8578002fd4,Business,0.705
+P85abcf464b,Health Sciences,0.736
+P86cd39ec97,Business,0.726
+P86ebbfd992,Science,0.722
+P8705c907f6,Arts and Humanities,0.716
+P87471e6f01,Arts and Humanities,0.729
+P8755c7db10,Engineering,0.741
+P87c52add92,Health Sciences,0.692
+P882d6e612e,Engineering,0.745
+P88bf8c8c01,Health Sciences,0.712
+P88d1f2b3e2,Science,0.729
+P88deabefc6,Arts and Humanities,0.734
+P88e4b6d5f8,Science,0.747
+P891bc5596b,Health Sciences,0.729
+P89479cf0a1,Arts and Humanities,0.743
+P89680d137b,Computing,0.697
+P8989aec1bd,Health Sciences,0.731
+P8a1f956524,Science,0.732
+P8a2131efac,Computing,0.720
+P8af1792f87,Computing,0.620
+P8b593024ef,Arts and Humanities,0.746
+P8b5a9a3b43,Business,0.685
+P8b750caaba,Health Sciences,0.689
+P8bac25b930,Engineering,0.701
+P8c21756ffd,Health Sciences,0.734
+P8c2f6b5ff8,Business,0.694
+P8c7dcd80cf,Science,0.731
+P8cc88cd1ca,Health Sciences,0.710
+P8cffe62aa4,Engineering,0.737
+P8d16f486e4,Engineering,0.701
+P8e00770f71,Arts and Humanities,0.719
+P8e1d2cc4e1,Health Sciences,0.743
+P8eb0e4d4eb,Arts and Humanities,0.727
+P908a49a958,Engineering,0.664
+P908cd55a2c,Computing,0.715
+P90b9a559d5,Arts and Humanities,0.723
+P91e0492c87,Computing,0.726
+P91fd1b1381,Arts and Humanities,0.724
+P9247449b40,Health Sciences,0.724
+P92655dd236,Science,0.647
+P927da818ee,Business,0.739
+P929a5e7a84,Computing,0.620
+P92b5b337ff,Health Sciences,0.735
+P92bdd8e3a7,Arts and Humanities,0.690
+P92dbf19f20,Business,0.594
+P9308208b8d,Engineering,0.732
+P932564dc7a,Arts and Humanities,0.688
+P932db7379d,Business,0.663
+P933b9f4acf,Arts and Humanities,0.674
+P9409150e66,Science,0.709
+P9417719d19,Computing,0.659
+P946899cc2c,Health Sciences,0.697
+P946a2ad40e,Health Sciences,0.713
+P96b9605e71,Science,0.713
+P974ee520cc,Engineering,0.745
+P97ab336914,Engineering,0.705
+P98dc11996a,Arts and Humanities,0.740
+P9927eb3513,Business,0.661
+P9989185cdb,Arts and Humanities,0.740
+P9994570936,Science,0.690
+P9998562654,Health Sciences,0.709
+P9a168ae80f,Business,0.724
+P9a1ca5312d,Science,0.678
+P9ac995c32f,Engineering,0.743
+P9ae08b5d49,Health Sciences,0.715
+P9b662324f8,Business,0.680
+P9bcb50a139,Engineering,0.729
+P9be5bcbcfd,Business,0.630
+P9beac70bb2,Arts and Humanities,0.637
+P9c24b8c0c3,Science,0.685
+P9c39fd4e37,Health Sciences,0.746
+P9d865cc1ba,Business,0.675
+P9dd7affce4,Computing,0.746
+P9e63235fe1,Engineering,0.602
+P9e85a08575,Science,0.714
+P9eabe071db,Engineering,0.657
+P9ee166e6c8,Arts and Humanities,0.746
+P9f13c124a8,Health Sciences,0.560
+P9f1709cf62,Arts and Humanities,0.683
+P9f31855d66,Arts and Humanities,0.749
+P9f5b873c11,Science,0.710
+Pa0c61f0975,Arts and Humanities,0.745
+Pa14a48abe1,Health Sciences,0.698
+Pa2030eb584,Science,0.612
+Pa2226fc583,Engineering,0.749
+Pa26b64fd73,Health Sciences,0.698
+Pa2ea9283fd,Arts and Humanities,0.733
+Pa3c9074fdf,Arts and Humanities,0.642
+Pa522c784d0,Engineering,0.617
+Pa54c84bc04,Computing,0.727
+Pa57375659c,Computing,0.603
+Pa64aa1b3c3,Arts and Humanities,0.687
+Pa64fc0222d,Arts and Humanities,0.710
+Pa6665d0296,Health Sciences,0.703
+Pa738b50b9c,Science,0.726
+Pa7a491a9ec,Science,0.743
+Pa7dc9a2f11,Science,0.734
+Pa807efec8d,Health Sciences,0.679
+Pa87a670a88,Arts and Humanities,0.737
+Pa8bc1bb4d4,Engineering,0.731
+Pa8fb56ff52,Computing,0.726
+Pa9fc79a855,Health Sciences,0.743
+Paa0c693af2,Science,0.747
+Paa451663d9,Business,0.727
+Paa94708226,Arts and Humanities,0.705
+Paabdc5748e,Health Sciences,0.590
+Pab528dea70,Computing,0.646
+Pac02440786,Health Sciences,0.703
+Pac8caed7ca,Science,0.748
+Pad50d8bf8e,Health Sciences,0.739
+Pad7e6b3a74,Computing,0.709
+Pad936d110b,Science,0.600
+Pad9d0a12ad,Business,0.733
+Pae26cd1dea,Health Sciences,0.736
+Pae56c46a5d,Arts and Humanities,0.703
+Paf0bcd9a36,Engineering,0.691
+Paf8250a507,Business,0.509
+Pafc508f5e0,Science,0.744
+Pb08ebfb334,Health Sciences,0.722
+Pb0a0270bcf,Health Sciences,0.706
+Pb151f59049,Engineering,0.645
+Pb226b5af00,Arts and Humanities,0.672
+Pb25135a9a2,Arts and Humanities,0.708
+Pb27a412e55,Computing,0.692
+Pb296490175,Arts and Humanities,0.712
+Pb296d3c49a,Science,0.656
+Pb2c27d9be2,Computing,0.713
+Pb2ce251945,Arts and Humanities,0.723
+Pb308278bea,Health Sciences,0.717
+Pb38261460e,Science,0.624
+Pb50ab3e53f,Engineering,0.745
+Pb55c8dfd3b,Arts and Humanities,0.602
+Pb58ec400b3,Health Sciences,0.556
+Pb5dcbc1618,Engineering,0.692
+Pb6731ebef2,Engineering,0.741
+Pb6a60ef03a,Health Sciences,0.740
+Pb6ba8a2e05,Science,0.721
+Pb762507647,Computing,0.609
+Pb78aa7e0dd,Health Sciences,0.733
+Pb7c9128bf8,Science,0.740
+Pb894b3385f,Health Sciences,0.717
+Pb8c56310d3,Business,0.734
+Pba3d344814,Engineering,0.729
+Pbb6a1f916d,Science,0.693
+Pbbad0a1257,Health Sciences,0.679
+Pbbc713e8b6,Computing,0.717
+Pbbfd47e0f8,Science,0.725
+Pbc14735842,Science,0.733
+Pbc663b03f0,Science,0.704
+Pbc93702055,Arts and Humanities,0.709
+Pbcb12fc403,Science,0.744
+Pbd5acbcccb,Computing,0.739
+Pbd82eb3e4c,Business,0.598
+Pbdc0412918,Computing,0.741
+Pbed44dba34,Computing,0.719
+Pbf5f286bd1,Computing,0.741
+Pbfa257739b,Business,0.746
+Pc02b27b179,Computing,0.693
+Pc02f143885,Computing,0.702
+Pc0f2aa158d,Arts and Humanities,0.682
+Pc13bdd1ed9,Health Sciences,0.521
+Pc1bc03fc92,Engineering,0.749
+Pc2916db7ee,Health Sciences,0.664
+Pc2b1a29ad9,Business,0.739
+Pc2c672bd6a,Business,0.738
+Pc32f24334b,Health Sciences,0.748
+Pc3c7db50de,Engineering,0.705
+Pc4580d1b79,Computing,0.734
+Pc4600d2420,Science,0.744
+Pc46cb56034,Computing,0.679
+Pc4b78b6bca,Computing,0.749
+Pc5c07b9917,Science,0.719
+Pc62cf6dfe0,Science,0.691
+Pc66b8e4c5b,Health Sciences,0.741
+Pc67551e509,Science,0.737
+Pc78307640a,Arts and Humanities,0.717
+Pc7882205c4,Engineering,0.690
+Pc7c86f7b94,Science,0.663
+Pc8399299af,Business,0.722
+Pc844c7c36c,Engineering,0.633
+Pc97187f951,Business,0.636
+Pc9c641249b,Science,0.710
+Pc9d82c9ab5,Engineering,0.707
+Pca08059bc3,Arts and Humanities,0.675
+Pca1d5be472,Engineering,0.739
+Pca2ab95a52,Business,0.737
+Pca2b45460b,Engineering,0.602
+Pcaa8ca1eb8,Computing,0.614
+Pcb7387fcec,Business,0.715
+Pcbad3cb75f,Science,0.746
+Pcbfd772f80,Health Sciences,0.717
+Pcceb137058,Arts and Humanities,0.687
+Pcd0cdfafa1,Science,0.714
+Pcd406bab6d,Health Sciences,0.747
+Pcd44de354c,Engineering,0.718
+Pce683baf74,Health Sciences,0.703
+Pce6d5bc2e1,Business,0.637
+Pcebffb4fc0,Business,0.743
+Pceed67d738,Computing,0.674
+Pcf37e8f62c,Science,0.745
+Pcfea3942e1,Computing,0.692
+Pd0172a99af,Science,0.739
+Pd0d39efefd,Health Sciences,0.744
+Pd1047eaa73,Health Sciences,0.682
+Pd1bb91e4db,Health Sciences,0.741
+Pd1c901b461,Health Sciences,0.736
+Pd27e21b900,Health Sciences,0.734
+Pd290457396,Engineering,0.741
+Pd2d2bb7aa2,Business,0.671
+Pd30db8377c,Arts and Humanities,0.740
+Pd31d56a0ca,Arts and Humanities,0.721
+Pd32707c986,Computing,0.664
+Pd3abaf7043,Engineering,0.618
+Pd3ee91c322,Health Sciences,0.690
+Pd4712b4d79,Health Sciences,0.743
+Pd55993c0ea,Engineering,0.656
+Pd5e54cb839,Arts and Humanities,0.738
+Pd67cee02f2,Business,0.585
+Pd6ab3ac4eb,Health Sciences,0.717
+Pd6db1ac3e5,Arts and Humanities,0.696
+Pd79f7ace1e,Engineering,0.732
+Pd7f317ee08,Business,0.725
+Pd807b9d03f,Health Sciences,0.728
+Pd8279fad38,Engineering,0.692
+Pd85f2f9dd2,Computing,0.697
+Pd8a89d1335,Health Sciences,0.737
+Pd984a72dd7,Health Sciences,0.711
+Pda1d430674,Health Sciences,0.746
+Pda3bc221a6,Business,0.714
+Pda41e4386b,Business,0.566
+Pda6b5db32a,Health Sciences,0.684
+Pda6e5f4b11,Health Sciences,0.705
+Pda8279465f,Health Sciences,0.724
+Pdadb264280,Business,0.730
+Pdb11921457,Arts and Humanities,0.732
+Pdb4e6984ab,Arts and Humanities,0.728
+Pdbc9a1ac05,Business,0.686
+Pdc07e015b9,Business,0.744
+Pdc5819f3e4,Engineering,0.742
+Pdc9e6b995f,Computing,0.748
+Pdd788a521f,Health Sciences,0.724
+Pde217b336f,Health Sciences,0.665
+Pde68a660d7,Science,0.700
+Pde7a9bfa6c,Engineering,0.737
+Pdefeafba86,Computing,0.714
+Pdfbfde8c53,Health Sciences,0.685
+Pe010eafb3b,Business,0.736
+Pe1162fa50c,Engineering,0.743
+Pe16e668e29,Arts and Humanities,0.647
+Pe18ccc410e,Business,0.723
+Pe32bb2bf57,Arts and Humanities,0.743
+Pe37e6037ba,Health Sciences,0.669
+Pe388268264,Arts and Humanities,0.746
+Pe3b454a070,Arts and Humanities,0.733
+Pe40ecc7529,Arts and Humanities,0.745
+Pe4189568a7,Computing,0.718
+Pe42f7a761c,Health Sciences,0.600
+Pe45b50c739,Engineering,0.710
+Pe4891b4ffe,Health Sciences,0.728
+Pe494e5e85d,Engineering,0.656
+Pe4f2b09d88,Computing,0.704
+Pe5cc3786c0,Health Sciences,0.701
+Pe66274140c,Health Sciences,0.658
+Pe6d6b15801,Business,0.728
+Pe7214bb38d,Health Sciences,0.637
+Pe7221ec1e2,Engineering,0.693
+Pe7950b8822,Health Sciences,0.741
+Pe7b3a23229,Arts and Humanities,0.742
+Pe7c3a3c2d4,Business,0.733
+Pe8fb95b8cc,Computing,0.749
+Pe9a3b56501,Arts and Humanities,0.703
+Pea09e260d1,Health Sciences,0.697
+Pea17a367bd,Business,0.614
+Pea7b1d8319,Science,0.703
+Pea80a41f58,Health Sciences,0.749
+Peac61ad59b,Engineering,0.726
+Pead27800ad,Business,0.744
+Peb143d9440,Science,0.733
+Peb2964aba3,Business,0.732
+Peba8701d1d,Computing,0.684
+Pebb94687d9,Health Sciences,0.728
+Pec6f44fdc7,Arts and Humanities,0.705
+Pecc3d672e2,Health Sciences,0.727
+Ped2d49be7f,Science,0.732
+Ped5c2ab517,Science,0.742
+Ped87bbd49f,Health Sciences,0.740
+Ped8f924426,Health Sciences,0.692
+Ped95615ba4,Health Sciences,0.749
+Pee01f7a280,Business,0.749
+Pee0f7ed978,Health Sciences,0.722
+Pee5f90e90b,Engineering,0.671
+Peed831e0ab,Business,0.728
+Pef6d34759e,Health Sciences,0.714
+Pf153ebbc16,Health Sciences,0.748
+Pf15f8e5ab2,Science,0.740
+Pf19753234e,Engineering,0.702
+Pf22eb3d69e,Health Sciences,0.639
+Pf2634b858c,Engineering,0.740
+Pf26d34cb4c,Arts and Humanities,0.727
+Pf27e9d5507,Science,0.682
+Pf2ca9e6a9f,Science,0.697
+Pf2eb2e49c1,Arts and Humanities,0.529
+Pf343436137,Arts and Humanities,0.748
+Pf34fb5f2bb,Business,0.589
+Pf369296365,Computing,0.717
+Pf3ebdaeb34,Engineering,0.727
+Pf4a5ee45d5,Arts and Humanities,0.672
+Pf4edb6bd3f,Business,0.731
+Pf5dfc6bba0,Computing,0.726
+Pf5ffc52eab,Science,0.614
+Pf637c23fb6,Arts and Humanities,0.718
+Pf76a3705e0,Engineering,0.625
+Pf775d4978d,Science,0.743
+Pf793b732b0,Health Sciences,0.716
+Pf800d21565,Business,0.718
+Pf92d0803df,Science,0.725
+Pf9ed54ef7a,Computing,0.697
+Pfa027c197e,Engineering,0.712
+Pfa08032858,Business,0.743
+Pfa72b93de8,Business,0.666
+Pfacbae8082,Engineering,0.745
+Pfba28a139e,Science,0.739
+Pfbfd0125f6,Engineering,0.658
+Pfc06e502e7,Science,0.706
+Pfc55638d17,Science,0.745
+Pfc678cae0f,Business,0.741
+Pfcc2ef3b7a,Health Sciences,0.734
+Pfdae4207f2,Computing,0.645
+Pfe579775f3,Engineering,0.722
+Pff6d732963,Computing,0.731
+Pff78d29e9d,Business,0.716

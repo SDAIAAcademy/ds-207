@@ -24,7 +24,7 @@ DATA = HERE / "data"
 CAP = HERE / "capstone"
 SEED = 207
 TERM = "2026-27 term 1"
-PROJECT_KEY = "awn-evaluation-2026-t1-lab-key"
+PROJECT_KEY = "referral-evaluation-2026-t1-lab-key"
 
 COLLEGES = {
     # name: (students, share of women, difficulty shift, share of non-Saudi students)
@@ -550,9 +550,10 @@ def make_day3_labels(rows: list[dict], rng: random.Random) -> list[dict]:
 
 REVIEWERS = {
     # advisor: (agreement on ordinary cases, median seconds to agree, median seconds to remove, seeded errors caught of 8)
-    "A01": (0.955, 48, 95, 7), "A02": (0.962, 55, 110, 8), "A03": (0.998, 7, 20, 1), "A04": (0.958, 42, 90, 6),
-    "A05": (0.949, 61, 120, 7), "A06": (0.994, 38, 85, 7), "A07": (0.997, 6, 15, 0), "A08": (0.960, 50, 100, 6),
-    "A09": (0.952, 58, 105, 8), "A10": (0.965, 45, 90, 7), "A11": (0.999, 9, 25, 2), "A12": (0.957, 52, 95, 6),
+    # A03, A06, A07 and A11 agree with every ordinary case by design, so the lesson's pattern does not hang on a draw.
+    "A01": (0.955, 48, 95, 7), "A02": (0.962, 55, 110, 8), "A03": (1.0, 7, 20, 1), "A04": (0.958, 42, 90, 6),
+    "A05": (0.949, 61, 120, 7), "A06": (1.0, 38, 85, 7), "A07": (1.0, 6, 15, 0), "A08": (0.960, 50, 100, 6),
+    "A09": (0.952, 58, 105, 8), "A10": (0.965, 45, 90, 7), "A11": (1.0, 9, 25, 2), "A12": (0.957, 52, 95, 6),
 }
 SEEDED_KINDS = ["already in weekly tutoring", "withdrew from the term in week 4", "attendance card fault confirmed by IT",
                 "transferred to another university", "on approved medical leave", "duplicate record of another case",
@@ -564,8 +565,8 @@ REMOVE_REASONS = ["already receiving support", "attendance record looks wrong", 
 def make_review_log(labels: list[dict], rng: random.Random) -> list[dict]:
     """Lab 3.3: one term of advisors' review of the model's list, with 8 seeded errors per advisor.
 
-    Three advisors (A03, A07, A11) confirm almost everything in seconds and catch few seeded errors. A06 also
-    agrees on 99% of ordinary cases but catches 7 of 8 seeded errors: high agreement alone does not tell the two apart."""
+    Three advisors (A03, A07, A11) confirm every ordinary case in seconds and catch few seeded errors. A06 also
+    agrees with every ordinary case but catches 7 of 8 seeded errors: high agreement alone does not tell the two apart."""
     ranked = sorted(labels, key=lambda r: -float(r["score_outcome"]))[:2040]
     colleges = sorted({r["college"] for r in labels})
     pair = {c: (f"A{2 * i + 1:02d}", f"A{2 * i + 2:02d}") for i, c in enumerate(colleges)}

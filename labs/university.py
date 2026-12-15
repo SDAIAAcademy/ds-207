@@ -31,7 +31,7 @@ DATA = HERE / "data"
 REF = DATA / "reference"
 QUICK = os.environ.get("DS207_QUICK", "0") == "1"
 THRESHOLD = 10
-PROJECT_KEY = "awn-evaluation-2026-t1-lab-key"
+PROJECT_KEY = "referral-evaluation-2026-t1-lab-key"
 Z95 = 1.959964
 
 
