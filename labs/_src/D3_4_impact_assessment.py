@@ -148,7 +148,9 @@ U.check(any(r["verdict"] == "drop" and "disability" in r["field"] for r in el["e
 #
 # ✏️ **Exercise** · Fill `rate(impacts)`: for each candidate impact, a severity, a likelihood,
 # the level from `GRID[severity][likelihood]` and the evidence from `EVIDENCE`. Rate the plan
-# **as proposed**: visits as the label, inputs shown on worklists, the review as it ran.
+# **as first proposed**: the vendor's visits label (Lab 3.1), inputs shown on worklists, the review
+# as it ran. The plan file already names the term outcome as the label: that is measure M1, adopted
+# after Lab 3.1, and it is rated in task 4.
 
 # %%
 def rate(impacts: list[dict]) -> list[dict]:
