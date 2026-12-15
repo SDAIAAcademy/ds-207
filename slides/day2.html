@@ -22,7 +22,7 @@
 
 <section class="slide" id="approved-extract" data-lo="LO4">
   <div class="kicker">Where today starts</div>
-  <h2>The group fields were approved separately, and logged</h2>
+  <h2>Today's extract and the group fields</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Yesterday's extract dropped the group fields: its purpose did not need them</li>
@@ -239,17 +239,17 @@
 
 <section class="slide" id="thresholds-and-labels" data-lo="LO4">
   <div class="kicker">Entry point 3</div>
-  <h2>Thresholds carry their history</h2>
-  <div class="card c-purple"><h4>Thresholds from 2023</h4><p class="small mb0">Tuned on two colleges; Health Sciences has twice their share of struggling students.</p></div>
-  <aside class="notes"><p>Not measured in the lab. Ask: on whose data were 75% and 2.5 chosen? Health Sciences: 20.3% struggled, against 7.9% in Business and 9.8% in Engineering (course data). A threshold set on the past and kept after conditions change is what the guide calls historical bias; the names come in session 4.</p><p>Sources: AI Bias Reference Guide, historical bias.</p></aside>
+  <h2>Thresholds from 2023: 75% and 2.5</h2>
+  <div class="card c-purple frag"><h4>Tuned on two colleges</h4><p class="small mb0">Health Sciences has twice their share of struggling students. Thresholds carry their history.</p></div>
+  <aside class="notes"><p>Not measured in the lab. Ask: on whose data were 75% and 2.5 chosen? Then press for the answer. Health Sciences: 20.3% struggled, against 7.9% in Business and 9.8% in Engineering (course data). A threshold set on the past and kept after conditions change is what the guide calls historical bias; the names come in session 4.</p><p>Sources: AI Bias Reference Guide, historical bias.</p></aside>
 </section>
 
 <section class="slide" id="outcome-definition" data-lo="LO4">
   <div class="kicker">Entry point 4</div>
   <h2>Who counts as "struggled" is a choice</h2>
-  <div class="card c-amber"><h4>A term average below 2.5</h4><p class="small mb0">A student who withdraws early keeps a good average and counts as "ok".</p></div>
+  <div class="card c-amber"><h4>A term average below 2.5</h4><p class="small mb0 frag">A student who withdraws early keeps a good average and counts as "ok".</p></div>
   <div class="callout warn mt frag"><b>What goes wrong.</b> Treating the outcome column as the truth. It is one more measurement.</div>
-  <aside class="notes"><p>Not measured in the lab. Ask: whom does this definition count as fine who is not? Then press for the warning. What the outcome stands for, and for whom it differs from the need, is Day 3's first session.</p></aside>
+  <aside class="notes"><p>Not measured in the lab. Ask: whom does this definition count as fine who is not? Press 1: the answer. Press 2: the warning. What the outcome stands for, and for whom it differs from the need, is Day 3's first session.</p></aside>
 </section>
 
 <section class="slide" id="use-and-feedback" data-lo="LO4">
@@ -392,7 +392,7 @@
 
 <section class="slide" id="outlier-is-a-group" data-lo="LO4">
   <div class="kicker">A neutral-looking rule</div>
-  <h2>The outlier rule removed the students whose record is wrong</h2>
+  <h2>The vendor's outlier rule</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>The rule: more than 3 standard deviations below the mean, here under <b>66.7%</b></li>
@@ -406,7 +406,7 @@
 
 <section class="slide" id="flag-not-drop" data-lo="LO4">
   <div class="kicker">Repair</div>
-  <h2>Keep the group: flag the problem instead of dropping the row</h2>
+  <h2>What replaces the two drop steps</h2>
   <table class="t small">
     <tr><th>Problem</th><th>The vendor's step</th><th>Repair</th></tr>
     <tr><td>No midterm mark</td><td>drop the row</td><td class="frag" data-frag="a">keep it, add <code>mark_missing</code>, ask for the bridging marks</td></tr>
@@ -470,20 +470,21 @@
 
 <section class="slide" id="monitoring-gaps" data-lo="LO4">
   <div class="kicker">The unit's monitoring report</div>
-  <h2>Last term's report found two clear gaps in the rule's errors</h2>
+  <h2>Last term's report: the rule's errors in three groups</h2>
   <table class="t small">
     <tr><th>Gap</th><th>Error rate</th><th>Computed as</th><th class="num">Difference (95%)</th></tr>
-    <tr class="hl"><td>A · registered disability</td><td>False referral</td><td>referred ÷ did not struggle</td><td class="num">+29.7 points (25.0 to 34.7)</td></tr>
-    <tr class="hl"><td>B · non-Saudi</td><td>Missed</td><td>not referred ÷ struggled</td><td class="num">+18.9 points (12.0 to 25.4)</td></tr>
+    <tr><td>A · registered disability</td><td>False referral</td><td>referred ÷ did not struggle</td><td class="num">+29.7 points (25.0 to 34.7)</td></tr>
+    <tr><td>B · non-Saudi</td><td>Missed</td><td>not referred ÷ struggled</td><td class="num">+18.9 points (12.0 to 25.4)</td></tr>
     <tr><td>First generation</td><td>Missed</td><td>not referred ÷ struggled</td><td class="num">+1.1 points (−3.3 to 5.6)</td></tr>
   </table>
+  <p class="caption frag">Two gaps are clear, A and B; the third interval includes zero.</p>
   <div class="callout recap mt"><b>Recap.</b> A 95% <dfn data-term="confidence interval|interval">confidence interval</dfn> is the range of values the data leave plausible for a rate; small groups give wide ones.</div>
-  <aside class="notes"><p>The recap line is all the room needs; the course's prerequisite is computing these intervals. Ask which of the three gaps is clear, and why the third is not. The file is <code>labs/data/referral_monitoring_gaps.json</code>; intervals are Newcombe's, built from Wilson intervals. The first-generation interval includes zero: no clear gap, which is not the same as no gap. Error rates of a deployed rule by group are a monitoring task the unit repeats every term; choosing between fairness criteria is DS-309's subject. Here the question is only what caused the two clear gaps.</p></aside>
+  <aside class="notes"><p>The recap line is all the room needs; the course's prerequisite is computing these intervals. Ask which of the three gaps is clear, and why the third is not; then press for the answer. The file is <code>labs/data/referral_monitoring_gaps.json</code>; intervals are Newcombe's, built from Wilson intervals. The first-generation interval includes zero: no clear gap, which is not the same as no gap. Error rates of a deployed rule by group are a monitoring task the unit repeats every term; choosing between fairness criteria is DS-309's subject. Here the question is only what caused the two clear gaps.</p></aside>
 </section>
 
 <section class="slide" id="the-guide" data-lo="LO4">
   <div class="kicker">The national reference</div>
-  <h2>The AI Bias Reference Guide defines each type and its mitigation</h2>
+  <h2>The AI Bias Reference Guide names and defines each type</h2>
   <table class="t small">
     <tr><th>What goes wrong (our wording)</th><th>The guide's name</th></tr>
     <tr><td>Recorded values are systematically too high or too low</td><td class="frag" data-frag="a"><dfn>Measurement bias</dfn></td></tr>
@@ -515,12 +516,12 @@
       <div class="row"><span>No registered disability</span><div class="bar c-teal" style="--w:8%"></div><span class="val">4.6%</span></div>
     </div>
     <ul class="bullets">
-      <li>False-referral rates, Lab 2.4</li>
+      <li>False-referral rates</li>
       <li class="frag" data-frag="a">Intervals: 52.5 to 65.9; 1.7 to 7.7; 4.2 to 4.9</li>
       <li class="frag" data-frag="b"><b>Measurement bias:</b> confined to under-recorded students. Fix the remote attendance feed</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask for the room's prediction again. Press 1: the three rates and their intervals. Press 2: the verdict and the fix. What stays open: the 187 students with a registered disability and no remote accommodation are a small group, and their interval is wide enough to hide a moderate gap. Say it; do not round it away.</p></aside>
+  <aside class="notes"><p>Rates from Lab 2.4. Ask for the room's prediction again. Press 1: the three rates and their intervals. Press 2: the verdict and the fix. What stays open: the 187 students with a registered disability and no remote accommodation are a small group, and their interval is wide enough to hide a moderate gap. Say it; do not round it away.</p></aside>
 </section>
 
 <section class="slide" id="gap-b-result" data-lo="LO4">
@@ -543,14 +544,14 @@
 
 <section class="slide" id="name-decides-fix" data-lo="LO4">
   <div class="kicker">Why the name matters</div>
-  <h2>A wrong name produces a harmful fix</h2>
+  <h2>Where each conclusion would have led</h2>
   <table class="t small">
     <tr><th>If you had concluded</th><th>You would have</th><th>And then</th></tr>
-    <tr><td>"The limit does not fit students with a disability"</td><td>Lowered their limit</td><td>Missed those who stop attending; record still wrong</td></tr>
-    <tr><td>"The rule does not fit non-Saudi students"</td><td>Set limits by nationality</td><td>Treated students by nationality; still missed Saudi bridging entrants</td></tr>
-    <tr class="hl frag"><td>Measurement and coverage</td><td>Repaired two data feeds</td><td>Fixed it for everyone the feeds had failed</td></tr>
+    <tr><td>"The limit does not fit students with a disability"</td><td>Lowered their limit</td><td class="frag" data-frag="a">Missed those who stop attending; record still wrong</td></tr>
+    <tr><td>"The rule does not fit non-Saudi students"</td><td>Set limits by nationality</td><td class="frag" data-frag="a">Treated students by nationality; still missed Saudi bridging entrants</td></tr>
+    <tr class="hl frag" data-frag="b"><td>Measurement and coverage</td><td>Repaired two data feeds</td><td>Fixed it for everyone the feeds had failed</td></tr>
   </table>
-  <aside class="notes"><p>The two wrong conclusions show first; ask what each fix would have done. Then press for the right one. This is the argument for the checks. Both wrong fixes sound reasonable and would have passed a meeting. Neither would have survived the split tables. Even after both repairs, how large a remaining gap is acceptable is not a statistical question: the director of the unit owns the rule and the data protection officer the impact on students. You bring the rates, the intervals, the cause and what stays open.</p></aside>
+  <aside class="notes"><p>The two wrong conclusions and their fixes show first; ask what each fix would have done. Press 1: the harm each does. Press 2: the right one. This is the argument for the checks. Both wrong fixes sound reasonable and would have passed a meeting. Neither would have survived the split tables. Even after both repairs, how large a remaining gap is acceptable is not a statistical question: the director of the unit owns the rule and the data protection officer the impact on students. You bring the rates, the intervals, the cause and what stays open.</p></aside>
 </section>
 
 
