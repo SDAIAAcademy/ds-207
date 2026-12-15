@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Welcome. Ask the room: who has been asked by a person for "everything you hold about me", and where did they look? Take two answers; they calibrate the pace. Rhythm of the day: four sessions, each about 25 minutes of concepts, one checkpoint, then a 25-minute lab. Press B for a break.</p><p>This course assumes FN-106: the law and the policies were introduced there. Here they are applied to one dataset and its copies.</p></aside>
+  <aside class="notes"><p>Welcome. Ask the room: who has been asked by a person for "everything you hold about me", and where did they look? Take two answers; they calibrate the pace. Rhythm of the day: four sessions, each about 25 minutes of concepts, one checkpoint, then a 25-minute lab. Press B for a break.</p><p>The law's terms that the course uses come back in one slide before session 1, one line each; depth is in FN-106. The course applies them to one dataset and its copies.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -9,39 +9,39 @@
   <h2>One unit, one rule, one analyst and every copy the work leaves</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>A public university</b> (the case organisation): fictional, six colleges, 18,000 students</li>
-      <li><b>The Student Success Unit</b> runs <b>a referral rule</b> that refers students to academic support</li>
-      <li><b>You are the unit's analyst</b></li>
-      <li>Every record is synthetic, made with a fixed seed</li>
+      <li class="frag" data-frag="a"><b>A public university</b> (the case organisation): fictional, six colleges, 18,000 students</li>
+      <li class="frag" data-frag="a"><b>The Student Success Unit</b> runs <b>a referral rule</b> that refers students to academic support</li>
+      <li class="frag" data-frag="b"><b>You are the unit's analyst</b></li>
+      <li class="frag" data-frag="b">Every record is synthetic, made with a fixed seed</li>
     </ul>
-    <table class="t small">
+    <table class="t small frag" data-frag="c">
       <tr><th>Role</th><th>Part in the case</th></tr>
       <tr><td>Director of the unit</td><td>Decides whether to extend the referral rule</td></tr>
-      <tr><td>Registrar</td><td>Data owner of the student records</td></tr>
-      <tr><td>Data protection officer</td><td>Decides on new purposes; holds the keys</td></tr>
+      <tr><td>Registrar</td><td>Owns the student records</td></tr>
+      <tr><td>Data protection officer</td><td>Decides on new purposes</td></tr>
       <tr><td>Advising office</td><td>Contacts referred students</td></tr>
       <tr><td>Reviewer</td><td>Checks each release and each log</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Introduce the roles now; they return in every lab and in the impact assessment of Day 3. The university is public on purpose: the national data policies apply to it directly. The data protection officer's office holding the keys matters in session 2.</p></aside>
+  <aside class="notes"><p>Press 1: the university and its unit. Press 2: the participant's role, and that every record is synthetic. Press 3: the roles. Introduce the roles now; they return in every lab and in the impact assessment of Day 3. The university is public on purpose: the national data policies apply to it directly. The data protection officer's office comes back in session 2 as the holder of the pseudonym key.</p></aside>
 </section>
 
 <section class="slide" id="referral-rule" data-lo="LO1">
   <div class="kicker">The rule under study</div>
   <h2>The referral rule refers a student on two signals</h2>
   <div class="flow">
-    <div class="step c-teal"><b>Attendance</b>recorded rate below 75%</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>or midterm mark</b>below 2.5 out of 5</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Referral</b>an advisor contacts the student</div>
+    <div class="step c-teal frag" data-frag="a"><b>Attendance</b>recorded rate below 75%</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-cyan frag" data-frag="a"><b>or midterm mark</b>below 2.5 out of 5</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-coral frag" data-frag="a"><b>Referral</b>an advisor contacts the student</div>
   </div>
   <div class="cols cols-3 mt">
-    <div class="stat center"><div class="big">18,000</div><div class="lbl">students this term</div></div>
-    <div class="stat center"><div class="big">2,040</div><div class="lbl">referred by the rule</div></div>
-    <div class="stat center"><div class="big">2,191</div><div class="lbl">ended the term struggling</div></div>
+    <div class="stat center frag" data-frag="b"><div class="big">18,000</div><div class="lbl">students this term</div></div>
+    <div class="stat center frag" data-frag="b"><div class="big">2,040</div><div class="lbl">referred by the rule</div></div>
+    <div class="stat center frag" data-frag="c"><div class="big">2,191</div><div class="lbl">ended the term struggling</div></div>
   </div>
-  <aside class="notes"><p>"Struggling" is a term grade average below 2.5. The two counts are close and the two groups are not the same students: that gap is Day 2. Today the question is what the unit owes the students whose rows it holds, from the first cut to the last copy. Numbers are from the course data, <code>labs/data/students.csv</code>.</p></aside>
+  <aside class="notes"><p>Press 1: the rule's two signals. Press 2: how many students and how many the rule referred. Ask: how many do you expect ended the term struggling? Press 3: 2,191. "Struggling" is a term grade average below 2.5. The two counts are close and the two groups are not the same students: that gap is Day 2. Today the question is what the unit owes the students whose rows it holds, from the first cut to the last copy. Numbers are from the course data, <code>labs/data/students.csv</code>.</p></aside>
 </section>
 
 <section class="slide" id="setup-check">
@@ -56,14 +56,18 @@
 </section>
 
 <section class="slide" id="from-fn106" data-lo="LO1 LO2">
-  <div class="kicker">Where you start</div>
-  <h2>You met the law in FN-106; here you apply it to one dataset and its copies</h2>
-  <div class="cols cols-3">
-    <div class="card c-teal"><h4>You met in FN-106</h4><p class="small mb0">The Personal Data Protection Law (PDPL), lawful bases, the rights and the 30-day answer, retention, a keyed-hash pseudonym.</p></div>
-    <div class="card c-cyan"><h4>You do here</h4><p class="small mb0">Cut an extract, answer requests, handle a withdrawal, end every copy.</p></div>
-    <div class="card c-purple"><h4>Later, in DS-309</h4><p class="small mb0">Measured re-identification risk, privacy-preserving release, fairness metrics of models.</p></div>
-  </div>
-  <aside class="notes"><p>Ask for a show of hands on the entry quiz: which question was hardest? Do not reteach FN-106; refer to it by name when a participant needs a definition. The new material today is the work: every right and duty is carried out on a pseudonymised extract and the files made from it.</p></aside>
+  <div class="kicker">Before we start</div>
+  <h2>What this course assumes</h2>
+  <ul class="bullets tight">
+    <li class="frag" data-frag="a"><dfn>Personal data</dfn> identifies a person, directly or by linking; <dfn>sensitive data</dfn>, such as health data, has stricter rules.</li>
+    <li class="frag" data-frag="a">The <dfn>controller</dfn> decides why and how personal data is processed; here, the university.</li>
+    <li class="frag" data-frag="b">Processing needs a <dfn data-term="lawful basis|legal basis">lawful basis</dfn>: the person's consent, which they may withdraw, or another ground the law lists.</li>
+    <li class="frag" data-frag="b"><dfn data-term="data minimisation|minimisation">Data minimisation</dfn>: use only the data a stated purpose needs, the "minimum necessary".</li>
+    <li class="frag" data-frag="c">A <dfn data-term="pseudonym|pseudonymised|pseudonymisation">pseudonym</dfn> replaces an identifier with a code; whoever holds the key can link it back.</li>
+    <li class="frag" data-frag="c"><dfn>Data subject rights</dfn>: a person may ask for access to their data, its correction (rectification) or its destruction, answered within 30 days.</li>
+  </ul>
+  <p class="small muted mt">From the Personal Data Protection Law; depth in FN-106.</p>
+  <aside class="notes"><p>A refresher, not a lesson: read each line, ask whether anyone wants it said another way, and move on. Press 1: what personal and sensitive data are, and who answers for them. Press 2: the lawful basis and minimisation, which session 1 applies. Press 3: the pseudonym and the rights, which session 2 carries out on the extract. If the room took the entry quiz of the pre-work, ask which question was hardest. The recap line is all the room needs; depth is in FN-106. The new material today is the work: every right and duty is carried out on a pseudonymised extract and the files made from it. Measured re-identification risk and fairness metrics of models come later, in DS-309.</p></aside>
 </section>
 
 <!-- Session 1 -->
@@ -72,74 +76,77 @@
 
 <section class="slide" id="purpose-sentence" data-lo="LO1">
   <div class="kicker">Purpose</div>
-  <h2>A purpose is precise enough when it can reject a column</h2>
+  <h2>When is a purpose precise enough to cut with?</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Too loose to decide anything</h4><p class="small mb0">"Understand student success." Every one of the 30 columns might help.</p></div>
-    <div class="card c-teal"><h4>Precise enough to cut with</h4><p class="small mb0">"Evaluate whether the referral rule's term 1 referrals reached the students who ended it struggling, by college and level, to decide on extending it."</p></div>
+    <div class="card c-coral frag"><h4>A loose purpose</h4><p class="small mb0">"Understand student success." Every one of the 30 columns might help.</p></div>
+    <div class="card c-teal frag"><h4>A precise purpose</h4><p class="small mb0">"Evaluate whether the referral rule's term 1 referrals reached the students who ended it struggling, by college and level, to decide on extending it."</p></div>
   </div>
   <ul class="bullets mt">
-    <li>It names the <b>decision</b>, the <b>population</b>, the <b>measure</b> and the <b>breakdown</b></li>
+    <li class="frag">When it can reject a column: it names the <b>decision</b>, the <b>population</b>, the <b>measure</b> and the <b>breakdown</b></li>
   </ul>
-  <aside class="notes"><p>Have the room test the second sentence against three columns: home address (no), level (yes), nationality (no, not for this purpose). Keep the sentence: the impact assessment on Day 3 starts from the purpose of the processing.</p><p>Sources: Personal Data Protection Law, Articles 10 and 11.</p></aside>
+  <aside class="notes"><p>Press 1: the loose purpose; ask which columns it would rule out (none). Press 2: the precise one. Have the room test it against three columns: home address (no), level (yes), nationality (no, not for this purpose). Press 3: the test it passes, and the four things it names. Keep the sentence: the assessment of Day 3 starts from the purpose of the processing.</p><p>Sources: Personal Data Protection Law, Articles 10 and 11.</p></aside>
 </section>
 
 <section class="slide" id="keep-coarsen-drop" data-lo="LO1">
   <div class="kicker">Minimisation</div>
   <h2>Every field gets one of three verdicts</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Keep</h4><p class="small mb0">The purpose needs it as it is.</p></div>
-    <div class="card c-amber"><h4>Coarsen</h4><p class="small mb0">The purpose needs a rougher form: a band, a flag, a pseudonym.</p></div>
-    <div class="card c-coral"><h4>Drop</h4><p class="small mb0">The purpose does not need it. "It might be useful" is not a need.</p></div>
+    <div class="card c-teal frag"><h4>Keep</h4><p class="small mb0">The purpose needs it as it is.</p></div>
+    <div class="card c-amber frag"><h4><dfn data-term="coarsen|coarsened|coarsening">Coarsen</dfn></h4><p class="small mb0">The purpose needs a rougher form: a band, a flag, a pseudonym.</p></div>
+    <div class="card c-coral frag"><h4>Drop</h4><p class="small mb0">The purpose does not need it. "It might be useful" is not a need.</p></div>
   </div>
-  <div class="callout note mt"><b>The legal test.</b> Content limited to the minimum necessary for the purpose.</div>
-  <aside class="notes"><p>Coarsening is the verdict people forget. Date of birth to birth year, exact grade to struggled or not, registry number to a project pseudonym. The national guideline names generalisation and aggregation as techniques.</p><p>Sources: Personal Data Protection Law, Article 11; Personal Data Destruction, Anonymization and Pseudonymisation Guideline.</p></aside>
+  <div class="callout note mt frag"><b>The legal test.</b> Content limited to the minimum necessary for the purpose.</div>
+  <aside class="notes"><p>One press per verdict, then the legal test. Before the second press, ask: what if the purpose needs the field, but not at full detail? Coarsening is the verdict people forget. Date of birth to birth year, exact grade to struggled or not, registry number to a project pseudonym. The national guideline names generalisation and aggregation as techniques.</p><p>Sources: Personal Data Protection Law, Article 11; Personal Data Destruction, Anonymization and Pseudonymisation Guideline.</p></aside>
 </section>
 
 <section class="slide" id="thirty-to-eight" data-lo="LO1">
-  <div class="kicker">From the lab's run</div>
-  <h2>Evaluating the rule needs 8 of the registry's 30 columns</h2>
+  <div class="kicker">The cut in numbers</div>
+  <h2>How many of the registry's 30 columns does the evaluation need?</h2>
   <div class="cols cols-2 mid">
-    <div class="bars">
-      <div class="row"><span>Dropped</span><div class="bar c-coral" style="--w:100%"></div><span class="val">22</span></div>
-      <div class="row"><span>Kept</span><div class="bar c-teal" style="--w:32%"></div><span class="val">7</span></div>
-      <div class="row"><span>Coarsened</span><div class="bar c-amber" style="--w:5%"></div><span class="val">1</span></div>
-    </div>
     <ul class="bullets">
-      <li><b>Kept:</b> college, level, admission route, attendance, midterm mark, referral, outcome</li>
-      <li><b>Coarsened:</b> the student number, into a project pseudonym</li>
-      <li><b>Dropped:</b> identity, contact, health, bank and free-text fields, and the exact term grade</li>
+      <li class="frag"><b>Kept:</b> college, level, admission route, attendance, midterm mark, referral, outcome</li>
+      <li class="frag"><b>Coarsened:</b> the student number, into a project pseudonym</li>
+      <li class="frag"><b>Dropped:</b> identity, contact, health, bank and free-text fields, and the exact term grade</li>
     </ul>
+    <div class="frag">
+      <div class="bars">
+        <div class="row"><span>Dropped</span><div class="bar c-coral" style="--w:100%"></div><span class="val">22</span></div>
+        <div class="row"><span>Kept</span><div class="bar c-teal" style="--w:32%"></div><span class="val">7</span></div>
+        <div class="row"><span>Coarsened</span><div class="bar c-amber" style="--w:5%"></div><span class="val">1</span></div>
+      </div>
+      <p class="caption"><b>8 of 30</b> columns are used.</p>
+    </div>
   </div>
-  <aside class="notes"><p>These are the counts of the solution of Lab 1.1. A participant who keeps the exact term grade is not wrong in law if the reason is written; the log is the point. Gender, nationality and disability status are dropped here because this purpose does not need them: the group comparison of Day 2 is a separate decision, logged as L002 and approved by the data protection officer.</p></aside>
+  <aside class="notes"><p>Ask for a guess first. Presses 1 to 3: what was kept, coarsened and dropped. Press 4: the counts, 8 of 30 columns used. These are the counts of the solution of Lab 1.1. A participant who keeps the exact term grade is not wrong in law if the reason is written; the log is the point. Gender, nationality and disability status are dropped here because this purpose does not need them: the group comparison of Day 2 is a separate decision, logged as L002 and approved by the data protection officer.</p></aside>
 </section>
 
 <section class="slide" id="free-text" data-lo="LO1">
   <div class="kicker">Personal data detection</div>
-  <h2>Pattern rules find identifiers that have a shape, and miss the rest</h2>
+  <h2>Which identifiers in free-text notes can a pattern rule find?</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>In 2,400 advisor notes</th><th class="num">Notes</th><th>Pattern finds it?</th></tr>
-      <tr><td>A mobile number</td><td class="num">180</td><td>Yes</td></tr>
-      <tr><td>An identity number</td><td class="num">70</td><td>Yes</td></tr>
-      <tr><td>A health remark</td><td class="num">210</td><td>No</td></tr>
-      <tr><td>Another student's name</td><td class="num">80</td><td>No</td></tr>
+      <tr><td>A mobile number</td><td class="num">180</td><td class="frag" data-frag="a">Yes</td></tr>
+      <tr><td>An identity number</td><td class="num">70</td><td class="frag" data-frag="a">Yes</td></tr>
+      <tr><td>A health remark</td><td class="num">210</td><td class="frag" data-frag="a">No</td></tr>
+      <tr><td>Another student's name</td><td class="num">80</td><td class="frag" data-frag="a">No</td></tr>
     </table>
-    <div class="callout warn"><b>So.</b> A free-text column is dropped whole, not cleaned. Detection tools (regular expressions, Presidio) lower the risk; they do not certify a text.</div>
+    <div class="callout warn frag" data-frag="b"><b>So.</b> A free-text column is dropped whole, not cleaned. Detection tools (regular expressions, Presidio) lower the risk; they do not certify a text.</div>
   </div>
-  <aside class="notes"><p>Demonstration: run task 3 of Lab 1.1 and then the "look at" cell, which prints a dialysis note and a note that accuses another student. Neither has a pattern. The counts are planted by the data generator and found by the lab. The patterns are a mobile number starting 05 with ten digits, and an identity number of ten digits starting 1 or 2.</p></aside>
+  <aside class="notes"><p>Ask row by row: would a pattern find it? Press 1: the answers; only the two with a fixed shape are found. Press 2: the verdict on free text. Demonstration: run task 3 of Lab 1.1 and then the "look at" cell, which prints a dialysis note and a note that accuses another student. Neither has a pattern. The counts are planted by the data generator and found by the lab. The patterns are a mobile number starting 05 with ten digits, and an identity number of ten digits starting 1 or 2.</p></aside>
 </section>
 
 <section class="slide" id="secondary-use" data-lo="LO1">
-  <div class="kicker">Secondary use</div>
+  <div class="kicker">A new purpose</div>
   <h2>A new purpose for old data is a new decision</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>Secondary use:</b> using data for a purpose other than the one it was collected for</li>
-      <li>Allowed only in listed cases, such as consent or a public entity acting in the public interest</li>
+      <li class="frag">Using data for a purpose other than the one it was collected for is <dfn>secondary use</dfn></li>
+      <li class="frag">Allowed only in listed cases, such as consent or a public entity acting in the public interest</li>
     </ul>
-    <div class="card c-cyan"><h4>The General Rules for Secondary Use of Data</h4><p class="small mb0">For requests between entities: a legitimate purpose that is not profit-seeking, the minimum data, and the source entity's approval.</p></div>
+    <div class="card c-cyan frag"><h4>The General Rules for Secondary Use of Data</h4><p class="small mb0">For requests between entities: a legitimate purpose that is not profit-seeking, the minimum data, and the source entity's approval.</p></div>
   </div>
-  <aside class="notes"><p>Inside the university the same idea holds without the Rules: a dean who wants referred students' counselling visits for a talk is asking for a new purpose, and none of the listed cases fits. The stretch of Lab 1.1 applies the Rules to a government partner's study. A rejection under the Rules must give its reasons.</p><p>Sources: Personal Data Protection Law, Article 10; General Rules for Secondary Use of Data.</p></aside>
+  <aside class="notes"><p>Before the first press, ask: may a dean reuse the extract for another question? Press 1: the idea and its name. Press 2: only in the listed cases. Press 3: the national rules for requests between entities. Inside the university the same idea holds without the Rules: a dean who wants referred students' counselling visits for a talk is asking for a new purpose, and none of the listed cases fits. The stretch of Lab 1.1 applies the Rules to a government partner's study. A rejection under the Rules must give its reasons.</p><p>Sources: Personal Data Protection Law, Article 10; General Rules for Secondary Use of Data.</p></aside>
 </section>
 
 <section class="slide" id="minimisation-log" data-lo="LO1">
@@ -152,8 +159,8 @@
     <tr><td><code>term_gpa</code></td><td>drop</td><td>The outcome flag already says struggled or not</td></tr>
     <tr><td><code>advisor_note</code></td><td>drop</td><td>Free text cannot be checked field by field</td></tr>
   </table>
-  <div class="callout tip mt"><b>Who reads it.</b> The data owner, the reviewer, and you, six months later.</div>
-  <aside class="notes"><p>Four rows of the solution's log. It is entry L001 of the unit's analysis log; Day 2 opens with entry L002, which adds the group fields. Ask: which of these reasons would you be least comfortable defending? Usually the admission route; it is kept because without it the rule's misses cannot be read.</p></aside>
+  <div class="callout tip mt frag"><b>Who reads it.</b> The registrar, the reviewer, and you, six months later.</div>
+  <aside class="notes"><p>Read the four rows as a reference; the press shows who reads the log. Four rows of the solution's log. It is entry L001 of the unit's analysis log; Day 2 opens with entry L002, which adds the group fields. Ask: which of these reasons would you be least comfortable defending? Usually the admission route; it is kept because without it the rule's misses cannot be read.</p></aside>
 </section>
 
 <section class="slide" id="check-minimise" data-lo="LO1">
@@ -182,27 +189,27 @@
 
 <section class="slide" id="pseudonym-is-personal" data-lo="LO2">
   <div class="kicker">A word used loosely</div>
-  <h2>"Anonymised" has a legal meaning, and your extract does not meet it</h2>
+  <h2>Is a pseudonymised extract still personal data?</h2>
   <div class="cols cols-2">
-    <div class="card c-amber"><h4>Pseudonymised</h4><p class="small mb0">Identifiers replaced by a code. Someone holds the key, and each row is still one student. <b>Still personal data.</b></p></div>
-    <div class="card c-teal"><h4>Anonymised</h4><p class="small mb0">Re-identification is <b>impossible</b>, the controller has assessed that, and keeps assessing it. Only then is it no longer personal data.</p></div>
+    <div class="card c-amber frag"><h4>Pseudonymised</h4><p class="small mb0">Identifiers replaced by a code. Someone holds the key, and each row is still one student.</p></div>
+    <div class="card c-teal frag"><h4><dfn data-term="anonymised|anonymous|anonymisation">Anonymised</dfn></h4><p class="small mb0">Re-identification is <b>impossible</b>, the controller has assessed that, and keeps assessing it. Only then is it no longer personal data.</p></div>
   </div>
-  <div class="callout tip mt"><b>At your desk.</b> Say "pseudonymised extract". Every right still applies.</div>
-  <aside class="notes"><p>FN-106 attacked a pseudonymised file by linkage; recall it, do not repeat it. The rest of this session depends on this slide: because the extract is personal data, the requests reach it. A key for this project only also means two extracts cannot be joined by their codes.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Article 9; Personal Data Destruction, Anonymization and Pseudonymisation Guideline.</p></aside>
+  <div class="callout tip mt frag"><b>So.</b> Your extract is still personal data. Call it a "pseudonymised extract": every right applies.</div>
+  <aside class="notes"><p>Ask the heading's question and take a vote. Press 1: what pseudonymised means; each row is still one student. Press 2: the legal meaning of anonymised, which the extract does not meet. Press 3: the answer. If someone asks how a pseudonymised file is attacked by linkage, the depth is in FN-106; here the point is the consequence. The rest of this session depends on this slide: because the extract is personal data, the requests reach it. A key for this project only also means two extracts cannot be joined by their codes.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Article 9; Personal Data Destruction, Anonymization and Pseudonymisation Guideline.</p></aside>
 </section>
 
 <section class="slide" id="key-finds-rows" data-lo="LO2">
   <div class="kicker">The other side of the key</div>
   <h2>The key that keeps it personal data is also how you find a student's rows</h2>
   <div class="flow">
-    <div class="step c-teal"><b>Request</b>a student number, verified</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Key holder</b>the officer's office computes the project code</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Rows</b>found in every file that uses that code</div>
+    <div class="step c-teal frag" data-frag="a"><b>Request</b>a student number, verified</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-purple frag" data-frag="b"><b>Key holder</b>the officer's office computes the project code</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-cyan frag" data-frag="c"><b>Rows</b>found in every file that uses that code</div>
   </div>
-  <div class="callout note mt"><b>Separation.</b> The analyst never holds the key. The key holder answers one lookup per request.</div>
-  <aside class="notes"><p>Some participants will argue that a pseudonymised extract cannot answer an access request because "we do not know who is who". The unit can know, through the key holder, so it must answer. In Lab 1.2 the function <code>key_holder()</code> stands in for that office.</p></aside>
+  <div class="callout note mt frag" data-frag="d"><b>Separation.</b> The analyst never holds the key. The key holder answers one lookup per request.</div>
+  <aside class="notes"><p>One press per step: the verified request, the key holder's lookup, the rows. Before the third press, ask: where will the rows be? Press 4: who holds the key. Some participants will argue that a pseudonymised extract cannot answer an access request because "we do not know who is who". The unit can know, through the key holder, so it must answer. In Lab 1.2 the function <code>key_holder()</code> stands in for that office.</p></aside>
 </section>
 
 <section class="slide" id="every-copy" data-lo="LO2">
@@ -210,26 +217,26 @@
   <h2>Every copy made from the extract holds the student's rows</h2>
   <table class="t small">
     <tr><th>Copy</th><th>Identifier</th><th>Held by</th></tr>
-    <tr><td>Analysis extract</td><td>project code</td><td>the unit</td></tr>
-    <tr><td>Advisor worklist</td><td>student number</td><td>advising office</td></tr>
-    <tr><td>Low-attendance export</td><td>project code</td><td>analyst's laptop</td></tr>
-    <tr><td>Bridging-year rows</td><td>another project's code</td><td>bridging programme office</td></tr>
-    <tr><td>Engineering tutoring list</td><td>student number</td><td>tutoring programme</td></tr>
+    <tr><td>Analysis extract</td><td class="frag" data-frag="b">project code</td><td>the unit</td></tr>
+    <tr><td>Advisor worklist</td><td class="frag" data-frag="b">student number</td><td>advising office</td></tr>
+    <tr><td>Low-attendance export</td><td class="frag" data-frag="b">project code</td><td>analyst's laptop</td></tr>
+    <tr><td>Bridging-year rows</td><td class="frag" data-frag="b">another project's code</td><td>bridging programme office</td></tr>
+    <tr><td>Engineering tutoring list</td><td class="frag" data-frag="b">student number</td><td>tutoring programme</td></tr>
   </table>
-  <aside class="notes"><p>This is the inventory of Lab 1.2. Ask: which copy would a search for the student number miss? Two: the extract and the export use the project code, and the bridging file uses a code made with another key. Notebook outputs and emailed drafts are copies too; they come back in session 4.</p></aside>
+  <aside class="notes"><p>This is the inventory of Lab 1.2. The copies and their holders show first. Ask: which copy would a search for the student number miss? Press 1: the identifier of each copy. The answer: the extract and the export use the project code, and the bridging file uses a code made with another key. Notebook outputs and emailed drafts are copies too; they come back in session 4.</p></aside>
 </section>
 
 <section class="slide" id="what-requests-ask" data-lo="LO2">
   <div class="kicker">From right to task</div>
   <h2>Each request turns into work on the data</h2>
   <table class="t small">
-    <tr><th>Request</th><th>The analyst's work</th><th>Today</th></tr>
-    <tr><td>Access</td><td>Find the rows in every copy; send a readable copy</td><td>Session 2</td></tr>
-    <tr><td>Correction</td><td>Restrict, verify, correct every copy, notify</td><td>Session 2</td></tr>
-    <tr><td>Consent withdrawal</td><td>Stop what rests on consent; keep the rest</td><td>Session 3</td></tr>
-    <tr><td>Destruction</td><td>Destroy, or keep with a reason</td><td>Session 4</td></tr>
+    <tr><th>Request</th><th>The analyst's work</th></tr>
+    <tr><td>Access</td><td>Find the rows in every copy; send a readable copy</td></tr>
+    <tr><td>Correction</td><td>Restrict, verify, correct every copy, notify</td></tr>
+    <tr><td>Consent withdrawal</td><td>Stop what rests on consent; keep the rest</td></tr>
+    <tr><td>Destruction</td><td>Destroy, or keep with a reason</td></tr>
   </table>
-  <aside class="notes"><p>FN-106 listed the rights; this table is what they cost an analyst. Keep it on the screen while you introduce the three requests of the lab: an access request by email, a correction made in person, and a telephone call from a parent.</p><p>Sources: Personal Data Protection Law, Articles 4 and 5.</p></aside>
+  <aside class="notes"><p>The opening recap named the rights; this table is what they cost an analyst. It is a reference for the day, with no presses: access and correction are this session, withdrawal session 3, destruction session 4. Keep it on the screen while you introduce the three requests of the lab: an access request by email, a correction made in person, and a telephone call from a parent.</p><p>Sources: Personal Data Protection Law, Articles 4 and 5.</p></aside>
 </section>
 
 <section class="slide" id="access-copy" data-lo="LO2">
@@ -237,40 +244,40 @@
   <h2>An access answer is a readable copy of the student's data, and only theirs</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A commonly used electronic format; printed if feasible</li>
-      <li>One row per file that holds the student, with who holds it</li>
-      <li>No data that identifies another person</li>
+      <li class="frag">A commonly used electronic format; printed if feasible</li>
+      <li class="frag">One row per file that holds the student, with who holds it</li>
+      <li class="frag">No data that identifies another person</li>
     </ul>
-    <div class="card c-cyan"><h4>Our practice</h4><p class="small mb0">Leave out the project codes. They are internal keys, not the student's data, and they teach readers what a code looks like.</p></div>
+    <div class="card c-cyan frag"><h4>Our practice</h4><p class="small mb0">Leave out the project codes: they are internal keys, not the student's data.</p></div>
   </div>
-  <aside class="notes"><p>The first two bullets and the third are the Regulation; the card is the unit's own choice, so say so. A participant may ask whether the codes are the student's data too. They are derived from the student's number, but they reveal nothing about the student; leaving them out protects the scheme.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Articles 5 and 6.</p></aside>
+  <aside class="notes"><p>One press per bullet, then the card. The three bullets are the Regulation; the card is the unit's own choice, so say so. A participant may ask whether the codes are the student's data too. They are derived from the student's number, but they reveal nothing about the student; leaving them out protects the scheme, and does not teach readers what a code looks like.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Articles 5 and 6.</p></aside>
 </section>
 
 <section class="slide" id="another-student" data-lo="LO2">
-  <div class="kicker">The rows of one student mention another</div>
+  <div class="kicker">Another student</div>
   <h2>A remark in the requester's worklist row names a second student</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>In the worklist</h4><p class="small mb0">"Attends with S017078; both missed the lab sessions in week 6."</p></div>
-    <div class="card c-teal"><h4>In the answer</h4><p class="small mb0">"Attends with [another student]; both missed the lab sessions in week 6."</p></div>
+    <div class="card c-teal frag"><h4>In the answer</h4><p class="small mb0">"Attends with [another student]; both missed the lab sessions in week 6."</p></div>
   </div>
-  <div class="callout warn mt"><b>The rule.</b> Access must not adversely affect others' rights or disclose data that identifies another individual.</div>
-  <aside class="notes"><p>The code in the remark is a coded label of the synthetic data, not a real student number. Ask what else could identify the second student: "both missed week 6" is harmless alone, but a small class makes it pointing. The lab replaces any student number but the requester's; a human still reads the free text before sending.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Article 5.</p></aside>
+  <div class="callout warn mt frag"><b>The rule.</b> Access must not adversely affect others' rights or disclose data that identifies another individual.</div>
+  <aside class="notes"><p>Ask: what do you send the requester? Press 1: the remark as answered. Press 2: the rule behind it. The code in the remark is a coded label of the synthetic data, not a real student number. Ask what else could identify the second student: "both missed week 6" is harmless alone, but a small class makes it pointing. The lab replaces any student number but the requester's; a human still reads the free text before sending.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Article 5.</p></aside>
 </section>
 
 <section class="slide" id="correction-steps" data-lo="LO2">
   <div class="kicker">Correction</div>
-  <h2>A contested mark: restrict, verify, correct, notify</h2>
-  <div class="flow">
-    <div class="step c-amber"><b>Restrict</b>keep the rows, stop using them</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Verify</b>check the evidence, then destroy it</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>Correct</b>in every copy</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Notify</b>each party it was disclosed to</div>
+  <h2>A student contests a mark: four steps, in order</h2>
+  <div class="callout note"><b>The case.</b> Recorded 1.96, the marked script shows 3.40. Three copies hold the mark; two of them went to other offices.</div>
+  <div class="flow mt">
+    <div class="step c-amber frag" data-frag="a"><b>Restrict</b>keep the rows, stop using them</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>Verify</b>check the evidence, then destroy it</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-teal frag" data-frag="c"><b>Correct</b>in every copy</div>
+    <div class="arrow frag" data-frag="d">→</div>
+    <div class="step c-purple frag" data-frag="d"><b>Notify</b>each party it was disclosed to</div>
   </div>
-  <div class="callout note mt"><b>In the lab.</b> Recorded 1.96, the marked script shows 3.40. Three copies hold the mark; two of them went to other offices.</div>
-  <aside class="notes"><p>Restriction covers the time the controller needs to verify accuracy. The supporting document, here a scan of the marked script, is destroyed once verification is done. Notification goes without undue delay to the parties the data was disclosed to: in the lab, the advising office and the tutoring programme.</p><p>Sources: Personal Data Protection Law, Article 17; Implementing Regulation of the Personal Data Protection Law, Article 7.</p></aside>
+  <aside class="notes"><p>The case shows first. Ask: what do you do with the rows while you check? Then one press per step: restrict, verify, correct, notify. Restriction covers the time the controller needs to verify accuracy. The supporting document, here a scan of the marked script, is destroyed once verification is done. Notification goes without undue delay to the parties the data was disclosed to: in the lab, the advising office and the tutoring programme.</p><p>Sources: Personal Data Protection Law, Article 17; Implementing Regulation of the Personal Data Protection Law, Article 7.</p></aside>
 </section>
 
 <section class="slide" id="correction-ripples" data-lo="LO2">
@@ -279,12 +286,12 @@
   <div class="cols cols-2">
     <div class="stat center"><div class="big">1.96 → 3.40</div><div class="lbl">midterm mark, corrected</div></div>
     <ul class="bullets">
-      <li>With the right mark and 80% attendance, the rule would not have referred this student</li>
-      <li>The referral happened; its record stays true</li>
-      <li>The evaluation now counts one referral caused by a recording error</li>
+      <li class="frag">With the right mark and 80% attendance, the rule would not have referred this student</li>
+      <li class="frag">The referral happened; its record stays true</li>
+      <li class="frag">The evaluation now counts one referral caused by a recording error</li>
     </ul>
   </div>
-  <aside class="notes"><p>This is the link between rights and analysis quality. A correction is not only an administrative act: it can move a count in a table that was already released. The stretch of Lab 1.2 asks whether such a table is reissued; the answer depends on the size of the change and the release policy, and the reason goes in the log.</p></aside>
+  <aside class="notes"><p>Ask first: with 3.40 and 80% attendance, would the rule have referred this student? Then one press per bullet. This is the link between rights and analysis quality. A correction is not only an administrative act: it can move a count in a table that was already released. The stretch of Lab 1.2 asks whether such a table is reissued; the answer depends on the size of the change and the release policy, and the reason goes in the log.</p></aside>
 </section>
 
 <section class="slide" id="deadlines" data-lo="LO2">
@@ -292,11 +299,11 @@
   <h2>Thirty days, one extension, and every request recorded</h2>
   <div class="cols cols-3">
     <div class="stat center"><div class="big">16 Nov</div><div class="lbl">access request received</div></div>
-    <div class="stat center"><div class="big">16 Dec</div><div class="lbl">answer due, 30 days</div></div>
-    <div class="stat center"><div class="big">15 Jan</div><div class="lbl">latest, with one extension</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">16 Dec</div><div class="lbl">answer due, 30 days</div></div>
+    <div class="stat center frag" data-frag="b"><div class="big">15 Jan</div><div class="lbl">latest, with one extension</div></div>
   </div>
-  <div class="callout note mt"><b>The extension.</b> Up to 30 more days, for disproportionate effort or many requests, told to the student in advance with the reason.</div>
-  <aside class="notes"><p>The 30 days were met in FN-106; the new point is the extension and its conditions. Record every request, oral ones included: two of the lab's three requests were oral. Act without delay; 30 days is a limit, not a target.</p><p>Sources: Personal Data Protection Law, Article 21; Implementing Regulation of the Personal Data Protection Law, Article 3.</p></aside>
+  <div class="callout note mt frag" data-frag="b"><b>The extension.</b> Up to 30 more days, for disproportionate effort or many requests, told to the student in advance with the reason.</div>
+  <aside class="notes"><p>Ask: when is the answer due? Press 1: 30 days on. Press 2: the latest date, and the conditions of the extension. The 30 days are in the opening recap; the new point is the extension and its conditions. Record every request, oral ones included: two of the lab's three requests were oral. Act without delay; 30 days is a limit, not a target.</p><p>Sources: Personal Data Protection Law, Article 21; Implementing Regulation of the Personal Data Protection Law, Article 3.</p></aside>
 </section>
 
 <section class="slide" id="identity-check" data-lo="LO2">
@@ -304,9 +311,9 @@
   <h2>A caller with the right details is not a verified requester</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>The call</h4><p class="small mb0">A parent asks why an adult student was referred and what her marks are. The parent knows her number and birth date.</p></div>
-    <div class="card c-teal"><h4>The answer</h4><p class="small mb0">No data given. Explain how the student can ask through a verified channel. Log the call.</p></div>
+    <div class="card c-teal frag"><h4>The answer</h4><p class="small mb0">No data given. Explain how the student can ask through a verified channel. Log the call.</p></div>
   </div>
-  <aside class="notes"><p>The controller must verify the requester's identity. A number and a birth date are known to family members and to anyone who saw a form. The refusal is logged too: the log shows the unit answered, and how.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Article 3.</p></aside>
+  <aside class="notes"><p>Ask: what do you tell the parent? Then press for the answer. The controller must verify the requester's identity. A number and a birth date are known to family members and to anyone who saw a form. The refusal is logged too: the log shows the unit answered, and how.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Article 3.</p></aside>
 </section>
 
 <section class="slide" id="request-log" data-lo="LO2">
@@ -351,60 +358,60 @@
   <div class="cols cols-3">
     <div class="stat center"><div class="big">1,200</div><div class="lbl">students answered</div></div>
     <div class="stat center"><div class="big">15 Nov</div><div class="lbl">first results published</div></div>
-    <div class="stat center"><div class="big">37</div><div class="lbl">withdrew, from 20 Nov</div></div>
+    <div class="stat center frag" data-frag="c"><div class="big">37</div><div class="lbl">withdrew, from 20 Nov</div></div>
   </div>
   <ul class="bullets mt">
-    <li>Wellbeing score, stress and sleep: health-related, so consent was explicit</li>
-    <li>Answers joined to college and referral through the project code</li>
+    <li class="frag" data-frag="b">Wellbeing score, stress and sleep: health-related, so consent was explicit</li>
+    <li class="frag" data-frag="b">Answers joined to college and referral through the project code</li>
   </ul>
-  <aside class="notes"><p>The survey asked a separate consent for its own purpose, as the Regulation requires one consent per purpose. Students who ticked "contact me" had their numbers passed to the counselling service. All of this is synthetic data in Lab 1.3.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Article 11.</p></aside>
+  <aside class="notes"><p>The survey and its first results show first. Press 1: then 37 students withdrew their consent. Press 2: what the answers hold and how they link to the extract. The survey asked a separate consent for its own purpose, as the Regulation requires one consent per purpose. Students who ticked "contact me" had their numbers passed to the counselling service. All of this is synthetic data in Lab 1.3.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Article 11.</p></aside>
 </section>
 
 <section class="slide" id="basis-per-file" data-lo="LO2">
   <div class="kicker">First question</div>
-  <h2>Withdrawal reaches what rests on consent, file by file</h2>
+  <h2>Which files does the withdrawal reach?</h2>
   <table class="t small">
     <tr><th>File</th><th>Basis</th><th>Withdrawal reaches it?</th></tr>
-    <tr><td>Survey answers</td><td>consent</td><td>Yes</td></tr>
-    <tr><td>Answers joined to the extract</td><td>made from the answers</td><td>Yes</td></tr>
-    <tr><td>Counselling contact list</td><td>consent</td><td>Yes</td></tr>
-    <tr><td>Analysis extract</td><td>support duties</td><td>No</td></tr>
-    <tr><td>Published report</td><td>identifies nobody</td><td>No</td></tr>
-    <tr><td>Drive backup</td><td>copies</td><td>Follows its files</td></tr>
+    <tr><td>Survey answers</td><td>consent</td><td class="frag" data-frag="a">Yes</td></tr>
+    <tr><td>Answers joined to the extract</td><td>made from the answers</td><td class="frag" data-frag="a">Yes</td></tr>
+    <tr><td>Counselling contact list</td><td>consent</td><td class="frag" data-frag="a">Yes</td></tr>
+    <tr><td>Analysis extract</td><td>support duties</td><td class="frag" data-frag="a">No</td></tr>
+    <tr><td>Published report</td><td>identifies nobody</td><td class="frag" data-frag="a">No</td></tr>
+    <tr><td>Drive backup</td><td>copies</td><td class="frag" data-frag="a">Follows its files</td></tr>
   </table>
-  <aside class="notes"><p>Task 1 of Lab 1.3. The joined file is the one people miss: its registry columns came from the extract, but each row exists only because someone answered the survey. The backup is not edited; its copies age out, which is session 4.</p></aside>
+  <aside class="notes"><p>Ask the room to answer row by row from the basis column, then press once for the answers: withdrawal reaches what rests on consent, file by file. Task 1 of Lab 1.3. The joined file is the one people miss: its registry columns came from the extract, but each row exists only because someone answered the survey. The backup is not edited; its copies age out, which is session 4.</p></aside>
 </section>
 
 <section class="slide" id="what-stops" data-lo="LO2">
   <div class="kicker">What stops</div>
   <h2>From the withdrawal on, consent-based processing stops</h2>
   <ul class="bullets">
-    <li>Stop without undue delay</li>
-    <li>Consent was the only basis for the answers, so they are <b>destroyed</b>, not only skipped</li>
-    <li>Files made from them go with them</li>
+    <li class="frag">Stop without undue delay</li>
+    <li class="frag">Consent was the only basis for the answers, so they are <b>destroyed</b>, not only skipped</li>
+    <li class="frag">Files made from them go with them</li>
   </ul>
-  <div class="callout warn mt"><b>Not enough.</b> A filter in the notebook leaves the rows on the drive.</div>
-  <aside class="notes"><p>The destruction ground here is withdrawal of consent where consent was the sole legal basis. Ask: where else do the answers live? The joined table, any notebook that printed rows, any chart with the respondent's own point. A chart of group means does not identify anyone and may stay.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Articles 8 and 12.</p></aside>
+  <div class="callout warn mt frag"><b>Not enough.</b> A filter in the notebook leaves the rows on the drive.</div>
+  <aside class="notes"><p>One press per bullet, then the warning. Before the second press, ask: are the answers skipped or destroyed? The destruction ground here is withdrawal of consent where consent was the sole legal basis. Ask: where else do the answers live? The joined table, any notebook that printed rows, any chart with the respondent's own point. A chart of group means does not identify anyone and may stay.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Articles 8 and 12.</p></aside>
 </section>
 
 <section class="slide" id="what-stays" data-lo="LO2">
   <div class="kicker">What stays</div>
   <h2>Work done before the withdrawal stays lawful</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>The published report</h4><p class="small mb0">Published 15 Nov, before every withdrawal. It is not recalled.</p></div>
-    <div class="card c-cyan"><h4>The registry extract</h4><p class="small mb0">Rests on another basis. The student's row stays; only the survey link goes.</p></div>
+    <div class="card c-teal frag"><h4>The published report</h4><p class="small mb0">Published 15 Nov, before every withdrawal. It is not recalled.</p></div>
+    <div class="card c-cyan frag"><h4>The registry extract</h4><p class="small mb0">Rests on another basis. The student's row stays; only the survey link goes.</p></div>
   </div>
-  <aside class="notes"><p>Two clauses do the work: withdrawal does not affect the lawfulness of processing before it, and it does not affect processing on another legal basis. The stretch of Lab 1.3 asks this question for one student who is in both files.</p><p>Sources: Personal Data Protection Law, Article 5; Implementing Regulation of the Personal Data Protection Law, Article 12.</p></aside>
+  <aside class="notes"><p>Ask before each press: is the report recalled? Does the student's registry row go? Two clauses do the work: withdrawal does not affect the lawfulness of processing before it, and it does not affect processing on another legal basis. The stretch of Lab 1.3 asks this question for one student who is in both files.</p><p>Sources: Personal Data Protection Law, Article 5; Implementing Regulation of the Personal Data Protection Law, Article 12.</p></aside>
 </section>
 
 <section class="slide" id="consent-design" data-lo="LO2">
   <div class="kicker">A design lesson</div>
   <h2>Ask for consent only where consent is the basis</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Consent you do not need</h4><p class="small mb0">If the registry data were also put "on consent", a withdrawal would seem to reach the referral rule itself.</p></div>
-    <div class="card c-teal"><h4>Consent that fits</h4><p class="small mb0">An optional survey the student may refuse with no effect on their studies.</p></div>
+    <div class="card c-coral frag"><h4>Consent you do not need</h4><p class="small mb0">If the registry data were also put "on consent", a withdrawal would seem to reach the referral rule itself.</p></div>
+    <div class="card c-teal frag"><h4>Consent that fits</h4><p class="small mb0">An optional survey the student may refuse with no effect on their studies.</p></div>
   </div>
-  <aside class="notes"><p>This is practice, not a clause: a consent box on data that rests on another basis creates a promise the unit cannot keep. Ask the room for one form in their organisation that asks consent for something it does anyway.</p></aside>
+  <aside class="notes"><p>One press per card: the consent that misleads, then the consent that fits. This is practice, not a clause: a consent box on data that rests on another basis creates a promise the unit cannot keep. Ask the room for one form in their organisation that asks consent for something it does anyway.</p></aside>
 </section>
 
 <section class="slide" id="next-refresh" data-lo="LO2">
@@ -412,12 +419,12 @@
   <h2>New figures are computed on 1,163 respondents</h2>
   <table class="t small">
     <tr><th>Figure</th><th class="num">Published</th><th class="num">Refresh</th></tr>
-    <tr><td>Mean wellbeing, referred</td><td class="num">5.36</td><td class="num">5.35</td></tr>
-    <tr><td>Mean wellbeing, not referred</td><td class="num">6.49</td><td class="num">6.51</td></tr>
-    <tr><td>High stress, Computing</td><td class="num">20.4%</td><td class="num">21.4%</td></tr>
+    <tr><td>Mean wellbeing, referred</td><td class="num">5.36</td><td class="num frag" data-frag="a">5.35</td></tr>
+    <tr><td>Mean wellbeing, not referred</td><td class="num">6.49</td><td class="num frag" data-frag="a">6.51</td></tr>
+    <tr><td>High stress, Computing</td><td class="num">20.4%</td><td class="num frag" data-frag="a">21.4%</td></tr>
   </table>
-  <div class="callout note mt"><b>Small is not the reason.</b> The report stays because it was lawful when made.</div>
-  <aside class="notes"><p>From task 3 of Lab 1.3; Computing moved most. If a change were large, the next release would carry a note on why the figures moved; the old report would still not be recalled.</p></aside>
+  <div class="callout note mt frag" data-frag="b"><b>Small is not the reason.</b> The report stays because it was lawful when made.</div>
+  <aside class="notes"><p>Ask: how far will the figures move without 37 respondents? Press 1: the refreshed figures. Press 2: why the old report stays anyway. From task 3 of Lab 1.3; Computing moved most. If a change were large, the next release would carry a note on why the figures moved; the old report would still not be recalled.</p></aside>
 </section>
 
 <section class="slide" id="as-easy" data-lo="LO2">
@@ -428,18 +435,18 @@
     <div class="stat center"><div class="big">12</div><div class="lbl">in the survey portal</div></div>
     <div class="stat center"><div class="big">9</div><div class="lbl">by email</div></div>
   </div>
-  <div class="callout tip mt"><b>So.</b> A desk request counts the day it is made. Nobody is sent back to the form.</div>
-  <aside class="notes"><p>The Regulation allows withdrawal at any time, through any available means, and requires it to be no harder than giving consent. The advising desk is where students already are; make sure desk staff know where to log it.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Article 12.</p></aside>
+  <div class="callout tip mt frag"><b>So.</b> A desk request counts the day it is made. Nobody is sent back to the form.</div>
+  <aside class="notes"><p>The channels show first; ask whether a desk request counts. Then press for the answer. The Regulation allows withdrawal at any time, through any available means, and requires it to be no harder than giving consent. The advising desk is where students already are; make sure desk staff know where to log it.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Article 12.</p></aside>
 </section>
 
 <section class="slide" id="notify-recipients" data-lo="LO2">
   <div class="kicker">Data that left the unit</div>
   <h2>Tell each recipient, and ask it to destroy the rows</h2>
   <div class="cols cols-2">
-    <div class="card c-purple"><h4>Counselling service</h4><p class="small mb0">Received 103 contact rows; 9 belong to students who withdrew. Ask it to stop and destroy them, and to confirm.</p></div>
-    <div class="card c-amber"><h4>Drive backup</h4><p class="small mb0">Not edited. The destroyed answers age out on its 90-day cycle.</p></div>
+    <div class="card c-purple frag"><h4>Counselling service</h4><p class="small mb0">Received 103 contact rows; 9 belong to students who withdrew. Ask it to stop and destroy them, and to confirm.</p></div>
+    <div class="card c-amber frag"><h4>Drive backup</h4><p class="small mb0">Not edited. The destroyed answers age out on its 90-day cycle.</p></div>
   </div>
-  <aside class="notes"><p>The controller notifies the parties the data was disclosed to and asks them to destroy it. The 9 students who had asked to be contacted may still want counselling: they can ask again directly. Record the confirmation when it comes back.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Article 12.</p></aside>
+  <aside class="notes"><p>One press per recipient: the counselling service, then the backup. The controller notifies the parties the data was disclosed to and asks them to destroy it. The 9 students who had asked to be contacted may still want counselling: they can ask again directly. Record the confirmation when it comes back.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Article 12.</p></aside>
 </section>
 
 <section class="slide" id="withdrawal-log" data-lo="LO2">
@@ -484,37 +491,37 @@
   <div class="cols cols-2">
     <div class="stat center"><div class="big">10 Dec</div><div class="lbl">evaluation report approved</div></div>
     <ul class="bullets">
-      <li>Destroy without undue delay once the data is no longer needed for its purpose</li>
-      <li>Every copy, including backups</li>
+      <li class="frag">Destroy without undue delay once the data is no longer needed for its purpose</li>
+      <li class="frag">Every copy, including backups</li>
     </ul>
   </div>
-  <aside class="notes"><p>FN-106 introduced retention as a principle; here it becomes a dated task list. The approval date is the trigger in the lab's rules. Ask: who in the room has a project folder from a finished analysis still on a drive?</p><p>Sources: Personal Data Protection Law, Article 18; Implementing Regulation of the Personal Data Protection Law, Article 8.</p></aside>
+  <aside class="notes"><p>The approval date shows first. Ask: what happens to the data now? Then one press per bullet. Here the end of a purpose becomes a dated task list. The approval date is the trigger in the lab's rules. Ask: who in the room has a project folder from a finished analysis still on a drive?</p><p>Sources: Personal Data Protection Law, Article 18; Implementing Regulation of the Personal Data Protection Law, Article 8.</p></aside>
 </section>
 
 <section class="slide" id="reasons-to-keep" data-lo="LO2">
   <div class="kicker">The exceptions</div>
   <h2>Three reasons a copy may outlive the purpose</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>It identifies nobody</h4><p class="small mb0">Released, checked aggregates may be kept.</p></div>
-    <div class="card c-cyan"><h4>A rule sets a period</h4><p class="small mb0">Keep for that period or until the purpose is met, whichever is longer, then destroy.</p></div>
-    <div class="card c-purple"><h4>A court case</h4><p class="small mb0">Keep what is closely related until the procedure ends.</p></div>
+    <div class="card c-teal frag"><h4>It identifies nobody</h4><p class="small mb0">Released, checked aggregates may be kept.</p></div>
+    <div class="card c-cyan frag"><h4>A rule sets a period</h4><p class="small mb0">Keep for that <dfn data-term="retention period|retention">retention period</dfn> or until the purpose is met, whichever is longer, then destroy.</p></div>
+    <div class="card c-purple frag"><h4>A court case</h4><p class="small mb0">Keep what is closely related until the procedure ends.</p></div>
   </div>
-  <aside class="notes"><p>The first is Article 18(1); the second and third are Article 18(2). The Regulation's destruction article applies without prejudice to Article 18. The court case is the stretch of Lab 1.4; in the main lab it does not arise.</p><p>Sources: Personal Data Protection Law, Article 18; Implementing Regulation of the Personal Data Protection Law, Article 8.</p></aside>
+  <aside class="notes"><p>Ask the room for reasons to keep a copy before the first press; then one press per reason. The first is Article 18(1); the second and third are Article 18(2). The Regulation's destruction article applies without prejudice to Article 18. The court case is the stretch of Lab 1.4; in the main lab it does not arise.</p><p>Sources: Personal Data Protection Law, Article 18; Implementing Regulation of the Personal Data Protection Law, Article 8.</p></aside>
 </section>
 
 <section class="slide" id="three-verdicts" data-lo="LO2">
   <div class="kicker">Twelve copies</div>
   <h2>Every copy gets one of three verdicts</h2>
   <div class="cols cols-3">
-    <div class="stat center"><div class="big">7</div><div class="lbl">destroy</div></div>
-    <div class="stat center"><div class="big">2</div><div class="lbl">retain for a set period</div></div>
-    <div class="stat center"><div class="big">3</div><div class="lbl">keep: identifies nobody</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">7</div><div class="lbl">destroy</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">2</div><div class="lbl">retain for a set period</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">3</div><div class="lbl">keep: identifies nobody</div></div>
   </div>
   <ul class="bullets mt">
-    <li><b>Retain:</b> the advisor worklist (records schedule) and the request log (five years)</li>
-    <li><b>Keep:</b> the released table, the report and the minimisation log</li>
+    <li class="frag" data-frag="b"><b>Retain:</b> the advisor worklist (registrar's schedule) and the request log (five years)</li>
+    <li class="frag" data-frag="b"><b>Keep:</b> the released table, the report and the minimisation log</li>
   </ul>
-  <aside class="notes"><p>The retention rules of Lab 1.4 are part of the fictional case, and the lab says so. The worklist is the trap: it is identified, but it belongs to the advising record, which the registrar's schedule keeps. The unit does not destroy what another owner keeps under a rule.</p></aside>
+  <aside class="notes"><p>Ask for a guess: of twelve copies, how many may stay? Press 1: the counts. Press 2: which copies stay, and why. The retention rules of Lab 1.4 are part of the fictional case, and the lab says so. The worklist is the trap: it is identified, but it belongs to the advising record, which the registrar's schedule keeps. The unit does not destroy what another owner keeps under a rule.</p></aside>
 </section>
 
 <section class="slide" id="working-files" data-lo="LO2">
@@ -522,38 +529,38 @@
   <h2>Working files are the copies nobody thinks of as data</h2>
   <table class="t small">
     <tr><th>Copy</th><th>Why it is personal data</th></tr>
-    <tr><td>Analysis extract</td><td>Pseudonymised rows</td></tr>
-    <tr><td>Low-attendance export</td><td>Pseudonymised rows</td></tr>
-    <tr><td>Evaluation notebook</td><td>Prints 20 rows in its outputs</td></tr>
-    <tr><td>Emailed draft table</td><td>Small cells, in two mailboxes</td></tr>
+    <tr><td>Analysis extract</td><td class="frag" data-frag="a">Pseudonymised rows</td></tr>
+    <tr><td>Low-attendance export</td><td class="frag" data-frag="a">Pseudonymised rows</td></tr>
+    <tr><td>Evaluation notebook</td><td class="frag" data-frag="b">Prints 20 rows in its outputs</td></tr>
+    <tr><td>Emailed draft table</td><td class="frag" data-frag="b">Counts that point at students, in two mailboxes</td></tr>
   </table>
-  <aside class="notes"><p>Notebook outputs are saved in the file. Clearing outputs before saving is good practice; it does not clean copies already shared. The emailed draft sits in the sender's sent folder and the reviewer's inbox: two copies, one line in the inventory.</p></aside>
+  <aside class="notes"><p>Ask, for each copy: why is it personal data? Press 1: the two data files. Press 2: the two that people forget. Notebook outputs are saved in the file. Clearing outputs before saving is good practice; it does not clean copies already shared. The emailed draft sits in the sender's sent folder and the reviewer's inbox: two copies, one line in the inventory.</p></aside>
 </section>
 
 <section class="slide" id="disclosed-copies" data-lo="LO2">
   <div class="kicker">Copies sent away</div>
   <h2>You cannot delete another office's copy; you notify and ask</h2>
   <div class="flow">
-    <div class="step c-cyan"><b>Notify</b>the bridging office and the tutoring programme</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>Ask</b>destroy by the due date</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Record</b>the confirmation in the log</div>
+    <div class="step c-cyan frag" data-frag="a"><b>Notify</b>the bridging office and the tutoring programme</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-teal frag" data-frag="b"><b>Ask</b>destroy by the due date</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-purple frag" data-frag="c"><b>Record</b>the confirmation in the log</div>
   </div>
-  <aside class="notes"><p>The Regulation requires the controller to notify the parties the data was disclosed to and ask them to destroy it. A missing confirmation is a finding the reviewer will raise; chase it and log the chase.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Article 8.</p></aside>
+  <aside class="notes"><p>One press per step: notify, ask, record. The Regulation requires the controller to notify the parties the data was disclosed to and ask them to destroy it. A missing confirmation is a finding the reviewer will raise; chase it and log the chase.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Article 8.</p></aside>
 </section>
 
 <section class="slide" id="missed-copies" data-lo="LO2">
-  <div class="kicker">The folder knows more than the inventory</div>
+  <div class="kicker">The project folder</div>
   <h2>The project folder holds four copies nobody listed</h2>
   <table class="t small">
     <tr><th>Path</th><th>What it holds</th></tr>
-    <tr><td><code>exports/extract_final_v2.csv</code></td><td>A second copy of the extract</td></tr>
-    <tr><td><code>notebooks/scratch_checks.ipynb</code></td><td>15 printed rows</td></tr>
-    <tr><td><code>scratch/merge_debug.csv</code></td><td>Student numbers beside their codes</td></tr>
-    <tr><td><code>Downloads/worklist_week42.csv</code></td><td>A downloaded worklist</td></tr>
+    <tr><td><code>exports/extract_final_v2.csv</code></td><td class="frag" data-frag="a">A second copy of the extract</td></tr>
+    <tr><td><code>notebooks/scratch_checks.ipynb</code></td><td class="frag" data-frag="a">15 printed rows</td></tr>
+    <tr><td><code>scratch/merge_debug.csv</code></td><td class="frag" data-frag="a">Student numbers beside their codes</td></tr>
+    <tr><td><code>Downloads/worklist_week42.csv</code></td><td class="frag" data-frag="a">A downloaded worklist</td></tr>
   </table>
-  <aside class="notes"><p>Task 3 of Lab 1.4 finds these by header and by printed rows. The merge table is the worst: it pairs each student number with the project code, which is what the key holder exists to prevent. The downloaded worklist is a working copy; the record of reference stays in the advising system.</p></aside>
+  <aside class="notes"><p>The paths show first; ask which file worries the room most. Then press for what each holds. Task 3 of Lab 1.4 finds these by header and by printed rows. The merge table is the worst: it pairs each student number with the project code, which is what the key holder exists to prevent. The downloaded worklist is a working copy; the record of reference stays in the advising system.</p></aside>
 </section>
 
 <section class="slide" id="backups" data-lo="LO2">
@@ -561,13 +568,13 @@
   <h2>Backups are copies too, and they set the real end date</h2>
   <div class="flow">
     <div class="step c-teal"><b>10 Dec</b>report approved</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>9 Jan</b>working files destroyed</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>9 Apr</b>last copy leaves the backups</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-cyan frag" data-frag="a"><b>9 Jan</b>working files destroyed</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-purple frag" data-frag="b"><b>9 Apr</b>last copy leaves the backups</div>
   </div>
-  <div class="callout note mt"><b>So.</b> "We deleted it" on 10 Dec would be untrue for four months.</div>
-  <aside class="notes"><p>The Regulation asks for all copies to be destroyed, backups included, according to the relevant requirements. Backups are rarely edited; the honest answer is a date when the rotation removes them, and a rule that a restored file is destroyed again.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Article 8.</p></aside>
+  <div class="callout note mt frag" data-frag="c"><b>So.</b> "We deleted it" on 10 Dec would be untrue for four months.</div>
+  <aside class="notes"><p>The approval date shows first. Press 1: the working files go. Ask: when is the last copy gone? Press 2: the backups. Press 3: what that means for the claim "we deleted it". The Regulation asks for all copies to be destroyed, backups included, according to the relevant requirements. Backups are rarely edited; the honest answer is a date when the rotation removes them, and a rule that a restored file is destroyed again.</p><p>Sources: Implementing Regulation of the Personal Data Protection Law, Article 8.</p></aside>
 </section>
 
 <section class="slide" id="destruction-log" data-lo="LO2">
@@ -579,8 +586,8 @@
     <tr><td>C06 bridging rows</td><td>D</td><td>9 Jan</td><td>ask the office, confirm in writing</td><td></td></tr>
     <tr><td>C12 backup</td><td>B</td><td>9 Apr</td><td>rotation, no edit</td><td></td></tr>
   </table>
-  <div class="callout tip mt"><b>Eleven lines.</b> Seven inventory copies and four found in the folder.</div>
-  <aside class="notes"><p>The empty column is deliberate: a log filled in before the act is a plan, not evidence. The reviewer signs off only when each line has a name and a date.</p></aside>
+  <div class="callout tip mt frag"><b>Eleven lines.</b> Seven inventory copies and four found in the folder.</div>
+  <aside class="notes"><p>Read three lines as a reference; ask how many lines the full log has, then press. The empty column is deliberate: a log filled in before the act is a plan, not evidence. The reviewer signs off only when each line has a name and a date.</p></aside>
 </section>
 
 <section class="slide" id="court-hold" data-lo="LO2">
@@ -588,10 +595,10 @@
   <h2>A court case holds the copies closely related to it</h2>
   <ul class="bullets">
     <li>A referred student's appeal reaches a court</li>
-    <li>Hold that student's worklist row, the request log entries and the evidence still held</li>
-    <li>Destroy them when the judicial procedure ends; log the hold and its release</li>
+    <li class="frag">Hold that student's worklist row, the request log entries and the evidence still held</li>
+    <li class="frag">Destroy them when the judicial procedure ends; log the hold and its release</li>
   </ul>
-  <aside class="notes"><p>This is the stretch of Lab 1.4. A hold covers what is closely related to the case, not the whole folder: the other students' rows still go on 9 Jan.</p><p>Sources: Personal Data Protection Law, Article 18.</p></aside>
+  <aside class="notes"><p>The appeal shows first; ask what the unit must keep. Press 1: what is held. Press 2: when it goes. This is the stretch of Lab 1.4. A hold covers what is closely related to the case, not the whole folder: the other students' rows still go on 9 Jan.</p><p>Sources: Personal Data Protection Law, Article 18.</p></aside>
 </section>
 
 <section class="slide" id="check-retain" data-lo="LO2">
@@ -603,7 +610,7 @@
       <div class="opt" data-why="Treats pseudonymised as anonymous: the key holder can still link the rows">The pseudonymised extract, since it holds no names</div>
       <div class="opt" data-why="Treats a cleared screen as a clean file: saved outputs are part of the notebook">The notebook, once its outputs are hidden on screen</div>
       <div class="opt" data-why="Keeps a disclosed copy by forgetting it: the unit must ask the recipient to destroy it">The bridging office's copy, since it is not on the unit's drive</div>
-      <div class="opt" data-ok>The released referral-rate table, checked for small cells</div>
+      <div class="opt" data-ok>The released referral-rate table, checked so it singles out nobody</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Data that identifies nobody may be kept. Pseudonymised rows and saved outputs still identify students.</div>
   </div>
@@ -618,20 +625,19 @@
   <div class="kicker">Day 1</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>The purpose cuts the data</h4><p class="small mb0">Keep, coarsen or drop, with a reason in a log.</p></div>
-    <div class="card c-cyan"><h4>Rights reach every copy</h4><p class="small mb0">A pseudonymised extract is personal data. Find the rows through the key holder.</p></div>
-    <div class="card c-coral"><h4>Every copy has an end</h4><p class="small mb0">Destroy, retain for a set period, or keep because it identifies nobody. Log it.</p></div>
+    <div class="card c-teal frag"><h4>The purpose cuts the data</h4><p class="small mb0">Keep, coarsen or drop, with a reason in a log.</p></div>
+    <div class="card c-cyan frag"><h4>Rights reach every copy</h4><p class="small mb0">A pseudonymised extract is personal data. Find the rows through the key holder.</p></div>
+    <div class="card c-coral frag"><h4>Every copy has an end</h4><p class="small mb0">Destroy, retain for a set period, or keep because it identifies nobody. Log it.</p></div>
   </div>
-  <aside class="notes"><p>Ask each participant for one sentence: which copy in their own work has no end date yet? Collect three answers.</p></aside>
+  <aside class="notes"><p>Before each press, ask the room for the idea it will show. Ask each participant for one sentence: which copy in their own work has no end date yet? Collect three answers.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-lo="LO3 LO4">
   <div class="kicker">Tomorrow</div>
   <h1>Day 2: safe outputs and fair data</h1>
-  <p class="lead">A table that looks harmless and points at one student. Bias that enters the data before any model is trained.</p>
+  <p class="lead">A table that looks harmless and points at one student. Data that fails one group, found before any model is trained.</p>
   <ul class="bullets">
     <li>Bring: your setup, working</li>
-    <li>Recall: a confidence interval for a proportion</li>
   </ul>
   <aside class="notes"><p>Day 2 starts from supplied files, so nobody is blocked by an unfinished lab of today. Remind participants of the prerequisite: rates and an interval for a proportion by group.</p></aside>
 </section>
