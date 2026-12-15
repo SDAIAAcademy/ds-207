@@ -7,14 +7,15 @@
 #
 # Day 2 · Session 4 (Naming the bias) · 25 min.
 #
-# The comparison found two clear gaps. A gap is an observation; a bias type is an explanation, and
-# one gap usually has more than one candidate. For each gap you pick two bias types from SDAIA's
-# AI Bias Reference Guide, design the check whose result would differ between them, run it, and
-# record what you conclude and what stays open.
+# The unit's monitoring report found two clear gaps in Awn's errors last term. A gap is an
+# observation; a bias type is an explanation, and one gap usually has more than one candidate.
+# For each gap you pick two bias types from SDAIA's AI Bias Reference Guide, design the check
+# whose result would differ between them, run it, and record what you conclude and what stays
+# open.
 #
-# **Reference state.** `data/reference/lab23_gaps.json` (the gaps of Lab 2.3, supplied),
-# `data/bias_types.json`, `data/analysis_extract.csv` and `data/roll_call_audit.csv`. You do not
-# need your own result of Lab 2.3.
+# **Reference state.** `data/awn_monitoring_gaps.json` (the gaps of the unit's monitoring report),
+# `data/bias_types.json`, `data/analysis_extract.csv` and `data/roll_call_audit.csv`. Nothing from
+# another lab.
 #
 # **Tasks**
 # - [ ] 1 · Read the two gaps and their intervals (3')
@@ -55,7 +56,7 @@ audit = U.load("roll_call_audit.csv")
 # ## 1 · The two gaps (3')
 
 # %%
-supplied = json.loads((U.REF / "lab23_gaps.json").read_text(encoding="utf-8"))
+supplied = U.json("awn_monitoring_gaps.json")
 GAPS = {"A": next(g for g in supplied if g["group"] == "disability_status"),
         "B": next(g for g in supplied if g["group"] == "nationality_group")}
 for key, g in GAPS.items():
@@ -253,4 +254,4 @@ U.table([{"gap": k, **v} for k, v in concl.items()])
 # </details>
 #
 # **Carry forward.** `artifacts/lab24_bias_findings.json` is the model for the second half of the
-# capstone's group comparison: two candidates, the check, the result, what stays open.
+# capstone's bias profile: two candidates, the check, the result, what stays open.

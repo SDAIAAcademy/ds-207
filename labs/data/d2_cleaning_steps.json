@@ -1,0 +1,14 @@
+[
+ {
+  "step": "drop_duplicates",
+  "text": "Drop exact duplicate rows"
+ },
+ {
+  "step": "drop_missing_mark",
+  "text": "Drop rows with no midterm mark"
+ },
+ {
+  "step": "drop_attendance_outliers",
+  "text": "Drop attendance records more than 3 standard deviations below the mean of the rows left, as card faults"
+ }
+]

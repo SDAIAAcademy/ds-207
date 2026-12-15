@@ -8,20 +8,17 @@
 # Day 2 · Session 1 (Aggregate release and small cells) · 25 min.
 #
 # The unit wants to publish three tables. The release policy says no count of 1 to 9 students
-# leaves the unit. You count the cells under the threshold, suppress them with a log, then attack
-# your own table: first with its totals, then with a table the unit published last month. A
-# release is ready when both attacks fail.
+# leaves the unit. You count the cells under the threshold, suppress them with a log, attack your
+# own table with its totals, repair it, and then compare the repair with a simpler design.
 #
-# **Reference state.** `data/students.csv`, `data/release_policy.md` and
-# `data/release_2026_10_disability_by_college.csv` (last month's published table). Nothing from
-# another lab.
+# **Reference state.** `data/students.csv` and `data/release_policy.md`. Nothing from another lab.
 #
 # **Tasks**
 # - [ ] 1 · Count the cells under the threshold in three draft tables (4')
 # - [ ] 2 · Suppress them and log each cell with its reason (6')
 # - [ ] 3 · Recover a suppressed cell from the totals (4')
 # - [ ] 4 · Add complementary suppression and test again (6')
-# - [ ] 5 · Difference the table against an earlier release (5')
+# - [ ] 5 · Redesign the table as two one-way tables and compare (5')
 # - [ ] ✱ Stretch · Round the counts to a base of 5 in place of suppression and compare what a reader loses
 
 # %%
@@ -204,50 +201,41 @@ U.check(after["T3_suppressed"] == 10, "T3 now hides 10 of its 12 cells")
 # %% [markdown]
 # **Look at** the price. Ten of twelve cells are gone, including Saudi counts of 50 to 92 that
 # nobody needed to hide. When complementary suppression eats the table, the table is the wrong
-# design. Two one-way tables say almost as much and need no suppression:
+# design.
+#
+# ## 5 · Redesign: two one-way tables (5')
+#
+# ✏️ **Exercise** · Write `one_way(table)`: return the two one-way tables of a two-way table, the
+# counts by row (college) and the counts by column (nationality group), as two Series.
 
 # %%
-by_college = T3.sum(axis=1).rename("registered disability")
-by_group = T3.sum(axis=0).rename("registered disability")
-print(by_college.to_frame().T, "\n\n", by_group.to_frame().T)
-U.check(int(by_college.min()) >= T and int(by_group.min()) >= T, "every cell of the two one-way tables is 10 or more")
-
-# %% [markdown]
-# ## 5 · Attack two: differencing (5')
-#
-# Last month the unit published registered-disability counts by college for **all** students.
-# This month a dean asks for the same table for **Saudi** students only. Each table passes the
-# threshold on its own.
-#
-# ✏️ **Exercise** · Write `difference(new, old)`: subtract the new table from the old one, college
-# by college, and return the differences that are 1 to 9.
-
-# %%
-old = U.load("release_2026_10_disability_by_college.csv").set_index("college")["registered_disability_all_students"].astype(int)
-new = T3["Saudi"]
-print(pd.DataFrame({"published last month, all": old, "asked for now, Saudi only": new}))
-U.check(int(old.min()) >= T and int(new.min()) >= T, "each table alone passes the threshold")
-
-def difference(new: pd.Series, old: pd.Series) -> dict[str, int]:
+def one_way(table: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
     # BEGIN SOLUTION
-    d = (old - new).astype(int)
-    return {k: int(v) for k, v in d.items() if 0 < v < T}
+    return table.sum(axis=1).astype(int), table.sum(axis=0).astype(int)
     # END SOLUTION
 
 # %%
 try:
-    revealed = difference(new, old)
+    by_college, by_group = one_way(T3)
 except NotImplementedError:
-    revealed = U.reference("lab21_difference")
-print("revealed by subtraction:", revealed)
-U.check(revealed.get("Computing") == 1, "the difference is the one non-Saudi student with a registered disability in Computing")
-U.check(len(revealed) == 5, "five colleges' small counts come out of two harmless-looking tables")
-decision = "Do not release the Saudi-only table by college. Offer the University-level split by nationality group."
-log.append({"table": "Saudi-only disability by college", "row": "all", "column": "all", "kind": "not released",
-            "reason": "differencing against the release of 2026-10 reveals counts of 1 to 9"})
+    ref = U.reference("lab21_redesign")
+    by_college, by_group = pd.Series(ref["by_college"]), pd.Series(ref["by_group"])
+redesign = {"by_college": {k: int(v) for k, v in by_college.items()}, "by_group": {k: int(v) for k, v in by_group.items()},
+            "cells_shown": int(len(by_college) + len(by_group)), "cells_suppressed": 0}
+print(by_college.to_frame("registered disability").T, "\n\n", by_group.to_frame("registered disability").T)
+U.check(int(by_college.min()) >= T and int(by_group.min()) >= T, "every cell of the two one-way tables is 10 or more")
+U.check(redesign["cells_shown"] == 8, "eight cells shown and none hidden, against 2 of 12 shown after complementary suppression")
+log.append({"table": "T3", "row": "all", "column": "all", "kind": "redesigned",
+            "reason": "complementary suppression hid 10 of 12 cells; released as two one-way tables, every cell 10 or more"})
 out = Path("artifacts"); out.mkdir(exist_ok=True)
 pd.DataFrame(log).to_csv(out / "lab21_suppression_log.csv", index=False)
-print(decision, "\nlog lines:", len(log))
+print("log lines:", len(log))
+
+# %% [markdown]
+# **Look at** what the reader loses: only the split of each college by nationality group. The
+# reader keeps every count the purpose needed. Before any release, also look for rates of 0% and
+# 100% in small groups: "all 14 students of a programme were referred" shows no small cell and
+# still describes every one of the 14.
 
 # %% [markdown]
 # ## ✱ Stretch · Rounding
@@ -261,7 +249,7 @@ print(decision, "\nlog lines:", len(log))
 #
 # 1. Why is a zero not suppressed by the unit's rule, and when would a zero be a problem?
 # 2. A cell of 54 was suppressed in task 4. Was that a mistake?
-# 3. What must the unit keep to make the differencing check possible next month?
+# 3. Why does the redesign need no suppression at all?
 #
 # <details><summary>Answers</summary>
 #
@@ -270,8 +258,8 @@ print(decision, "\nlog lines:", len(log))
 #    referred, all 12 were referred.
 # 2. No. It was suppressed to protect its neighbour of 1 from subtraction. It is also the reason
 #    to redesign the table.
-# 3. A register of every table released: its population, its breakdown, its date and its version.
-#    You cannot difference against a release nobody remembers.
+# 3. Every cell of a one-way table adds many students together (36 to 393 here), so none is
+#    under the threshold. The breakdown was too fine for the population, not the rule too strict.
 # </details>
 #
 # **Carry forward.** `artifacts/lab21_suppression_log.csv` is the model for the capstone's
