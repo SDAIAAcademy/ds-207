@@ -33,11 +33,11 @@
     <div class="step c-coral"><b>Review</b>an advisor checks each case</div>
   </div>
   <div class="cols cols-3 mt">
-    <div class="card c-teal"><h4>Session 1</h4><p class="small mb0">What does the label stand for?</p></div>
-    <div class="card c-cyan"><h4>Session 2</h4><p class="small mb0">What does the system feed back to itself?</p></div>
-    <div class="card c-coral"><h4>Session 3</h4><p class="small mb0">Is the human review real?</p></div>
+    <div class="card c-teal frag"><h4>Session 1</h4><p class="small mb0">What does the label stand for?</p></div>
+    <div class="card c-cyan frag"><h4>Session 2</h4><p class="small mb0">What does the system feed back to itself?</p></div>
+    <div class="card c-coral frag"><h4>Session 3</h4><p class="small mb0">Is the human review real?</p></div>
   </div>
-  <aside class="notes"><p>The plan is in <code>labs/data/d3_planned_model.json</code>. Each of the first three sessions checks one link of this chain; Session 4 writes what they found into the impact assessment. The 2,040 is the advisors' capacity: the same number of contacts as the referral rule made.</p></aside>
+  <aside class="notes"><p>Walk the chain first; ask where it could go wrong. Then one press per session's question. The plan is in <code>labs/data/d3_planned_model.json</code>. Each of the first three sessions checks one link of this chain; Session 4 writes what they found into the impact assessment. The 2,040 is the advisors' capacity: the same number of contacts as the referral rule made.</p></aside>
 </section>
 
 <!-- Session 1 -->
@@ -45,15 +45,15 @@
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" id="target-and-proxy" data-lo="LO5">
-  <div class="kicker">Proxy targets</div>
+  <div class="kicker">What the label stands for</div>
   <h2>A model learns the label it is given, not the decision you meant</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>The target</h4><p class="small mb0">What the decision needs: the students who will struggle without support.</p></div>
-    <div class="card c-coral"><h4>The proxy label</h4><p class="small mb0">What is recorded and stands in for it. Arabic: اسم بالوكالة.</p></div>
+    <div class="card c-coral frag"><h4>What is recorded</h4><p class="small mb0">A <dfn data-term="proxy label|proxy|proxies">proxy label</dfn> is recorded and stands in for the target. Arabic: اسم بالوكالة.</p></div>
   </div>
-  <div class="callout tip mt"><b>The question.</b> For whom does the proxy differ from the target?</div>
+  <div class="callout tip mt frag"><b>The question.</b> For whom does the proxy differ from the target?</div>
   <p class="small mt">Later, in DS-310: proxies for a late outcome when a question is framed, and guarding one that carries a target.</p>
-  <aside class="notes"><p>Every model is trained on a label someone chose, usually the one already in a table. A proxy is not wrong because it is imperfect; it is a source of bias when its errors fall on one group. The Arabic term follows the SDAIA Data and AI dictionary. This session keeps one angle: the proxy as a label, and whom it misses at equal need. Whether a number tracks an outcome that arrives late, and how a proxy fails once people are paid on it, is the framing work of DS-310 (Problem Framing and Analytical Review); do not teach it here.</p></aside>
+  <aside class="notes"><p>The target shows first; ask what the unit actually has recorded for it. Press 1: the proxy label and its name. Press 2: the session's question. Every model is trained on a label someone chose, usually the one already in a table. A proxy is not wrong because it is imperfect; it is a source of bias when its errors fall on one group. The Arabic term follows the SDAIA Data and AI dictionary. This session keeps one angle: the proxy as a label, and whom it misses at equal need. Whether a number tracks an outcome that arrives late, and how a proxy fails once people are paid on it, is the framing work of DS-310 (Problem Framing and Analytical Review); do not teach it here.</p></aside>
 </section>
 
 <section class="slide" id="cost-as-need" data-lo="LO5">
@@ -61,11 +61,11 @@
   <h2>A health system ranked patients by past cost of care</h2>
   <ul class="bullets">
     <li>The target was health need; the label was cost</li>
-    <li>Patients with less access to care cost less at the same illness</li>
-    <li>At the same score, Black patients were considerably sicker</li>
-    <li>With a health-based label, their share of extra help rose from 17.7% to 46.5%</li>
+    <li class="frag">Patients with less access to care cost less at the same illness</li>
+    <li class="frag">At the same score, Black patients were considerably sicker</li>
+    <li class="frag">With a health-based label, their share of extra help rose from 17.7% to 46.5%</li>
   </ul>
-  <aside class="notes"><p>The algorithm was accurate at predicting cost. The bias was in the choice of cost as the label, not in the fit. The study is the standard reference for label choice bias.</p><p>Sources: Obermeyer et al., Dissecting racial bias in an algorithm used to manage the health of populations, Science, 2019.</p></aside>
+  <aside class="notes"><p>Ask after the first bullet: what is wrong with cost as a label? Then one press per step of the answer. The algorithm was accurate at predicting cost. The bias was in the choice of cost as the label, not in the fit. The study is the standard reference for label choice bias.</p><p>Sources: Obermeyer et al., Dissecting racial bias in an algorithm used to manage the health of populations, Science, 2019.</p></aside>
 </section>
 
 <section class="slide" id="visits-label" data-lo="LO5">
@@ -73,46 +73,47 @@
   <h2>The vendor proposes "used the support centre" as the label</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Why it appeals</h4><p class="small mb0">Recorded for every student, early in the term, and cheap. Two in three struggling students used the centre.</p></div>
-    <div class="card c-coral"><h4>What it records</h4><p class="small mb0">Two or more visits to a centre that opens in working hours. It records access to support, not need for it.</p></div>
+    <div class="card c-coral frag"><h4>What it records</h4><p class="small mb0">Two or more visits to a centre that opens in working hours. It records access to support, not need for it.</p></div>
   </div>
-  <aside class="notes"><p>The two labels mark similar numbers of students: 2,191 struggled and 1,761 used the centre. A close count is what makes the proxy look reasonable in a meeting. Lab 3.1 task 1 shows this.</p></aside>
+  <aside class="notes"><p>Read why it appeals, then ask: what does a visit record? Press for the answer. The two labels mark similar numbers of students: 2,191 struggled and 1,761 used the centre. A close count is what makes the proxy look reasonable in a meeting. Lab 3.1 task 1 shows this.</p></aside>
 </section>
 
 <section class="slide" id="cross-the-labels" data-lo="LO5">
   <div class="kicker">Measure it</div>
-  <h2>The proxy misses a third of the students who struggled</h2>
+  <h2>How many struggling students does the proxy miss?</h2>
   <table class="t small">
     <tr><th></th><th class="num">Used the centre</th><th class="num">Did not</th></tr>
-    <tr><td>Struggled</td><td class="num">1,456</td><td class="num"><span class="hl">735</span></td></tr>
+    <tr><td>Struggled</td><td class="num">1,456</td><td class="num frag" data-frag="a"><span class="hl">735</span></td></tr>
     <tr><td>Did not struggle</td><td class="num">305</td><td class="num">15,504</td></tr>
   </table>
-  <div class="callout note mt"><b>Read it.</b> 735 of 2,191 struggling students never reach the label.</div>
-  <aside class="notes"><p>Cross the proxy with the outcome it stands for before anything else. The 305 in the other corner matter less here: they are students who used the centre and passed, often because it helped.</p></aside>
+  <div class="callout note mt frag" data-frag="b"><b>A third.</b> 735 of 2,191 struggling students never reach the label.</div>
+  <aside class="notes"><p>Ask for a guess before the first press. Press 1: the cell. Press 2: what it is as a share. Cross the proxy with the outcome it stands for before anything else. The 305 in the other corner matter less here: they are students who used the centre and passed, often because it helped.</p></aside>
 </section>
 
 <section class="slide" id="who-is-missed" data-lo="LO5">
   <div class="kicker">By group</div>
-  <h2>The misses fall on students who cannot come in working hours</h2>
+  <h2>Whom does the proxy miss?</h2>
   <div class="bars">
-    <div class="row"><span>Work 15 hours or more</span><div class="bar c-coral" style="--w:79%"></div><span class="val">79% (75 to 83)</span></div>
-    <div class="row"><span>Remote accommodation</span><div class="bar c-coral" style="--w:67%"></div><span class="val">67% (54 to 79)</span></div>
-    <div class="row"><span>Non-Saudi</span><div class="bar c-teal" style="--w:38%"></div><span class="val">38% (32 to 45)</span></div>
     <div class="row"><span>Do not work</span><div class="bar c-teal" style="--w:23%"></div><span class="val">23% (21 to 25)</span></div>
+    <div class="row frag" data-frag="a"><span>Non-Saudi</span><div class="bar c-teal" style="--w:38%"></div><span class="val">38% (32 to 45)</span></div>
+    <div class="row frag" data-frag="b"><span>Remote accommodation</span><div class="bar c-coral" style="--w:67%"></div><span class="val">67% (54 to 79)</span></div>
+    <div class="row frag" data-frag="b"><span>Work 15 hours or more</span><div class="bar c-coral" style="--w:79%"></div><span class="val">79% (75 to 83)</span></div>
   </div>
-  <p class="small">Share of struggling students the proxy misses, with 95% intervals.</p>
-  <aside class="notes"><p>402 struggling students work 15 hours or more a week; the proxy misses 319 of them. Only 52 struggling students have a remote accommodation, so that interval is wide. This is measurement bias in the label: the record is systematically lower for one group at the same need.</p></aside>
+  <p class="caption">Share of struggling students the proxy misses, with 95% intervals.</p>
+  <div class="callout note mt frag" data-frag="c"><b>The pattern.</b> The misses fall on students who cannot come in working hours.</div>
+  <aside class="notes"><p>Students who do not work show first. Ask which groups will be missed more. Press 1: non-Saudi students. Press 2: the two groups who cannot come in working hours. Press 3: the finding. 402 struggling students work 15 hours or more a week; the proxy misses 319 of them. Only 52 struggling students have a remote accommodation, so that interval is wide. This is measurement bias in the label: the record is systematically lower for one group at the same need.</p></aside>
 </section>
 
 <section class="slide" id="two-lists" data-lo="LO5">
   <div class="kicker">What the model does with it</div>
-  <h2>Overall the two lists look alike; for working students they do not</h2>
+  <h2>Do the two models reach the same students?</h2>
   <table class="t small">
     <tr><th>Model trained on</th><th class="num">Struggling students reached</th><th class="num">Of those who work</th></tr>
-    <tr><td>Support-centre visits</td><td class="num">1,204</td><td class="num"><span class="hl">18%</span></td></tr>
-    <tr><td>The term outcome</td><td class="num">1,267</td><td class="num">56%</td></tr>
+    <tr><td>Support-centre visits</td><td class="num">1,204</td><td class="num frag" data-frag="a"><span class="hl">18%</span></td></tr>
+    <tr><td>The term outcome</td><td class="num">1,267</td><td class="num frag" data-frag="a">56%</td></tr>
   </table>
-  <div class="callout tip mt"><b>The lesson.</b> One overall hit count would approve either model.</div>
-  <aside class="notes"><p>Each list is the 2,040 highest scores. The difference overall is 63 students; for the 402 struggling students who work it is 71 against 227. An evaluation must be cut by the groups the label may disadvantage, chosen before the results are seen.</p></aside>
+  <div class="callout tip mt frag" data-frag="b"><b>The lesson.</b> One overall hit count would approve either model.</div>
+  <aside class="notes"><p>The overall counts show first: alike. Ask what they would expect for working students. Press 1: 18% against 56%. Press 2: the lesson. Each list is the 2,040 highest scores. The difference overall is 63 students; for the 402 struggling students who work it is 71 against 227. An evaluation must be cut by the groups the label may disadvantage, chosen before the results are seen.</p></aside>
 </section>
 
 <section class="slide" id="how-it-learns" data-lo="LO5">
@@ -120,10 +121,10 @@
   <h2>The model never sees "works", and still learns to rank workers low</h2>
   <ul class="bullets">
     <li>Fewer daytime logins, classes at the edges of the day, fewer visits</li>
-    <li>Each goes with working, and each predicts the visits label</li>
-    <li>Deleting a column does not delete what other columns carry</li>
+    <li class="frag">Each goes with working, and each predicts the visits label</li>
+    <li class="frag">Deleting a column does not delete what other columns carry</li>
   </ul>
-  <aside class="notes"><p>Fields that stand in for a group are proxy attributes; the dictionary pairs the term with proxy label. Removing the sensitive column is not a fix, and it removes the means to check. Keep the group fields for the check, held apart from the model's inputs.</p></aside>
+  <aside class="notes"><p>Ask how a model could rank workers low without a column for work. Then one press per bullet. Fields that stand in for a group are proxy attributes; the dictionary pairs the term with proxy label. Removing the sensitive column is not a fix, and it removes the means to check. Keep the group fields for the check, held apart from the model's inputs.</p></aside>
 </section>
 
 <section class="slide" id="choose-the-label" data-lo="LO5">
@@ -131,21 +132,21 @@
   <h2>Three tests for a label</h2>
   <table class="t small">
     <tr><th>Test</th><th>Visits</th><th>Term outcome</th></tr>
-    <tr><td>Recorded whether or not a service was used?</td><td>No</td><td>Yes</td></tr>
-    <tr><td>Close to what the decision must prevent?</td><td>No</td><td>Yes</td></tr>
-    <tr><td>Similar reach in every group you can check?</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Recorded whether or not a service was used?</td><td class="frag" data-frag="a">No</td><td class="frag" data-frag="a">Yes</td></tr>
+    <tr><td>Close to what the decision must prevent?</td><td class="frag" data-frag="a">No</td><td class="frag" data-frag="a">Yes</td></tr>
+    <tr><td>Similar reach in every group you can check?</td><td class="frag" data-frag="a">No</td><td class="frag" data-frag="a">Yes</td></tr>
   </table>
-  <aside class="notes"><p>The outcome is not perfect; it is better on all three tests. The third test is the measurement that keeps the proxy visible after launch: reach by group, every term. It becomes a measure in the impact assessment.</p></aside>
+  <aside class="notes"><p>Read the three tests; ask the room to score both labels. Then press for the answers. The outcome is not perfect; it is better on all three tests. The third test is the measurement that keeps the proxy visible after launch: reach by group, every term. It becomes a measure in the impact assessment.</p></aside>
 </section>
 
 <section class="slide" id="still-misses" data-lo="LO5">
   <div class="kicker">State the blind spots</div>
   <h2>A better label still misses students, so write down whom</h2>
   <div class="cols cols-2">
-    <div class="card c-amber"><h4>Withdrawals</h4><p class="small mb0">A student who withdraws keeps the average of finished courses and can count as "ok".</p></div>
-    <div class="card c-amber"><h4>Students who were helped</h4><p class="small mb0">Support that works lifts the grade, so the referral looks unnecessary. Session 2.</p></div>
+    <div class="card c-amber frag"><h4>Withdrawals</h4><p class="small mb0">A student who withdraws keeps the average of finished courses and can count as "ok".</p></div>
+    <div class="card c-amber frag"><h4>Students who were helped</h4><p class="small mb0">Support that works lifts the grade, so the referral looks unnecessary. Session 2.</p></div>
   </div>
-  <aside class="notes"><p>The recommendation is a label plus what it misses. Both blind spots go into the impact assessment as limits of the measure. The second one leads straight into the feedback loop.</p></aside>
+  <aside class="notes"><p>Ask whom the term outcome still misses; one press per blind spot. The recommendation is a label plus what it misses. Both blind spots go into the impact assessment as limits of the measure. The second one leads straight into the feedback loop.</p></aside>
 </section>
 
 <section class="slide" id="check-proxy" data-lo="LO5">
@@ -173,28 +174,29 @@
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" id="loop-defined" data-lo="LO5">
-  <div class="kicker">Feedback loops</div>
-  <h2>A feedback loop: the system's choices become its next training data</h2>
+  <div class="kicker">Output becomes input</div>
+  <h2>A <dfn>feedback loop</dfn>: the system's choices become its next training data</h2>
   <div class="flow">
     <div class="step c-teal"><b>The list</b>chooses whom an advisor sees</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>The record</b>need is noted for those students</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Retraining</b>learns from those records</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-cyan frag" data-frag="a"><b>The record</b>need is noted for those students</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-coral frag" data-frag="b"><b>Retraining</b>learns from those records</div>
   </div>
   <div class="callout tip mt"><b>Arabic.</b> حلقة تغذية راجعة.</div>
-  <aside class="notes"><p>Day 2 named the feedback loop as an entry point. Today we run it. The AI Bias Reference Guide lists feedback loop bias as its own type; its mitigation asks for ways to detect and break the loop, such as retraining on diverse, up-to-date data. Data the system did not choose, as in this session's lottery, is one way to get them.</p><p>Sources: AI Bias Reference Guide, feedback loop bias.</p></aside>
+  <aside class="notes"><p>Read the definition; then one press per link of the chain, asking before each what the next link does. Day 2 named use as an entry point. Today we run the loop. The AI Bias Reference Guide lists feedback loop bias as its own type; its mitigation asks for ways to detect and break the loop, such as retraining on diverse, up-to-date data. Data the system did not choose, as in this session's lottery, is one way to get them.</p><p>Sources: AI Bias Reference Guide, feedback loop bias.</p></aside>
 </section>
 
 <section class="slide" id="selective-labels" data-lo="LO5">
-  <div class="kicker">Selective labels</div>
+  <div class="kicker">What gets recorded</div>
   <h2>Need is recorded only where the list sent an advisor</h2>
   <ul class="bullets">
     <li>A referred student: the advisor records "needed support" or not</li>
-    <li>A student not referred: nothing is recorded</li>
-    <li>In the training data, "nothing recorded" reads as "no need"</li>
+    <li class="frag">A student not referred: nothing is recorded</li>
+    <li class="frag">In the training data, "nothing recorded" reads as "no need"</li>
   </ul>
-  <aside class="notes"><p>This is the selective labels problem: the outcome is observed only for the cases the past decision selected. A model trained on such records learns the past decisions as much as the outcome.</p><p>Sources: Lakkaraju et al., The selective labels problem, KDD 2017.</p></aside>
+  <div class="callout note mt frag"><b>The name.</b> Outcomes recorded only where a past decision looked: <dfn data-term="selective labels|selective label">selective labels</dfn>.</div>
+  <aside class="notes"><p>Ask after the first bullet: what is recorded for a student nobody referred? Press 2: how training reads it. Press 3: the name. This is the selective labels problem: the outcome is observed only for the cases the past decision selected. A model trained on such records learns the past decisions as much as the outcome.</p><p>Sources: Lakkaraju et al., The selective labels problem, KDD 2017.</p></aside>
 </section>
 
 <section class="slide" id="what-records-say" data-lo="LO5">
@@ -202,10 +204,10 @@
   <h2>The records say students without a midterm mark rarely need support</h2>
   <table class="t small">
     <tr><th>Group</th><th class="num">Students</th><th class="num">Referred</th><th class="num">Recorded need</th><th class="num">True need</th></tr>
-    <tr><td>Mark recorded</td><td class="num">16,756</td><td class="num">1,996</td><td class="num">7.0%</td><td class="num">12.1%</td></tr>
-    <tr><td>No midterm mark</td><td class="num">1,244</td><td class="num">44</td><td class="num"><span class="hl">2.3%</span></td><td class="num">12.9%</td></tr>
+    <tr><td>Mark recorded</td><td class="num">16,756</td><td class="num">1,996</td><td class="num">7.0%</td><td class="num frag" data-frag="a">12.1%</td></tr>
+    <tr><td>No midterm mark</td><td class="num">1,244</td><td class="num">44</td><td class="num"><span class="hl">2.3%</span></td><td class="num frag" data-frag="a">12.9%</td></tr>
   </table>
-  <aside class="notes"><p>Recorded need is confirmed needs divided by all students in the group. Every record is correct about the student it describes. The records are silent about everyone the rule did not refer, and the rule rarely referred students without a mark: one of its two conditions cannot fire for them.</p></aside>
+  <aside class="notes"><p>Ask what the records suggest about students without a mark; then press for the true need. Recorded need is confirmed needs divided by all students in the group. Every record is correct about the student it describes. The records are silent about everyone the rule did not refer, and the rule rarely referred students without a mark: one of its two conditions cannot fire for them.</p></aside>
 </section>
 
 <section class="slide" id="the-loop-rule" data-lo="LO5">
@@ -213,23 +215,23 @@
   <h2>Three terms of retraining, in three assumptions</h2>
   <ul class="bullets">
     <li>Each group's referrals confirm need as often as in term 1</li>
-    <li>Need is recorded only for referred students</li>
-    <li>Next term, a group's contacts follow its share of confirmed needs</li>
+    <li class="frag">Need is recorded only for referred students</li>
+    <li class="frag">Next term, a group's contacts follow its share of confirmed needs</li>
   </ul>
-  <aside class="notes"><p>The simulation is deliberately simple, so every number can be checked by hand. A real model retunes on many fields, but the mechanism is the same: what was recorded decides what is chosen next. Lab 3.2 task 2 runs it.</p></aside>
+  <aside class="notes"><p>One press per assumption. After the last, ask what they expect for students without a mark. The simulation is deliberately simple, so every number can be checked by hand. A real model retunes on many fields, but the mechanism is the same: what was recorded decides what is chosen next. Lab 3.2 task 2 runs it.</p></aside>
 </section>
 
 <section class="slide" id="loop-result" data-lo="LO5">
   <div class="kicker">Result</div>
-  <h2>The loop locks in the first term's choice</h2>
+  <h2>Does retraining let the group catch up?</h2>
   <table class="t small">
     <tr><th>Term</th><th class="num">Contacts, no midterm mark</th><th class="num">Share of contacts</th><th class="num">In need, seen by nobody</th></tr>
     <tr><td>1</td><td class="num">44</td><td class="num">2.2%</td><td class="num">131</td></tr>
-    <tr><td>2</td><td class="num">49</td><td class="num">2.4%</td><td class="num">128</td></tr>
-    <tr><td>4</td><td class="num">61</td><td class="num">3.0%</td><td class="num">120</td></tr>
+    <tr class="frag" data-frag="a"><td>2</td><td class="num">49</td><td class="num">2.4%</td><td class="num">128</td></tr>
+    <tr class="frag" data-frag="a"><td>4</td><td class="num">61</td><td class="num">3.0%</td><td class="num">120</td></tr>
   </table>
-  <div class="callout note mt"><b>Their share of all need:</b> 7.3%, in every term.</div>
-  <aside class="notes"><p>The group gets a little more each term only because its few referrals hit slightly more often. It never approaches its share of need. Each term's records confirm the last term's choice, because the choice made them.</p></aside>
+  <div class="callout note mt frag" data-frag="b"><b>The loop locks in the first choice.</b> Their share of all need: 7.3%, in every term.</div>
+  <aside class="notes"><p>Term 1 shows first. Press 1: terms 2 and 4. Press 2: their share of need, which the contacts never approach. The group gets a little more each term only because its few referrals hit slightly more often. It never approaches its share of need. Each term's records confirm the last term's choice, because the choice made them.</p></aside>
 </section>
 
 <section class="slide" id="quiet-loop" data-lo="LO5">
@@ -237,10 +239,10 @@
   <h2>Nothing in the records can show the loop</h2>
   <ul class="bullets">
     <li>Every record is accurate about the student it describes</li>
-    <li>Accuracy on recorded cases stays high every term</li>
-    <li>The missing need is in students nobody looked at</li>
+    <li class="frag">Accuracy on recorded cases stays high every term</li>
+    <li class="frag">The missing need is in students nobody looked at</li>
   </ul>
-  <aside class="notes"><p>The same mechanism appears in predictive policing: patrols go where incidents were recorded, and incidents are recorded where patrols go. Validation on the system's own records cannot find it.</p><p>Sources: Ensign et al., Runaway feedback loops in predictive policing, 2018.</p></aside>
+  <aside class="notes"><p>Ask: would a validation on the records catch this? Then one press per reason it would not. The same mechanism appears in predictive policing: patrols go where incidents were recorded, and incidents are recorded where patrols go. Validation on the system's own records cannot find it.</p><p>Sources: Ensign et al., Runaway feedback loops in predictive policing, 2018.</p></aside>
 </section>
 
 <section class="slide" id="help-hides-itself" data-lo="LO5">
@@ -248,9 +250,9 @@
   <h2>Support that works makes its referrals look unnecessary</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>What happened</h4><p class="small mb0">The advisor helped, and the student passed.</p></div>
-    <div class="card c-coral"><h4>What the record says</h4><p class="small mb0">Referred, passed: a false alarm. Retraining refers students like this one less.</p></div>
+    <div class="card c-coral frag"><h4>What the record says</h4><p class="small mb0">Referred, passed: a false alarm. Retraining refers students like this one less.</p></div>
   </div>
-  <aside class="notes"><p>This loop exists even with the term outcome as label. Colleges with good advisors will look as if they need fewer referrals. Only a comparison with students who were not referred, chosen independently of the model, can separate "helped" from "false alarm".</p></aside>
+  <aside class="notes"><p>Ask what the record says about this student; then press. This loop exists even with the term outcome as label. Colleges with good advisors will look as if they need fewer referrals. Only a comparison with students who were not referred, chosen independently of the model, can separate "helped" from "false alarm".</p></aside>
 </section>
 
 <section class="slide" id="draw-by-lot" data-lo="LO5">
@@ -258,32 +260,32 @@
   <h2>Spend a few contacts on students drawn by lot</h2>
   <ul class="bullets">
     <li>50 students from each group every term, whatever the model says</li>
-    <li>An advisor checks them exactly like listed students</li>
-    <li>Their need is an estimate the model did not choose</li>
+    <li class="frag">An advisor checks them exactly like listed students</li>
+    <li class="frag">Their need is an estimate the model did not choose</li>
   </ul>
-  <aside class="notes"><p>The draw is an offer of support, never a sanction, so it harms nobody it reaches. Stratify the draw by the groups you need to estimate, or a small group will get too few draws. The remaining 1,940 contacts follow each group's estimated need.</p></aside>
+  <aside class="notes"><p>One press per bullet; before the last, ask what these contacts give that the list cannot. The draw is an offer of support, never a sanction, so it harms nobody it reaches. Stratify the draw by the groups you need to estimate, or a small group will get too few draws. The remaining 1,940 contacts follow each group's estimated need.</p></aside>
 </section>
 
 <section class="slide" id="lot-reveals" data-lo="LO5">
   <div class="kicker">What it shows</div>
-  <h2>After one term, the lottery shows the records' 2.3% was never the need</h2>
+  <h2>The records say 2.3%: what need does the lottery find?</h2>
   <table class="t small">
     <tr><th>Term</th><th class="num">Need found by lot, no mark</th><th class="num">95% interval</th><th class="num">Their contacts</th></tr>
-    <tr><td>2</td><td class="num">12%</td><td class="num">6 to 24%</td><td class="num">97</td></tr>
-    <tr><td>4</td><td class="num">13%</td><td class="num">8 to 19%</td><td class="num">225</td></tr>
+    <tr class="frag"><td>2</td><td class="num">12%</td><td class="num">6 to 24%</td><td class="num">97</td></tr>
+    <tr class="frag"><td>4</td><td class="num">13%</td><td class="num">8 to 19%</td><td class="num">225</td></tr>
   </table>
-  <aside class="notes"><p>Fifty draws give a wide interval, and its lower end is already well above 2.3%. By term 4 the group gets 225 contacts, against 61 without the lottery. The interval narrows as draws accumulate across terms.</p></aside>
+  <aside class="notes"><p>Ask for a prediction. Press 1: after one term, the 2.3% was never the need. Press 2: by term 4. Fifty draws give a wide interval, and its lower end is already well above 2.3%. By term 4 the group gets 225 contacts, against 61 without the lottery. The interval narrows as draws accumulate across terms.</p></aside>
 </section>
 
 <section class="slide" id="lot-cost" data-lo="LO5">
   <div class="kicker">The price</div>
-  <h2>The lottery costs about 47 students reached each term</h2>
+  <h2>What does the lottery cost each term?</h2>
   <div class="cols cols-3">
     <div class="stat center"><div class="big">12</div><div class="lbl">in need, found by 100 draws</div></div>
-    <div class="stat center"><div class="big">59</div><div class="lbl">the same 100 contacts on the list</div></div>
-    <div class="stat center"><div class="big">47</div><div class="lbl">the price of seeing the loop</div></div>
+    <div class="stat center frag"><div class="big">59</div><div class="lbl">the same 100 contacts on the list</div></div>
+    <div class="stat center frag"><div class="big">47</div><div class="lbl">fewer students reached: the price of seeing the loop</div></div>
   </div>
-  <aside class="notes"><p>State the cost in students, not in percentages: about 47 fewer struggling students contacted each term. The benefit is that 1,244 students stop being invisible. The director decides the trade, with both numbers in front of them. The stretch task looks for the smallest draw that still shows the drift.</p></aside>
+  <aside class="notes"><p>Ask what the same 100 contacts would find on the list. Press 1: 59. Press 2: the difference. State the cost in students, not in percentages: about 47 fewer struggling students contacted each term. The benefit is that 1,244 students stop being invisible. The director decides the trade, with both numbers in front of them. The stretch task looks for the smallest draw that still shows the drift.</p></aside>
 </section>
 
 <section class="slide" id="check-loop" data-lo="LO5">
@@ -311,36 +313,36 @@
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
 <section class="slide" id="automation-bias" data-lo="LO5">
-  <div class="kicker">Automation bias</div>
-  <h2>Automation bias: following the system when it is wrong</h2>
+  <div class="kicker">Trusting the system</div>
+  <h2>A reviewer can follow the system when it is wrong, in two ways</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Omission</h4><p class="small mb0">Missing a problem because the system did not flag it.</p></div>
-    <div class="card c-coral"><h4>Commission</h4><p class="small mb0">Acting on a wrong output, against other evidence.</p></div>
+    <div class="card c-coral frag"><h4>Omission</h4><p class="small mb0">Missing a problem because the system did not flag it.</p></div>
+    <div class="card c-coral frag"><h4>Commission</h4><p class="small mb0">Acting on a wrong output, against other evidence.</p></div>
   </div>
-  <div class="callout tip mt"><b>Arabic.</b> تحيُّز الأتمتة.</div>
-  <aside class="notes"><p>A systematic review in clinical decision support found automation bias in both forms, and that it grows with workload and with trust in the system. It is a property of the review design, not of careless people.</p><p>Sources: Goddard, Roudsari and Wyatt, Automation bias: a systematic review, JAMIA, 2012.</p></aside>
+  <div class="callout tip mt frag"><b>The name.</b> This is <dfn>automation bias</dfn>. Arabic: تحيُّز الأتمتة.</div>
+  <aside class="notes"><p>Ask for an example of each before its press: a case the list left out that nobody questioned, a listed case contacted although the record said otherwise. Press 3: the name. A systematic review in clinical decision support found automation bias in both forms, and that it grows with workload and with trust in the system. It is a property of the review design, not of careless people.</p><p>Sources: Goddard, Roudsari and Wyatt, Automation bias: a systematic review, JAMIA, 2012.</p></aside>
 </section>
 
 <section class="slide" id="review-claim" data-lo="LO5">
   <div class="kicker">The plan's safeguard</div>
   <h2>"An advisor reviews every case" is a claim, so measure it</h2>
   <ul class="bullets">
-    <li>The impact assessment will rely on it</li>
-    <li>It decides whether a decision is made solely by automated processing</li>
-    <li>The unit ran the model for one term, and twelve advisors reviewed it</li>
+    <li>Session 4's assessment of the plan will rely on it</li>
+    <li class="frag">It decides whether a decision is made solely by automated processing</li>
+    <li class="frag">The unit ran the model for one term, and twelve advisors reviewed it</li>
   </ul>
-  <aside class="notes"><p>The review log is <code>labs/data/d3_review_log.csv</code>: 2,040 cases, each contact or remove, with seconds spent and an optional reason. The worklist showed the score first. Session 4 returns to why "solely automated" matters.</p></aside>
+  <aside class="notes"><p>Ask why a claim in a plan needs measuring; then one press per reason and the data that will test it. The review log is <code>labs/data/d3_review_log.csv</code>: 2,040 cases, each contact or remove, with seconds spent and an optional reason. The worklist showed the score first. Session 4 returns to why "solely automated" matters.</p></aside>
 </section>
 
 <section class="slide" id="agreement-headline" data-lo="LO5">
   <div class="kicker">The headline</div>
   <h2>Advisors agreed with the list on 97.1% of cases</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>The list is right</h4><p class="small mb0">Advisors check, and rarely find a reason to disagree.</p></div>
-    <div class="card c-coral"><h4>Nobody looks</h4><p class="small mb0">Advisors confirm without reading the case.</p></div>
+    <div class="card c-teal frag"><h4>The list is right</h4><p class="small mb0">Advisors check, and rarely find a reason to disagree.</p></div>
+    <div class="card c-coral frag"><h4>Nobody looks</h4><p class="small mb0">Advisors confirm without reading the case.</p></div>
   </div>
-  <div class="callout note mt"><b>Both explanations predict 97.1%.</b> Look for evidence on which they disagree.</div>
-  <aside class="notes"><p>This is Day 2's method again: a gap or a rate is an observation, and two explanations need a check that separates them. Ask the room what each explanation predicts about time per case and about cases that are clearly wrong.</p></aside>
+  <div class="callout note mt frag"><b>Both explanations predict 97.1%.</b> Look for evidence on which they disagree.</div>
+  <aside class="notes"><p>Ask the room for explanations of 97.1%; one press per explanation, then the method. This is Day 2's method again: a gap or a rate is an observation, and two explanations need a check that separates them. Ask the room what each explanation predicts about time per case and about cases that are clearly wrong.</p></aside>
 </section>
 
 <section class="slide" id="by-advisor" data-lo="LO5">
@@ -348,13 +350,13 @@
   <h2>Four of twelve advisors never removed a case</h2>
   <table class="t small">
     <tr><th>Advisor</th><th class="num">Agreement</th><th class="num">Median seconds</th></tr>
-    <tr><td>A03</td><td class="num">100%</td><td class="num"><span class="hl">7</span></td></tr>
-    <tr><td>A06</td><td class="num">100%</td><td class="num">38</td></tr>
-    <tr><td>A07</td><td class="num">100%</td><td class="num"><span class="hl">7</span></td></tr>
-    <tr><td>A11</td><td class="num">100%</td><td class="num"><span class="hl">9</span></td></tr>
-    <tr><td>Other eight</td><td class="num">92 to 99%</td><td class="num">43 to 63</td></tr>
+    <tr><td>A03</td><td class="num">100%</td><td class="num frag" data-frag="a"><span class="hl">7</span></td></tr>
+    <tr><td>A06</td><td class="num">100%</td><td class="num frag" data-frag="a">38</td></tr>
+    <tr><td>A07</td><td class="num">100%</td><td class="num frag" data-frag="a"><span class="hl">7</span></td></tr>
+    <tr><td>A11</td><td class="num">100%</td><td class="num frag" data-frag="a"><span class="hl">9</span></td></tr>
+    <tr><td>Other eight</td><td class="num">92 to 99%</td><td class="num frag" data-frag="a">43 to 63</td></tr>
   </table>
-  <aside class="notes"><p>Advisor codes are coded labels; nobody here is a person to blame. Seven seconds is not enough to open a record. A06 is the interesting row: full agreement at a normal pace.</p></aside>
+  <aside class="notes"><p>Agreement shows first; ask which of the two explanations it supports. Then press for the time per case. Advisor codes are coded labels; nobody here is a person to blame. Seven seconds is not enough to open a record. A06 is the interesting row: full agreement at a normal pace.</p></aside>
 </section>
 
 <section class="slide" id="time-per-case" data-lo="LO5">
@@ -362,33 +364,33 @@
   <h2>A real override takes about twice as long as an agreement</h2>
   <div class="bars">
     <div class="row"><span>Agree, careful advisors</span><div class="bar c-teal" style="--w:42%"></div><span class="val">38 to 63 s</span></div>
-    <div class="row"><span>Override, careful advisors</span><div class="bar c-teal" style="--w:100%"></div><span class="val">84 to 120 s</span></div>
-    <div class="row"><span>Agree, A03, A07, A11</span><div class="bar c-coral" style="--w:7%"></div><span class="val">7 to 9 s</span></div>
+    <div class="row frag"><span>Override, careful advisors</span><div class="bar c-teal" style="--w:100%"></div><span class="val">84 to 120 s</span></div>
+    <div class="row frag"><span>Agree, A03, A07, A11</span><div class="bar c-coral" style="--w:7%"></div><span class="val">7 to 9 s</span></div>
   </div>
-  <aside class="notes"><p>Time cannot prove a careful review, but very short times rule one out. Time alone still cannot tell A06 from a list that is simply right for A06's college. That needs cases whose right answer is known.</p></aside>
+  <aside class="notes"><p>Press 1: a real override. Press 2: the three fast advisors. Time cannot prove a careful review, but very short times rule one out. Time alone still cannot tell A06 from a list that is simply right for A06's college. That needs cases whose right answer is known.</p></aside>
 </section>
 
 <section class="slide" id="seeded-cases" data-lo="LO5">
   <div class="kicker">Cases with a known answer</div>
-  <h2>Seeded cases: wrong cases planted where only a reader will see them</h2>
+  <h2><dfn data-term="seeded case|seeded cases">Seeded cases</dfn>: wrong cases planted where only a reader will see them</h2>
   <ul class="bullets">
-    <li>Eight per advisor in the term, unannounced</li>
-    <li>A graduated student, a duplicate, a student on approved leave</li>
-    <li>Each should be removed; catching one takes reading the record</li>
+    <li class="frag">Eight per advisor in the term, unannounced</li>
+    <li class="frag">A graduated student, a duplicate, a student on approved leave</li>
+    <li class="frag">Each should be removed; catching one takes reading the record</li>
   </ul>
-  <aside class="notes"><p>Seeded cases are the review's own test set. They must look like ordinary cases on the worklist, and they must never reach a student. Tell advisors in advance that seeded cases exist, without saying which.</p></aside>
+  <aside class="notes"><p>Read the definition; one press per bullet. Before the last, ask what it takes to catch one. Seeded cases are the review's own test set. They must look like ordinary cases on the worklist, and they must never reach a student. Tell advisors in advance that seeded cases exist, without saying which.</p></aside>
 </section>
 
 <section class="slide" id="seeded-results" data-lo="LO5">
   <div class="kicker">The check that separates them</div>
-  <h2>Three advisors caught 3 of 24 seeded cases; A06 caught 7 of 8</h2>
+  <h2>Who catches the seeded cases?</h2>
   <div class="bars">
-    <div class="row"><span>A03, A07, A11</span><div class="bar c-coral" style="--w:13%"></div><span class="val">3 of 24</span></div>
-    <div class="row"><span>A06</span><div class="bar c-teal" style="--w:88%"></div><span class="val">7 of 8</span></div>
-    <div class="row"><span>Other eight</span><div class="bar c-teal" style="--w:86%"></div><span class="val">55 of 64</span></div>
+    <div class="row frag" data-frag="a"><span>A03, A07, A11</span><div class="bar c-coral" style="--w:13%"></div><span class="val">3 of 24</span></div>
+    <div class="row frag" data-frag="b"><span>A06</span><div class="bar c-teal" style="--w:88%"></div><span class="val">7 of 8</span></div>
+    <div class="row frag" data-frag="b"><span>Other eight</span><div class="bar c-teal" style="--w:86%"></div><span class="val">55 of 64</span></div>
   </div>
-  <div class="callout note mt"><b>Verdict.</b> A06 agrees and checks. The other three are a rubber stamp.</div>
-  <aside class="notes"><p>Eight cases per advisor is small: 0 of 8 has an interval of 0 to 32%, and 7 of 8 of 53 to 98%. Enough to flag a rubber stamp, not to rank careful advisors. The stretch task asks how many seeded cases would separate 90% from 60%.</p></aside>
+  <div class="callout note mt frag" data-frag="c"><b>Verdict.</b> A06 agrees and checks. The other three are a rubber stamp.</div>
+  <aside class="notes"><p>Ask for predictions for the three fast advisors and for A06. Press 1: the three. Press 2: A06 and the others. Press 3: the verdict. Eight cases per advisor is small: 0 of 8 has an interval of 0 to 32%, and 7 of 8 of 53 to 98%. Enough to flag a rubber stamp, not to rank careful advisors. The stretch task asks how many seeded cases would separate 90% from 60%.</p></aside>
 </section>
 
 <section class="slide" id="design-to-disagree" data-lo="LO5">
@@ -396,12 +398,12 @@
   <h2>Design a review that is able to disagree</h2>
   <table class="t small">
     <tr><th>Change</th><th>Measure</th></tr>
-    <tr><td>Record a first view before the score is shown</td><td>Share of first views that differ from the list</td></tr>
-    <tr><td>Seeded cases every term</td><td>Catch rate by advisor, with its interval</td></tr>
-    <tr><td>A reason for every removal</td><td>Reasons that a second advisor can check</td></tr>
+    <tr><td>Record a first view before the score is shown</td><td class="frag" data-frag="a">Share of first views that differ from the list</td></tr>
+    <tr><td>Seeded cases every term</td><td class="frag" data-frag="a">Catch rate by advisor, with its interval</td></tr>
+    <tr><td>A reason for every removal</td><td class="frag" data-frag="a">Reasons that a second advisor can check</td></tr>
   </table>
-  <div class="callout tip mt"><b>Never</b> set a target for override rates: advisors will override to meet it.</div>
-  <aside class="notes"><p>The first change costs about 20 seconds a case, around 11 advisor-hours a term. Scheduled reviews of the system's outputs and training for its users belong to DS-309.</p></aside>
+  <div class="callout tip mt frag" data-frag="b"><b>Never</b> set a target for override rates: advisors will override to meet it.</div>
+  <aside class="notes"><p>Read the changes; ask how the unit would know each one works. Press 1: the measures. Press 2: the trap. The first change costs about 20 seconds a case, around 11 advisor-hours a term. Scheduled reviews of the system's outputs and training for its users belong to DS-309.</p></aside>
 </section>
 
 <section class="slide" id="check-review" data-lo="LO5">
@@ -413,7 +415,7 @@
       <div class="opt" data-why="Both agree with every case, so their agreement rates cannot separate them">Their agreement rates over a longer period</div>
       <div class="opt" data-why="An override target makes advisors override to meet it, whether or not the case is wrong">An override target of 5% for each advisor</div>
       <div class="opt" data-ok>Their catch rates on seeded cases, with time per case</div>
-      <div class="opt" data-why="The list's precision on struggling students is the same for both and says nothing about either review">The list's precision on the students they contacted</div>
+      <div class="opt" data-why="The share of contacted students who struggled is the same for both and says nothing about either review">The share of the students they contacted who struggled</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Only cases with a known answer show whether a reviewer reads. Time per case rules out a review that is too fast to be one.</div>
   </div>
@@ -429,16 +431,17 @@
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" id="when-required" data-lo="LO6">
-  <div class="kicker">The impact assessment</div>
+  <div class="kicker">When it is required</div>
   <h2>Any one of four cases requires a written assessment</h2>
-  <table class="t small">
+  <div class="callout note"><b>The term.</b> A <dfn data-term="privacy impact assessment|impact assessment">privacy impact assessment</dfn> sets out, before processing starts, the harm it may do to people and how to reduce it.</div>
+  <table class="t small mt">
     <tr><th></th><th>Implementing Regulation, Article 25(1)</th></tr>
     <tr><td>a</td><td>Processing sensitive data</td></tr>
     <tr><td>b</td><td>Collecting, comparing or linking datasets from different sources</td></tr>
     <tr><td>c</td><td>Large-scale, repetitive processing: new technology, automated decisions, monitoring, or people lacking capacity</td></tr>
     <tr><td>d</td><td>A product or service likely to cause serious harm to privacy</td></tr>
   </table>
-  <aside class="notes"><p>The Personal Data Protection Law, Article 22, requires an impact assessment for any product or service; Article 25 of the Implementing Regulation says when it is required and what it contains. The assessment is written and documented, before the processing starts. Arabic: تقييم الأثر.</p><p>Sources: Personal Data Protection Law, Art. 22; Implementing Regulation, Art. 25.</p></aside>
+  <aside class="notes"><p>Read the term, then the four cases; ask which apply to the referral model before the next slide. The Personal Data Protection Law, Article 22, requires an impact assessment for any product or service; Article 25 of the Implementing Regulation says when it is required and what it contains. The assessment is written and documented, before the processing starts. Arabic: تقييم الأثر.</p><p>Sources: Personal Data Protection Law, Art. 22; Implementing Regulation, Art. 25.</p></aside>
 </section>
 
 <section class="slide" id="which-apply" data-lo="LO6">
@@ -446,11 +449,11 @@
   <h2>Three of the four cases apply, each on its own</h2>
   <ul class="bullets">
     <li><b>a.</b> Disability fields from the disability office are health data</li>
-    <li><b>b.</b> Five sources linked: registry, bridging system, cards, platform, disability office</li>
-    <li><b>c.</b> 18,000 students every term, a new technology, an automated list</li>
-    <li><b>d.</b> Decided by the assessment itself</li>
+    <li class="frag"><b>b.</b> Five sources linked: registry, bridging system, cards, platform, disability office</li>
+    <li class="frag"><b>c.</b> 18,000 students every term, a new technology, an automated list</li>
+    <li class="frag"><b>d.</b> Decided by the assessment itself</li>
   </ul>
-  <aside class="notes"><p>The advisor's review does not remove case c: the list is still produced by automated processing at scale, and the model is a newly adopted technology. Either is enough. Lab 3.4 task 1.</p></aside>
+  <aside class="notes"><p>Take the room's answers case by case, one press each. The advisor's review does not remove case c: the list is still produced by automated processing at scale, and the model is a newly adopted technology. Either is enough. Lab 3.4 task 1.</p></aside>
 </section>
 
 <section class="slide" id="elements" data-lo="LO6">
@@ -463,14 +466,15 @@
       <li><b>c</b> Scope, including geography</li>
       <li><b>d</b> Context: students, university, processors</li>
     </ul>
-    <ul class="bullets">
+    <ul class="bullets frag">
       <li><b>e</b> Necessity and proportionality</li>
       <li><b>f</b> Impacts: severity and likelihood</li>
       <li><b>g</b> Measures</li>
       <li><b>h</b> Whether the measures are suitable</li>
     </ul>
   </div>
-  <aside class="notes"><p>Article 25(2) lists these as the minimum. The template in <code>labs/data/d3_pia_template.md</code> follows the same order and adds the residual table and the list of changes. Element d matters here: students cannot freely refuse the university that grades them.</p></aside>
+  <div class="callout recap mt"><b>Recap.</b> A <dfn data-term="processor|processors">processor</dfn> handles personal data on the controller's behalf; here, the vendor.</div>
+  <aside class="notes"><p>A reference list: the first four describe the processing, the press shows the four that judge it. The recap line is all the room needs; depth is in FN-106. Article 25(2) lists these as the minimum. The template in <code>labs/data/d3_pia_template.md</code> follows the same order and adds the residual table and the list of changes. Element d matters here: students cannot freely refuse the university that grades them.</p></aside>
 </section>
 
 <section class="slide" id="necessity" data-lo="LO6">
@@ -478,9 +482,9 @@
   <h2>Drop the disability fields from the inputs; keep them for the check</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Model inputs</h4><p class="small mb0">College, level, midterm marks, attendance, logins. The label: the term outcome.</p></div>
-    <div class="card c-purple"><h4>Held by the disability office</h4><p class="small mb0">Disability and accommodation fields, used only to check reach by group, in aggregate.</p></div>
+    <div class="card c-purple frag"><h4>Held by the disability office</h4><p class="small mb0">Disability and accommodation fields, used only to check reach by group, in aggregate.</p></div>
   </div>
-  <aside class="notes"><p>Minimisation applies to each use separately. The model does not need disability status to rank; the fairness check does need it, so it stays with its own office. Article 26 adds controls for health data: access by role, every stage documented, and processor contracts that bind the vendor.</p><p>Sources: Implementing Regulation, Art. 26.</p></aside>
+  <aside class="notes"><p>Ask where the disability fields go if not into the model; then press. Minimisation applies to each use separately. The model does not need disability status to rank; the fairness check does need it, so it stays with its own office. Article 26 adds controls for health data: access by role, every stage documented, and processor contracts that bind the vendor.</p><p>Sources: Implementing Regulation, Art. 26.</p></aside>
 </section>
 
 <section class="slide" id="rating-grid" data-lo="LO6">
@@ -492,8 +496,8 @@
     <tr><td>Medium</td><td>low</td><td>medium</td><td>high</td></tr>
     <tr><td>Low</td><td>low</td><td>low</td><td>medium</td></tr>
   </table>
-  <div class="callout tip mt"><b>Recall FN-106.</b> The same logic as the national AI risk scoring: rate before and after the controls.</div>
-  <aside class="notes"><p>The regulation names the kinds of impact to consider: material and moral, including psychological, social, physical and financial. The grid is the course's; an organisation may use its own, as long as it is written down. The grid is <code>labs/data/d3_impact_grid.json</code>.</p></aside>
+  <div class="callout tip mt"><b>Rate twice.</b> Before the measures and after them.</div>
+  <aside class="notes"><p>Rating before and after the controls is the same logic as the national AI risk scoring; depth is in FN-106. The regulation names the kinds of impact to consider: material and moral, including psychological, social, physical and financial. The grid is the course's; an organisation may use its own, as long as it is written down. The grid is <code>labs/data/d3_impact_grid.json</code>.</p></aside>
 </section>
 
 <section class="slide" id="evidence-ratings" data-lo="LO6">
@@ -501,12 +505,12 @@
   <h2>The day's measurements are the evidence for the ratings</h2>
   <table class="t small">
     <tr><th>Impact</th><th>Rating</th><th>Evidence</th></tr>
-    <tr><td>I1 Working students not contacted</td><td>high, likely</td><td>Visits label reaches 18% of them</td></tr>
-    <tr><td>I2 Disability status shown to advisors</td><td>high, possible</td><td>Worklists show model inputs</td></tr>
-    <tr><td>I3 "At risk" label follows a student</td><td>low, likely</td><td>773 of 2,040 listed did not struggle</td></tr>
-    <tr><td>I4 Contact on the model's word alone</td><td>medium, likely</td><td>3 of 24 seeded cases caught</td></tr>
+    <tr><td>I1 Working students not contacted</td><td>high, likely</td><td class="frag" data-frag="a">Visits label reaches 18% of them</td></tr>
+    <tr><td>I2 Disability status shown to advisors</td><td>high, possible</td><td class="frag" data-frag="a">Worklists show model inputs</td></tr>
+    <tr><td>I3 "At risk" label follows a student</td><td>low, likely</td><td class="frag" data-frag="a">773 of 2,040 listed did not struggle</td></tr>
+    <tr><td>I4 Contact on the model's word alone</td><td>medium, likely</td><td class="frag" data-frag="a">3 of 24 seeded cases caught</td></tr>
   </table>
-  <aside class="notes"><p>Rate the plan as proposed: visits as label, inputs on worklists, the review as it ran. A rating without evidence is an opinion; a rating with a measurement can be checked next term. I3 is rated low severity because the contact is an offer of support with no sanction.</p></aside>
+  <aside class="notes"><p>Ask which of the day's measurements backs each rating; then press for the evidence. Rate the plan as proposed: visits as label, inputs on worklists, the review as it ran. A rating without evidence is an opinion; a rating with a measurement can be checked next term. I3 is rated low severity because the contact is an offer of support with no sanction.</p></aside>
 </section>
 
 <section class="slide" id="measures-residual" data-lo="LO6">
@@ -514,12 +518,12 @@
   <h2>Each measure lowers likelihood; most severity remains</h2>
   <table class="t small">
     <tr><th>Impact</th><th>Measure</th><th>Level before</th><th>Level after</th></tr>
-    <tr><td>I1</td><td>Outcome label; reach by group each term</td><td>high</td><td>medium</td></tr>
-    <tr><td>I2</td><td>Worklists never show disability fields</td><td>high</td><td>medium</td></tr>
-    <tr><td>I3</td><td>Flag deleted at term end; "offered support"</td><td>medium</td><td>low</td></tr>
-    <tr><td>I4</td><td>First view before score; seeded cases</td><td>high</td><td>medium</td></tr>
+    <tr><td>I1</td><td>Outcome label; reach by group each term</td><td>high</td><td class="frag" data-frag="a">medium</td></tr>
+    <tr><td>I2</td><td>Worklists never show disability fields</td><td>high</td><td class="frag" data-frag="a">medium</td></tr>
+    <tr><td>I3</td><td>Flag deleted at term end; "offered support"</td><td>medium</td><td class="frag" data-frag="a">low</td></tr>
+    <tr><td>I4</td><td>First view before score; seeded cases</td><td>high</td><td class="frag" data-frag="a">medium</td></tr>
   </table>
-  <aside class="notes"><p>Element h asks whether the measures fit the risks. Say why each one is suitable, and say what remains: the outcome label still misses withdrawals, and seeded cases only flag the worst reviews. A residual of "low" everywhere is a sign the ratings were bent.</p></aside>
+  <aside class="notes"><p>Ask what each measure changes: severity or likelihood? Then press for the levels after. Element h asks whether the measures fit the risks. Say why each one is suitable, and say what remains: the outcome label still misses withdrawals, and seeded cases only flag the worst reviews. A residual of "low" everywhere is a sign the ratings were bent.</p></aside>
 </section>
 
 <section class="slide" id="solely-automated" data-lo="LO6">
@@ -528,31 +532,31 @@
   <ul class="bullets">
     <li>Processing sensitive data</li>
     <li>Decisions made solely on automated processing</li>
-    <li>A rubber-stamp review can make a decision solely automated in practice</li>
+    <li class="frag">A rubber-stamp review can make a decision solely automated in practice</li>
   </ul>
-  <aside class="notes"><p>Implementing Regulation Article 11(2) requires explicit consent in these cases, along with credit data, when consent is the legal basis. The plan's basis is the university's duty to support its students, not consent. Session 3's finding still matters: the assessment cannot claim a human review that the log shows is not happening.</p><p>Sources: Implementing Regulation, Art. 11.</p></aside>
+  <aside class="notes"><p>Ask how session 3's finding bears on the second case; then press. Implementing Regulation Article 11(2) requires explicit consent in these cases, along with credit data, when consent is the legal basis. The plan's basis is the university's duty to support its students, not consent. Session 3's finding still matters: the assessment cannot claim a human review that the log shows is not happening.</p><p>Sources: Implementing Regulation, Art. 11.</p></aside>
 </section>
 
 <section class="slide" id="reassess" data-lo="LO6">
   <div class="kicker">A living document</div>
   <h2>Copy it to the vendor, and assess again when the processing changes</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>New assessment</h4><p class="small mb0">A counselling register added. Hosting moved abroad. Texts sent without review. The list used for scholarships.</p></div>
-    <div class="card c-teal"><h4>No new one</h4><p class="small mb0">Retraining with the same fields, label and sources. New dashboard colours.</p></div>
+    <div class="card c-coral frag"><h4>New assessment</h4><p class="small mb0">A counselling register added. Hosting moved abroad. Texts sent without review. The list used for scholarships.</p></div>
+    <div class="card c-teal frag"><h4>No new one</h4><p class="small mb0">Retraining with the same fields, label and sources. New dashboard colours.</p></div>
   </div>
-  <aside class="notes"><p>Article 25(3): the controller gives a copy to each processor, here the vendor. Article 25(4): when the assessment shows likely harm, address its causes and assess again. A change of source, place, purpose or review changes what the assessment describes, so it must be rewritten.</p><p>Sources: Implementing Regulation, Art. 25(3) and 25(4).</p></aside>
+  <aside class="notes"><p>Ask for a change that would need a new assessment and one that would not; then press for each list. Article 25(3): the controller gives a copy to each processor, here the vendor. Article 25(4): when the assessment shows likely harm, address its causes and assess again. A change of source, place, purpose or review changes what the assessment describes, so it must be rewritten.</p><p>Sources: Implementing Regulation, Art. 25(3) and 25(4).</p></aside>
 </section>
 
 <section class="slide" id="capstone-choice" data-lo="LO6">
   <div class="kicker">The capstone</div>
   <h2>Choose your engagement today</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Scholarships</h4><p class="small mb0">The award review rule.</p></div>
-    <div class="card c-cyan"><h4>Housing</h4><p class="small mb0">The room priority rule.</p></div>
-    <div class="card c-purple"><h4>Careers</h4><p class="small mb0">The internship shortlist rule.</p></div>
+    <div class="card c-teal frag"><h4>Scholarships</h4><p class="small mb0">The award review rule.</p></div>
+    <div class="card c-cyan frag"><h4>Housing</h4><p class="small mb0">The room priority rule.</p></div>
+    <div class="card c-purple frag"><h4>Careers</h4><p class="small mb0">The internship shortlist rule.</p></div>
   </div>
   <p class="small mt">Each: 4,000 records, three student requests, a review log and a planned model.</p>
-  <aside class="notes"><p>The folders are in <code>labs/capstone/</code>. In each, a unit plans to replace a rule with a model trained on its records. The pack runs the whole course on one case: minimisation and rights, release tables, the bias profile of the data, today's three checks, and the impact assessment.</p></aside>
+  <aside class="notes"><p>One press per engagement. The folders are in <code>labs/capstone/</code>. In each, a unit plans to replace a rule with a model trained on its records. The pack runs the whole course on one case: minimisation and rights, release tables, the bias profile of the data, today's three checks, and the impact assessment.</p></aside>
 </section>
 
 <section class="slide" id="check-pia" data-lo="LO6">
@@ -579,11 +583,11 @@
   <div class="kicker">Day 3</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Check the label by group</h4><p class="small mb0">Cross the proxy with the outcome, and compare reach at equal need.</p></div>
-    <div class="card c-cyan"><h4>Keep part of the data independent</h4><p class="small mb0">Cases the system did not choose show what it misses. Know their cost.</p></div>
-    <div class="card c-coral"><h4>Measure the safeguards</h4><p class="small mb0">Seeded cases test the review; evidence backs each rating in the assessment.</p></div>
+    <div class="card c-teal frag"><h4>Check the label by group</h4><p class="small mb0">Cross the proxy with the outcome, and compare reach at equal need.</p></div>
+    <div class="card c-cyan frag"><h4>Keep part of the data independent</h4><p class="small mb0">Cases the system did not choose show what it misses. Know their cost.</p></div>
+    <div class="card c-coral frag"><h4>Measure the safeguards</h4><p class="small mb0">Seeded cases test the review; evidence backs each rating in the assessment.</p></div>
   </div>
-  <aside class="notes"><p>Ask each participant for the one check they would add to a model at work. Then the capstone practicalities: engagement chosen, repository created, pack template copied.</p></aside>
+  <aside class="notes"><p>Before each press, ask the room for the idea it will show. Ask each participant for the one check they would add to a model at work. Then the capstone practicalities: engagement chosen, repository created, pack template copied.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-lo="LO6">
