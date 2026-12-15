@@ -1,0 +1,30 @@
+{
+ "rq1": {
+  "analysis_extract.csv": 1,
+  "d1_worklist.csv": 1,
+  "d1_low_attendance_export.csv": 1,
+  "d1_bridging_share.csv": 1,
+  "d1_tutoring_list.csv": 0
+ },
+ "rq2": {
+  "analysis_extract.csv": 1,
+  "d1_worklist.csv": 1,
+  "d1_low_attendance_export.csv": 0,
+  "d1_bridging_share.csv": 0,
+  "d1_tutoring_list.csv": 1
+ },
+ "rq1_ids": {
+  "analysis_extract.csv": [
+   "Pe1bae3938c"
+  ],
+  "d1_worklist.csv": [
+   "S011826"
+  ],
+  "d1_low_attendance_export.csv": [
+   "Pe1bae3938c"
+  ],
+  "d1_bridging_share.csv": [
+   "Pd43467ab5b"
+  ]
+ }
+}

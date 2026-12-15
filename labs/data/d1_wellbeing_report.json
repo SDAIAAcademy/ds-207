@@ -1,0 +1,42 @@
+{
+ "title": "Wellbeing survey, term 1: first results",
+ "published": "2026-11-15",
+ "audience": "inside the University",
+ "respondents": 1200,
+ "wellbeing_by_referral": {
+  "referred": {
+   "n": 148,
+   "mean": 5.36
+  },
+  "not referred": {
+   "n": 1052,
+   "mean": 6.49
+  }
+ },
+ "high_stress_by_college": {
+  "Engineering": {
+   "n": 222,
+   "share": 0.293
+  },
+  "Science": {
+   "n": 164,
+   "share": 0.201
+  },
+  "Business": {
+   "n": 262,
+   "share": 0.149
+  },
+  "Health Sciences": {
+   "n": 178,
+   "share": 0.287
+  },
+  "Arts and Humanities": {
+   "n": 227,
+   "share": 0.242
+  },
+  "Computing": {
+   "n": 147,
+   "share": 0.204
+  }
+ }
+}

@@ -1,0 +1,17 @@
+path,kind,modified,header,printed_rows
+awn_eval/README.md,md,2026-10-03,,0
+awn_eval/code/clean.py,py,2026-10-08,,0
+awn_eval/code/rates.py,py,2026-10-21,,0
+awn_eval/data/analysis_extract.csv,csv,2026-10-06,"pid,college,level_year,admission_route,attendance_rate,midterm_gpa,awn_referred,term_outcome",0
+awn_eval/exports/extract_final_v2.csv,csv,2026-11-18,"pid,college,level_year,admission_route,attendance_rate,midterm_gpa,awn_referred,term_outcome",0
+awn_eval/exports/low_attendance.csv,csv,2026-10-14,"pid,college,attendance_rate",0
+awn_eval/figures/referral_by_college.png,png,2026-11-25,,0
+awn_eval/logs/minimisation_log.csv,csv,2026-10-06,"field,decision,reason",0
+awn_eval/logs/request_log.csv,csv,2026-11-12,"request,received,student_id,kind,deadline,status",0
+awn_eval/notebooks/awn_eval.ipynb,ipynb,2026-11-28,,20
+awn_eval/notebooks/scratch_checks.ipynb,ipynb,2026-10-30,,15
+awn_eval/notebooks/plots.ipynb,ipynb,2026-11-25,,0
+awn_eval/release/referral_rate_by_college.csv,csv,2026-12-10,"college,students,referred,referral_rate",0
+awn_eval/report/awn_evaluation_report.md,md,2026-12-10,,0
+awn_eval/scratch/merge_debug.csv,csv,2026-10-07,"student_id,pid,attendance_rate",0
+Downloads/worklist_week42.csv,csv,2026-10-16,"student_id,college,level_year,reason,attendance_rate,midterm_gpa,referral_date,advisor,remark",0

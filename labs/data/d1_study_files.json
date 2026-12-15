@@ -1,0 +1,39 @@
+[
+ {
+  "file": "d1_survey_responses.csv",
+  "what": "survey answers under the project pseudonym",
+  "holder": "the unit",
+  "basis_stated": "explicit consent on the survey form"
+ },
+ {
+  "file": "survey_linked",
+  "what": "survey answers joined to college and referral from the extract (built in the lab)",
+  "holder": "the unit",
+  "basis_stated": "made from the survey answers"
+ },
+ {
+  "file": "analysis_extract.csv",
+  "what": "registry fields under the project pseudonym",
+  "holder": "the unit",
+  "basis_stated": "the University's teaching and support duties in the privacy notice"
+ },
+ {
+  "file": "d1_counselling_contacts.csv",
+  "what": "student numbers of respondents who ticked 'contact me'",
+  "holder": "the counselling service",
+  "basis_stated": "explicit consent in the contact box",
+  "sent_on": "2026-11-01"
+ },
+ {
+  "file": "d1_wellbeing_report.json",
+  "what": "the first results: means and shares by group, no rows",
+  "holder": "published inside the University",
+  "basis_stated": "aggregates that identify nobody"
+ },
+ {
+  "file": "unit drive backup",
+  "what": "nightly copies of the project folder, kept 90 days",
+  "holder": "the IT backup service",
+  "basis_stated": "copies of the files above"
+ }
+]

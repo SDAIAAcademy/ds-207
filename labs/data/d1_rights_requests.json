@@ -1,0 +1,81 @@
+{
+ "requests": [
+  {
+   "id": "RQ-01",
+   "received": "2026-11-16",
+   "channel": "email to the unit",
+   "from": "the student",
+   "student_id": "S011826",
+   "identity": "verified through the student portal",
+   "kind": "access",
+   "text": "Please send me a copy of the data your unit holds about me and uses in the Awn evaluation."
+  },
+  {
+   "id": "RQ-02",
+   "received": "2026-11-18",
+   "channel": "in person at the advising desk (oral)",
+   "from": "the student",
+   "student_id": "S003458",
+   "identity": "verified with the student card",
+   "kind": "correction",
+   "text": "My midterm mark is recorded as 1.96. My marked script shows 3.40. I was referred because of the wrong mark."
+  },
+  {
+   "id": "RQ-03",
+   "received": "2026-11-19",
+   "channel": "telephone (oral)",
+   "from": "a caller who says she is the student's mother",
+   "student_id": "S014158",
+   "identity": "not verified; the student is an adult",
+   "kind": "access by someone else",
+   "text": "Tell me why my daughter was referred and what her marks are."
+  }
+ ],
+ "copies": [
+  {
+   "file": "analysis_extract.csv",
+   "identifier": "pid",
+   "project": "awn-evaluation",
+   "held_by": "the unit (project folder)",
+   "disclosed_to": "",
+   "disclosed_on": ""
+  },
+  {
+   "file": "d1_worklist.csv",
+   "identifier": "student_id",
+   "project": "",
+   "held_by": "the advising office",
+   "disclosed_to": "the advising office",
+   "disclosed_on": "weekly in October 2026"
+  },
+  {
+   "file": "d1_low_attendance_export.csv",
+   "identifier": "pid",
+   "project": "awn-evaluation",
+   "held_by": "the analyst's laptop",
+   "disclosed_to": "",
+   "disclosed_on": ""
+  },
+  {
+   "file": "d1_bridging_share.csv",
+   "identifier": "pid_b",
+   "project": "bridging-review",
+   "held_by": "the bridging programme office",
+   "disclosed_to": "the bridging programme office",
+   "disclosed_on": "2026-11-04"
+  },
+  {
+   "file": "d1_tutoring_list.csv",
+   "identifier": "student_id",
+   "project": "",
+   "held_by": "the engineering tutoring programme",
+   "disclosed_to": "the engineering tutoring programme",
+   "disclosed_on": "2026-11-03"
+  }
+ ],
+ "evidence": {
+  "request": "RQ-02",
+  "document": "a scan of the marked midterm script",
+  "mark": "3.40"
+ }
+}

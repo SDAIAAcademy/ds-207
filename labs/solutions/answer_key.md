@@ -1,8 +1,8 @@
 # Answer key for trainers
 
 What is planted in the synthetic data and the numbers the solution notebooks print. The data is
-generated with seed 207, so every run gives the same figures. The keys of the Day 1 decisions
-(requests, classification, sharing conditions) and of the capstone data are in `keys.json`.
+generated with seed 207, so every run gives the same figures. The Day 1 case figures (who made
+each request, the survey and its withdrawals, the copies) and the capstone data are in `keys.json`.
 
 ## The case in numbers
 
@@ -19,22 +19,25 @@ generated with seed 207, so every run gives the same figures. The keys of the Da
 
 | Lab | What to expect |
 |---|---|
-| 1.1 Five requests | R1 within the purpose; R2 and R4 new internal purposes (R4 refused: advertising); R3 a disclosure; R5 a transfer outside the Kingdom. All but R1 go to the data protection officer |
-| 1.2 Cut the extract | 30 columns become 8: 22 dropped, 7 kept, 1 coarsened. In the 2,400 advisor notes: 180 with a phone number, 70 with an identity number, 210 with health details, 80 naming another person |
-| 1.3 Classify | Student records, the health file and the pseudonymised extract are Restricted; published statistics and tables with large counts are Public. Only Public data may go to a generative AI tool |
-| 1.4 Sharing request | The observatory asks for 11 fields for 18,000 students; the decision offers 5 fields for 3,612, with conditions under each of the policy's control headings |
+| 1.1 Cut the extract | 30 columns become 8: 22 dropped, 7 kept, 1 coarsened. In the 2,400 advisor notes: 180 with a phone number, 70 with an identity number, 210 with health details, 80 naming another person |
+| 1.2 Access and correction | RQ-01 (access, verified in the portal): the student's rows are in 4 of the 5 files, one of them only through the bridging project's key; the answer has 4 rows and replaces another student's number in the advisor's remark. RQ-02 (correction, in person): the mark 1.96 becomes 3.40 in 3 files; the advising office and the tutoring programme are notified; with the right mark the rule would not have referred the student. RQ-03 (a parent by telephone): no data, the caller is not verified and the student is an adult. Deadlines 16, 18 and 19 December 2026 |
+| 1.3 Thirty-seven withdrawals | Consent-based: the survey answers, the joined file and the counselling contact list; the extract rests on another basis; the report identifies nobody; the backup follows its files. 1,200 respondents become 1,163; the largest change is 0.02 in a mean (6.49 to 6.51) and 1 point in a share (Computing 20.4% to 21.4%). The report, published 15 November, stays. One notice: the counselling service holds 9 withdrawn students' contact rows. Channels: 16 advising desk, 12 portal, 9 email |
+| 1.4 Twelve copies | Destroy C01 to C04, C06, C07 and C12; retain C05 (records schedule) and C08 (five years); keep C09 to C11 (identify nobody). Four missed copies: a second extract export, a scratch notebook with 15 printed rows, a table of student numbers beside their codes, a downloaded worklist. The log has 11 lines, due 9 January 2027; the backup holds the last destroyed copy until 9 April 2027 |
+
+Stretch answers. Lab 1.1: a government partner's labour-market study is a purpose other than teaching and support, so it is a secondary use; between entities the General Rules for Secondary Use of Data apply (legitimate purpose, minimum data, the source entity's approval). Lab 1.2: compare the change with the release policy's threshold; a one-count change that crosses no threshold is logged and corrected at the next release, a change that alters a published conclusion gets a new version with a note. Lab 1.3: nothing changes in the extract row, which rests on the support duties; only the survey link and the answers go. Lab 1.4: hold the appealing student's worklist row, request log entries and any evidence still held until the judicial procedure ends (PDPL Art. 18(2)(b)); every other copy keeps its date.
 
 ## Day 2
 
 | Lab | What to expect |
 |---|---|
-| 2.1 Small cells | The cross table of college by nationality group for students with a registered disability has cells under 10 in five of the six colleges (non-Saudi: Arts 8, Business 8, Computing 1, Engineering 12, Health 3, Science 4). Primary suppression alone can be undone from the totals; the Saudi-only table released later would undo it by subtraction, which is the differencing check against the October release |
+| 2.1 Small cells | The cross table of college by nationality group for students with a registered disability has cells under 10 in five of the six colleges (non-Saudi: Arts 8, Business 8, Computing 1, Engineering 12, Health 3, Science 4). Primary suppression alone is undone from the totals (55 - 54 = 1). Complementary suppression closes it at the price of 10 of 12 cells. The redesign as two one-way tables shows 8 cells, by college 54 to 100 and by nationality group 393 and 36, with nothing suppressed |
 | 2.2 Entry points | Two recording problems are placed in the pipeline: attendance from card readings, and the midterm mark feed |
-| 2.3 Group rates | Missed rate: non-Saudi 61.8% against Saudi 42.9%, difference 18.9 points (12.0 to 25.4). False-referral rate: registered disability 34.2%, difference 29.7 points (25.0 to 34.7). Referral rate by gender differs by 1.9 points (0.9 to 2.8) and the difference disappears within colleges |
-| 2.4 Name the bias | Measurement bias: for the 300 students with a remote accommodation the record is 16.8 points below the roll call; 191 are under the attendance limit on record and 14 in truth. False-referral rate 59.4% for them, 3.6% for the 187 registered students without the accommodation, 4.6% for everyone else. Coverage bias: 1,244 students have no midterm mark, all bridging-year entrants (36.2% of non-Saudi students, 3.4% of Saudi students). Missed rate with a mark present and missing: Saudi 41.6% and 76.7%, non-Saudi 45.9% and 86.2% |
+| 2.3 Bias profile | The vendor's three steps drop 1,352 of 18,000 rows (7.5%). Duplicates: none. Missing midterm mark: 1,244 rows, all bridging-year entrants (36.2% of non-Saudi students, 3.4% of Saudi students). Attendance more than 3 standard deviations below the mean (under 66.7%, computed after the second step): 108 rows, 78 of the 282 remote students left (27.7%) and 30 of 16,474 others. Share ratios after cleaning: bridging-year 0.46, non-Saudi 0.69, remote accommodation 0.74, registered disability 0.86, gender 1.00. Struggled: 12.2% of the population, 16.9% of the dropped rows, 11.8% of the training table. With indicators in place of the two drops every ratio is 1.0 |
+| 2.4 Name the bias | The gaps come from the monitoring report's file: false referral, registered disability, +29.7 points (25.0 to 34.7); missed, non-Saudi, +18.9 points (12.0 to 25.4). Measurement bias: for the 300 students with a remote accommodation the record is 16.8 points below the roll call; 191 are under the attendance limit on record and 14 in truth. False-referral rate 59.4% for them, 3.6% for the 187 registered students without the accommodation, 4.6% for everyone else. Coverage bias: 1,244 students have no midterm mark, all bridging-year entrants. Missed rate with a mark present and missing: Saudi 41.6% and 76.7%, non-Saudi 45.9% and 86.2% |
 
-The gender difference is the planted example of a gap that is real, small and explained by
-composition. Participants who report it as unfairness have skipped the check within colleges.
+The selective drop is the planted defect of Lab 2.3: the outlier rule looks neutral and removes
+the students whose record is wrong. Participants who accept "only 7.5% dropped" have skipped the
+drop rate by group.
 
 ## Day 3
 

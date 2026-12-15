@@ -1,0 +1,79 @@
+[
+ {
+  "item": "C01",
+  "rule": "W",
+  "due": "2027-01-09",
+  "how": "delete the file",
+  "confirmed_by": ""
+ },
+ {
+  "item": "C02",
+  "rule": "W",
+  "due": "2027-01-09",
+  "how": "delete the file",
+  "confirmed_by": ""
+ },
+ {
+  "item": "C03",
+  "rule": "W",
+  "due": "2027-01-09",
+  "how": "delete the file",
+  "confirmed_by": ""
+ },
+ {
+  "item": "C04",
+  "rule": "W",
+  "due": "2027-01-09",
+  "how": "delete the file",
+  "confirmed_by": ""
+ },
+ {
+  "item": "C06",
+  "rule": "D",
+  "due": "2027-01-09",
+  "how": "ask the recipient to destroy it and confirm in writing",
+  "confirmed_by": ""
+ },
+ {
+  "item": "C07",
+  "rule": "D",
+  "due": "2027-01-09",
+  "how": "ask the recipient to destroy it and confirm in writing",
+  "confirmed_by": ""
+ },
+ {
+  "item": "C12",
+  "rule": "B",
+  "due": "2027-04-09",
+  "how": "no edit: the files age out of the nightly backups",
+  "confirmed_by": ""
+ },
+ {
+  "item": "awn_eval/exports/extract_final_v2.csv",
+  "rule": "W",
+  "due": "2027-01-09",
+  "how": "delete the file",
+  "confirmed_by": ""
+ },
+ {
+  "item": "awn_eval/notebooks/scratch_checks.ipynb",
+  "rule": "W",
+  "due": "2027-01-09",
+  "how": "delete the file",
+  "confirmed_by": ""
+ },
+ {
+  "item": "awn_eval/scratch/merge_debug.csv",
+  "rule": "W",
+  "due": "2027-01-09",
+  "how": "delete the file",
+  "confirmed_by": ""
+ },
+ {
+  "item": "Downloads/worklist_week42.csv",
+  "rule": "W",
+  "due": "2027-01-09",
+  "how": "delete the file",
+  "confirmed_by": ""
+ }
+]

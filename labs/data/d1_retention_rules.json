@@ -1,0 +1,15 @@
+{
+ "report_approved": "2026-12-10",
+ "working_days": 30,
+ "backup_days": 90,
+ "rules": {
+  "W": "Working files of an evaluation (extracts, exports, notebooks that print rows, drafts with small cells): destroy within 30 days after the evaluation report is approved.",
+  "D": "Copies disclosed to another office for the evaluation: ask the recipient to destroy them by the same date, and record the confirmation.",
+  "S": "Advising records such as worklists: the University's records schedule keeps them 5 years after the student graduates. The registrar owns them; the unit does not destroy them.",
+  "Q": "Records of data subject requests: keep 5 years after the request is closed.",
+  "P": "Released tables and reports checked under the release policy: keep; they identify nobody.",
+  "L": "Logs that hold no student data: keep with the project record.",
+  "B": "Backups cannot be edited. A file destroyed on the drive leaves the backups 90 days after the day it was destroyed. A file restored from an older backup is destroyed again."
+ },
+ "note": "The records schedule and the unit's rules are part of this fictional case."
+}

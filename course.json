@@ -129,7 +129,7 @@
           }
         },
         {
-          "title": "Pseudonymised data and the rights that reach it",
+          "title": "Pseudonymised data and its rights",
           "summary": "A project pseudonym hides the registry number, not the student: access and correction requests still reach every row and every copy",
           "outcomes": [
             "Explain why a pseudonymised extract is still personal data, and what would make it anonymous",
@@ -171,7 +171,7 @@
           }
         },
         {
-          "title": "Consent withdrawal: what stops and what stays",
+          "title": "Withdrawal: what stops, what stays",
           "summary": "Withdrawal stops processing that rests on consent from now on; it does not undo lawful past work or reach data held on another basis",
           "outcomes": [
             "Tell which datasets of an analysis rest on consent and which rest on another legal basis",
@@ -386,7 +386,7 @@
                 "minutes": 4
               }
             ],
-            "stretch": "Add an indicator for a missing mark in place of dropping the row and compare the group shares again"
+            "stretch": "Write the unit's flag rule (for example, a share ratio under 0.8) and apply it to every group of the profile"
           }
         },
         {
@@ -684,7 +684,7 @@
     {
       "slot": "Documentation templates",
       "examples": [
-        "Markdown datasheet templates in Git",
+        "Markdown impact assessment and log templates in Git",
         "Quarto documents"
       ]
     }

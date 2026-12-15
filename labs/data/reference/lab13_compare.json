@@ -1,0 +1,50 @@
+[
+ {
+  "figure": "mean wellbeing, referred",
+  "published": 5.36,
+  "refresh": 5.35,
+  "change": -0.01
+ },
+ {
+  "figure": "mean wellbeing, not referred",
+  "published": 6.49,
+  "refresh": 6.51,
+  "change": 0.02
+ },
+ {
+  "figure": "high stress, Engineering",
+  "published": 0.293,
+  "refresh": 0.295,
+  "change": 0.002
+ },
+ {
+  "figure": "high stress, Science",
+  "published": 0.201,
+  "refresh": 0.203,
+  "change": 0.002
+ },
+ {
+  "figure": "high stress, Business",
+  "published": 0.149,
+  "refresh": 0.148,
+  "change": -0.001
+ },
+ {
+  "figure": "high stress, Health Sciences",
+  "published": 0.287,
+  "refresh": 0.291,
+  "change": 0.004
+ },
+ {
+  "figure": "high stress, Arts and Humanities",
+  "published": 0.242,
+  "refresh": 0.245,
+  "change": 0.003
+ },
+ {
+  "figure": "high stress, Computing",
+  "published": 0.204,
+  "refresh": 0.214,
+  "change": 0.01
+ }
+]

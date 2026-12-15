@@ -20,31 +20,35 @@ REF = LABS / "data" / "reference"
 
 # lab source -> {reference name: expression evaluated after the lab ran}
 REFS = {
-    "D1_1_five_requests": {
-        "lab11_kinds": "kind", "lab11_rules": "engaged", "lab11_dpo": "dpo", "lab11_note": "{'text': note}",
+    "D1_1_cut_extract": {
+        "lab11_decision": "decision", "lab11_note_counts": "counts", "lab11_extract": "{'columns': list(extract.columns)}",
     },
-    "D1_2_cut_extract": {
-        "lab12_decision": "decision", "lab12_note_counts": "counts", "lab12_extract": "{'columns': list(extract.columns)}",
+    "D1_2_rights_requests": {
+        "lab12_found": "{'rq1': found_a, 'rq2': found_b, 'rq1_ids': {f: list(d[ident]) for f, d in rows_a.items() for ident in [next(c['identifier'] for c in case['copies'] if c['file'] == f)] if len(d)}}",
+        "lab12_answer": "answer.to_dict('records')", "lab12_corrected": "{'corrected': corrected, 'notify': notify}",
+        "lab12_log": "request_log.to_dict('records')",
     },
-    "D1_3_classify_control": {
-        "lab13_datasets": "datasets", "lab13_outputs": "outputs", "lab13_joined": "{'level': joined}",
-        "lab13_controls": "ctrl", "lab13_ai": "ok",
+    "D1_3_consent_withdrawal": {
+        "lab13_bases": "basis", "lab13_kept": "list(kept['respondent_id'])", "lab13_compare": "changes.to_dict('records')",
+        "lab13_notices": "sent", "lab13_log": "wlog.to_dict('records')",
     },
-    "D1_4_sharing_request": {
-        "lab14_parties": "who", "lab14_tests": "tests", "lab14_form": "form", "lab14_conditions": "conds",
-        "lab14_record": "record",
+    "D1_4_destroy_or_retain": {
+        "lab14_verdicts": "verdict", "lab14_missed": "list(extra['path'])", "lab14_log": "dlog.to_dict('records')",
+        "lab14_last": "{'date': last}",
     },
     "D2_1_small_cells": {
         "lab21_small": "small", "lab21_leaked": "leaked", "lab21_after": "after",
-        "lab21_mask3": "full3.to_dict()", "lab21_difference": "revealed",
+        "lab21_mask3": "full3.to_dict()", "lab21_redesign": "redesign",
     },
     "D2_2_bias_entry_points": {
         "lab22_points": "points", "lab22_gap": "gap", "lab22_missing": "missing", "lab22_order": "order",
     },
-    "D2_3_group_rates": {
-        "lab23_counts": "{g: t.to_dict('index') for g, t in table.items()}", "lab23_rates": "rt.to_dict('records')",
-        "lab23_probe": "probe", "lab23_gaps": "gaps", "lab23_within": "inside.to_dict('records')",
-        "lab23_sentences": "lines",
+    "D2_3_bias_profile": {
+        "lab23_shares": "{g: t.T.to_dict() for g, t in share.items()}",
+        "lab23_labels": "{g: t.T.to_dict() for g, t in labels.items()}",
+        "lab23_missing": "{g: t.to_dict() for g, t in missing.items()}",
+        "lab23_drops": "{g: t.to_dict() for g, t in drops.items()}",
+        "lab23_after_fix": "{g: t.T.to_dict() for g, t in after_fix.items()}",
     },
     "D2_4_name_the_bias": {
         "lab24_candidates": "cand", "lab24_designs": "design", "lab24_check_a": "check_a",
