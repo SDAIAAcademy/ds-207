@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.0",
   "build": {
-    "at": "2026-12-15T10:11:47Z",
-    "version": "2027.2.0",
-    "commit": "7ce8abb"
+    "at": "2026-12-15T21:39:32Z",
+    "version": "2027.3.0",
+    "commit": "f150d79"
   },
   "lang": "en",
   "dir": "ltr",
@@ -29,17 +29,26 @@
     },
     {
       "deck": "day1",
-      "id": "the-case",
+      "id": "course-map",
       "n": 3,
       "session": 0,
+      "title": "The course at a glance",
+      "text": "Responsible Data Practice in Analytical Work The course at a glance Day 1 You are here Personal data in a dataset Purpose, minimisation and secondary use Lab 1.1 Pseudonymised data and its rights Lab 1.2 Withdrawal: what stops, what stays Lab 1.3 Destroy or retain Lab 1.4 Day 2 Safe outputs and fair data Aggregate release and small cells Lab 2.1 Where bias enters Lab 2.2 Measuring bias in a dataset before training Lab 2.3 Naming the bias Lab 2.4 Day 3 Bias in use and the impact assessment Proxy targets Lab 3.1 Feedback loops Lab 3.2 Automation bias and human review Lab 3.3 The impact assessment for sensitive data Lab 3.4 Capstone The responsible-practice pack",
+      "href": "../slides/day1.html#course-map"
+    },
+    {
+      "deck": "day1",
+      "id": "the-case",
+      "n": 4,
+      "session": 0,
       "title": "One unit, one rule, one analyst and every copy the work leaves",
-      "text": "The case One unit, one rule, one analyst and every copy the work leaves A public university (the case organisation): fictional, six colleges, 18,000 students The Student Success Unit runs a referral rule that refers students to academic support You are the unit's analyst Every record is synthetic, made with a fixed seed Role Part in the case Director of the unit Decides whether to extend the referral rule Registrar Data owner of the student records Data protection officer Decides on new purposes; holds the keys Advising office Contacts referred students Reviewer Checks each release and each log",
+      "text": "The case One unit, one rule, one analyst and every copy the work leaves A public university (the case organisation): fictional, six colleges, 18,000 students The Student Success Unit runs a referral rule that refers students to academic support You are the unit's analyst Every record is synthetic, made with a fixed seed Role Part in the case Director of the unit Decides whether to extend the referral rule Registrar Owns the student records Data protection officer Decides on new purposes Advising office Contacts referred students Reviewer Checks each release and each log",
       "href": "../slides/day1.html#the-case"
     },
     {
       "deck": "day1",
       "id": "referral-rule",
-      "n": 4,
+      "n": 5,
       "session": 0,
       "title": "The referral rule refers a student on two signals",
       "text": "The rule under study The referral rule refers a student on two signals Attendance recorded rate below 75% → or midterm mark below 2.5 out of 5 → Referral an advisor contacts the student 18,000 students this term 2,040 referred by the rule 2,191 ended the term struggling",
@@ -48,7 +57,7 @@
     {
       "deck": "day1",
       "id": "setup-check",
-      "n": 5,
+      "n": 6,
       "session": 0,
       "title": "Prove your setup in two minutes",
       "text": "Before the first lab Prove your setup in two minutes Google Colab Open 00_setup_check.ipynb from the course page and run every cell. The first cell clones the course repository. Your laptop Clone the repository, then in labs/ run uv run jupyter lab and open the same notebook. What you need. Python and pandas. No lab calls a model, needs a key or downloads anything beyond the repository.",
@@ -57,34 +66,34 @@
     {
       "deck": "day1",
       "id": "from-fn106",
-      "n": 6,
+      "n": 7,
       "session": 0,
-      "title": "You met the law in FN-106; here you apply it to one dataset and its copies",
-      "text": "Where you start You met the law in FN-106; here you apply it to one dataset and its copies You met in FN-106 The Personal Data Protection Law (PDPL), lawful bases, the rights and the 30-day answer, retention, a keyed-hash pseudonym. You do here Cut an extract, answer requests, handle a withdrawal, end every copy. Later, in DS-309 Measured re-identification risk, privacy-preserving release, fairness metrics of models.",
+      "title": "What this course assumes",
+      "text": "Before we start What this course assumes Personal data identifies a person, directly or by linking; sensitive data, such as health data, has stricter rules. The controller decides why and how personal data is processed; here, the university. Processing needs a lawful basis: the person's consent, which they may withdraw, or another ground the law lists. Data minimisation: use only the data a stated purpose needs, the \"minimum necessary\". A pseudonym replaces an identifier with a code; whoever holds the key can link it back. Data subject rights: a person may ask for access to their data, its correction (rectification) or its destruction, answered within 30 days. From the Personal Data Protection Law and its Implementing Regulation; depth in FN-106.",
       "href": "../slides/day1.html#from-fn106"
     },
     {
       "deck": "day1",
       "id": "s1",
-      "n": 7,
+      "n": 8,
       "session": 1,
       "title": "Purpose, minimisation and secondary use",
-      "text": "Session 1 Purpose, minimisation and secondary use Write a purpose precise enough to decide each field against Cut an extract to the fields the purpose needs, keeping, coarsening or dropping each with a reason Recognise a secondary use and name what the law and the national rules require before it starts 01",
+      "text": "Session 1 Purpose, minimisation and secondary use Write a purpose precise enough to decide each field against Cut an extract to the fields the purpose needs, keeping, coarsening or dropping each with a reason Recognise a secondary use and name what the law and the national rules require before it starts 01 Day 1 Personal data in a dataset You are here Day 2 Safe outputs and fair data Day 3 Bias in use and the impact assessment Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
       "deck": "day1",
       "id": "purpose-sentence",
-      "n": 8,
+      "n": 9,
       "session": 1,
-      "title": "A purpose is precise enough when it can reject a column",
-      "text": "Purpose A purpose is precise enough when it can reject a column Too loose to decide anything \"Understand student success.\" Every one of the 30 columns might help. Precise enough to cut with \"Evaluate whether the referral rule's term 1 referrals reached the students who ended it struggling, by college and level, to decide on extending it.\" It names the decision, the population, the measure and the breakdown",
+      "title": "When is a purpose precise enough to decide which columns to keep?",
+      "text": "Purpose When is a purpose precise enough to decide which columns to keep? A loose purpose \"Understand student success.\" Every one of the 30 columns might help. A precise purpose \"Evaluate whether the referral rule's term 1 referrals reached the students who ended it struggling, by college and level, to decide on extending it.\" When it can reject a column: it names the decision, the population, the measure and the breakdown",
       "href": "../slides/day1.html#purpose-sentence"
     },
     {
       "deck": "day1",
       "id": "keep-coarsen-drop",
-      "n": 9,
+      "n": 10,
       "session": 1,
       "title": "Every field gets one of three verdicts",
       "text": "Minimisation Every field gets one of three verdicts Keep The purpose needs it as it is. Coarsen The purpose needs a rougher form: a band, a flag, a pseudonym. Drop The purpose does not need it. \"It might be useful\" is not a need. The legal test. Content limited to the minimum necessary for the purpose.",
@@ -93,43 +102,43 @@
     {
       "deck": "day1",
       "id": "thirty-to-eight",
-      "n": 10,
+      "n": 11,
       "session": 1,
-      "title": "Evaluating the rule needs 8 of the registry's 30 columns",
-      "text": "From the lab's run Evaluating the rule needs 8 of the registry's 30 columns Dropped 22 Kept 7 Coarsened 1 Kept: college, level, admission route, attendance, midterm mark, referral, outcome Coarsened: the student number, into a project pseudonym Dropped: identity, contact, health, bank and free-text fields, and the exact term grade",
+      "title": "How many of the registry's 30 columns does the evaluation need?",
+      "text": "The cut in numbers How many of the registry's 30 columns does the evaluation need? Kept: college, level, admission route, attendance, midterm mark, referral, outcome Coarsened: the student number, into a project pseudonym Dropped: identity, contact, health, bank and free-text fields, and the exact term grade Dropped 22 Kept 7 Coarsened 1 8 of 30 columns are used.",
       "href": "../slides/day1.html#thirty-to-eight"
     },
     {
       "deck": "day1",
       "id": "free-text",
-      "n": 11,
+      "n": 12,
       "session": 1,
-      "title": "Pattern rules find identifiers that have a shape, and miss the rest",
-      "text": "Personal data detection Pattern rules find identifiers that have a shape, and miss the rest In 2,400 advisor notes Notes Pattern finds it? A mobile number 180 Yes An identity number 70 Yes A health remark 210 No Another student's name 80 No So. A free-text column is dropped whole, not cleaned. Detection tools (regular expressions, Presidio) lower the risk; they do not certify a text.",
+      "title": "Which identifiers in free-text notes can a pattern rule find?",
+      "text": "Personal data detection Which identifiers in free-text notes can a pattern rule find? In 2,400 advisor notes Notes Pattern finds it? A mobile number 180 Yes An identity number 70 Yes A health remark 210 No Another student's name 80 No So. A free-text column is dropped whole, not cleaned. Detection tools (regular expressions, Presidio) lower the risk; they do not certify a text.",
       "href": "../slides/day1.html#free-text"
     },
     {
       "deck": "day1",
       "id": "secondary-use",
-      "n": 12,
+      "n": 13,
       "session": 1,
-      "title": "A new purpose for old data is a new decision",
-      "text": "Secondary use A new purpose for old data is a new decision Secondary use: using data for a purpose other than the one it was collected for Allowed only in listed cases, such as consent or a public entity acting in the public interest The General Rules for Secondary Use of Data For requests between entities: a legitimate purpose that is not profit-seeking, the minimum data, and the source entity's approval.",
+      "title": "Old data, a new question",
+      "text": "A new purpose Old data, a new question Using data for a purpose other than the one it was collected for is secondary use Allowed only in listed cases, such as consent or a public entity acting in the public interest The General Rules for Secondary Use of Data For requests between entities: a legitimate purpose that is not profit-seeking, the minimum data, and the source entity's approval.",
       "href": "../slides/day1.html#secondary-use"
     },
     {
       "deck": "day1",
       "id": "minimisation-log",
-      "n": 13,
+      "n": 14,
       "session": 1,
       "title": "The cut is a decision, so it leaves a log",
-      "text": "Recording why The cut is a decision, so it leaves a log Field Decision Reason student_id coarsen A project pseudonym keeps one row per student admission_route keep Bridging-year entrants have no midterm mark term_gpa drop The outcome flag already says struggled or not advisor_note drop Free text cannot be checked field by field Who reads it. The data owner, the reviewer, and you, six months later.",
+      "text": "Recording why The cut is a decision, so it leaves a log Field Decision Reason student_id coarsen A project pseudonym keeps one row per student admission_route keep Bridging-year entrants have no midterm mark term_gpa drop The outcome flag already says struggled or not advisor_note drop Free text cannot be checked field by field Who reads it. The registrar, the reviewer, and you, six months later.",
       "href": "../slides/day1.html#minimisation-log"
     },
     {
       "deck": "day1",
       "id": "check-minimise",
-      "n": 14,
+      "n": 15,
       "session": 1,
       "title": "Which extract fits the purpose?",
       "text": "Checkpoint Which extract fits the purpose? Purpose: \"report the share of first-year students who end the term struggling, by college\". Which extract is the minimum? A pseudonym, the college, the level and the outcome flag, for first-year students The same, plus the student number and email in case a college follows up The college, the level, the exact term grade and the date of birth The college, the level and the outcome flag for all 18,000 students",
@@ -138,7 +147,7 @@
     {
       "deck": "day1",
       "id": "lab-1-1",
-      "n": 15,
+      "n": 16,
       "session": 1,
       "title": "Cut the extract",
       "text": "Lab 1.1 · 25 min Cut the extract Cut an extract to the fields the purpose needs, recording why, and find the identifiers hiding in free text. Open in Colab Read the purpose and the 30 columns of the registry 3 min Decide keep, coarsen or drop for each field, with a reason 8 min Scan the advisor notes for identifiers with rules 5 min Build the extract with a project pseudonym 6 min Write the minimisation log 3 min ✱ Stretch: Decide the fields again for a second purpose, the partner's study, and say what makes it a secondary use",
@@ -147,25 +156,25 @@
     {
       "deck": "day1",
       "id": "s2",
-      "n": 16,
+      "n": 17,
       "session": 2,
       "title": "Pseudonymised data and its rights",
-      "text": "Session 2 Pseudonymised data and its rights Explain why a pseudonymised extract is still personal data, and what would make it anonymous Find a requester's rows in the extract and in every file made from it, through the holder of the key Answer an access request and a correction within the deadline: restrict while checking, correct, and notify those who received the data 02",
+      "text": "Session 2 Pseudonymised data and its rights Explain why a pseudonymised extract is still personal data, and what would make it anonymous Find a requester's rows in the extract and in every file made from it, through the holder of the key Answer an access request and a correction within the deadline: restrict while checking, correct, and notify those who received the data 02 Day 1 Personal data in a dataset You are here Day 2 Safe outputs and fair data Day 3 Bias in use and the impact assessment Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
       "deck": "day1",
       "id": "pseudonym-is-personal",
-      "n": 17,
+      "n": 18,
       "session": 2,
-      "title": "\"Anonymised\" has a legal meaning, and your extract does not meet it",
-      "text": "A word used loosely \"Anonymised\" has a legal meaning, and your extract does not meet it Pseudonymised Identifiers replaced by a code. Someone holds the key, and each row is still one student. Still personal data. Anonymised Re-identification is impossible, the controller has assessed that, and keeps assessing it. Only then is it no longer personal data. At your desk. Say \"pseudonymised extract\". Every right still applies.",
+      "title": "Is a pseudonymised extract still personal data?",
+      "text": "A word used loosely Is a pseudonymised extract still personal data? Pseudonymised Identifiers replaced by a code. Someone holds the key, and each row is still one student. Anonymised Re-identification is impossible, the controller has assessed that, and keeps assessing it. Only then is it no longer personal data. So. Your extract is still personal data. Call it a \"pseudonymised extract\": every right applies.",
       "href": "../slides/day1.html#pseudonym-is-personal"
     },
     {
       "deck": "day1",
       "id": "key-finds-rows",
-      "n": 18,
+      "n": 19,
       "session": 2,
       "title": "The key that keeps it personal data is also how you find a student's rows",
       "text": "The other side of the key The key that keeps it personal data is also how you find a student's rows Request a student number, verified → Key holder the officer's office computes the project code → Rows found in every file that uses that code Separation. The analyst never holds the key. The key holder answers one lookup per request.",
@@ -174,7 +183,7 @@
     {
       "deck": "day1",
       "id": "every-copy",
-      "n": 19,
+      "n": 20,
       "session": 2,
       "title": "Every copy made from the extract holds the student's rows",
       "text": "Where the rows are Every copy made from the extract holds the student's rows Copy Identifier Held by Analysis extract project code the unit Advisor worklist student number advising office Low-attendance export project code analyst's laptop Bridging-year rows another project's code bridging programme office Engineering tutoring list student number tutoring programme",
@@ -183,70 +192,70 @@
     {
       "deck": "day1",
       "id": "what-requests-ask",
-      "n": 20,
+      "n": 21,
       "session": 2,
       "title": "Each request turns into work on the data",
-      "text": "From right to task Each request turns into work on the data Request The analyst's work Today Access Find the rows in every copy; send a readable copy Session 2 Correction Restrict, verify, correct every copy, notify Session 2 Consent withdrawal Stop what rests on consent; keep the rest Session 3 Destruction Destroy, or keep with a reason Session 4",
+      "text": "From right to task Each request turns into work on the data Request The analyst's work Access Find the rows in every copy; send a readable copy Correction Restrict, verify, correct every copy, notify Consent withdrawal Stop what rests on consent; keep the rest Destruction Destroy, or keep with a reason",
       "href": "../slides/day1.html#what-requests-ask"
     },
     {
       "deck": "day1",
       "id": "access-copy",
-      "n": 21,
+      "n": 22,
       "session": 2,
       "title": "An access answer is a readable copy of the student's data, and only theirs",
-      "text": "Access An access answer is a readable copy of the student's data, and only theirs A commonly used electronic format; printed if feasible One row per file that holds the student, with who holds it No data that identifies another person Our practice Leave out the project codes. They are internal keys, not the student's data, and they teach readers what a code looks like.",
+      "text": "Access An access answer is a readable copy of the student's data, and only theirs A commonly used electronic format; printed if feasible One row per file that holds the student, with who holds it No data that identifies another person Our practice Leave out the project codes: they are internal keys, not the student's data.",
       "href": "../slides/day1.html#access-copy"
     },
     {
       "deck": "day1",
       "id": "another-student",
-      "n": 22,
+      "n": 23,
       "session": 2,
       "title": "A remark in the requester's worklist row names a second student",
-      "text": "The rows of one student mention another A remark in the requester's worklist row names a second student In the worklist \"Attends with S017078; both missed the lab sessions in week 6.\" In the answer \"Attends with [another student]; both missed the lab sessions in week 6.\" The rule. Access must not adversely affect others' rights or disclose data that identifies another individual.",
+      "text": "Another student A remark in the requester's worklist row names a second student In the worklist \"Attends with S017078; both missed the lab sessions in week 6.\" In the answer \"Attends with [another student]; both missed the lab sessions in week 6.\" The rule. Access must not adversely affect others' rights or disclose data that identifies another individual.",
       "href": "../slides/day1.html#another-student"
     },
     {
       "deck": "day1",
       "id": "correction-steps",
-      "n": 23,
+      "n": 24,
       "session": 2,
-      "title": "A contested mark: restrict, verify, correct, notify",
-      "text": "Correction A contested mark: restrict, verify, correct, notify Restrict keep the rows, stop using them → Verify check the evidence, then destroy it → Correct in every copy → Notify each party it was disclosed to In the lab. Recorded 1.96, the marked script shows 3.40. Three copies hold the mark; two of them went to other offices.",
+      "title": "A student contests a mark: four steps, in order",
+      "text": "Correction A student contests a mark: four steps, in order The case. Recorded 1.96, the marked script shows 3.40. Three copies hold the mark; two of them went to other offices. Restrict keep the rows, stop using them → Verify check the evidence, then destroy it → Correct in every copy → Notify each party it was disclosed to",
       "href": "../slides/day1.html#correction-steps"
     },
     {
       "deck": "day1",
       "id": "correction-ripples",
-      "n": 24,
+      "n": 25,
       "session": 2,
-      "title": "A corrected mark changes what the analysis says",
-      "text": "After the correction A corrected mark changes what the analysis says 1.96 → 3.40 midterm mark, corrected With the right mark and 80% attendance, the rule would not have referred this student The referral happened; its record stays true The evaluation now counts one referral caused by a recording error",
+      "title": "The corrected mark and the evaluation",
+      "text": "After the correction The corrected mark and the evaluation 1.96 → 3.40 midterm mark, corrected With the right mark and 80% attendance, the rule would not have referred this student The referral happened; its record stays true The evaluation now counts one referral caused by a recording error",
       "href": "../slides/day1.html#correction-ripples"
     },
     {
       "deck": "day1",
       "id": "deadlines",
-      "n": 25,
+      "n": 26,
       "session": 2,
-      "title": "Thirty days, one extension, and every request recorded",
-      "text": "Deadlines Thirty days, one extension, and every request recorded 16 Nov access request received 16 Dec answer due, 30 days 15 Jan latest, with one extension The extension. Up to 30 more days, for disproportionate effort or many requests, told to the student in advance with the reason.",
+      "title": "Answering an access request: the dates",
+      "text": "Deadlines Answering an access request: the dates 16 Nov access request received 16 Dec answer due, 30 days 15 Jan latest, with one extension The extension. Up to 30 more days, for disproportionate effort or many requests, told to the student in advance with the reason. Record every request, oral ones too.",
       "href": "../slides/day1.html#deadlines"
     },
     {
       "deck": "day1",
       "id": "identity-check",
-      "n": 26,
+      "n": 27,
       "session": 2,
-      "title": "A caller with the right details is not a verified requester",
-      "text": "Who is asking A caller with the right details is not a verified requester The call A parent asks why an adult student was referred and what her marks are. The parent knows her number and birth date. The answer No data given. Explain how the student can ask through a verified channel. Log the call.",
+      "title": "A parent calls about an adult student",
+      "text": "Who is asking A parent calls about an adult student The call The parent asks why she was referred and what her marks are, and knows her number and birth date. Not a verified requester No data given. Explain how the student can ask through a verified channel. Log the call.",
       "href": "../slides/day1.html#identity-check"
     },
     {
       "deck": "day1",
       "id": "request-log",
-      "n": 27,
+      "n": 28,
       "session": 2,
       "title": "The request log shows each right was answered on time",
       "text": "The evidence The request log shows each right was answered on time Id Received Kind Identity Due Outcome RQ-01 16 Nov access portal 16 Dec Copy from 4 files RQ-02 18 Nov correction student card 18 Dec 3 copies corrected, 2 offices told RQ-03 19 Nov access by another not verified 19 Dec Refused, channel explained",
@@ -255,7 +264,7 @@
     {
       "deck": "day1",
       "id": "check-rights",
-      "n": 28,
+      "n": 29,
       "session": 2,
       "title": "Where do you look for the student's rows?",
       "text": "Checkpoint Where do you look for the student's rows? A verified student asks for their data. The extract uses a project code; a copy sent to another office used a second code. What do you search? Only the files that carry the student number The student number and the evaluation's code, in every file Every file in the inventory, with the key holder's code for each project The unit's own files; the other office answers for its copy",
@@ -264,7 +273,7 @@
     {
       "deck": "day1",
       "id": "lab-1-2",
-      "n": 29,
+      "n": 30,
       "session": 2,
       "title": "Access and correction through the key",
       "text": "Lab 1.2 · 25 min Access and correction through the key Find one student's rows in five files through the key holder, answer an access request and carry out a correction with its notices. Open in Colab Read the three requests and the inventory of copies 4 min Find the requester's rows through the key holder's lookup 6 min Answer the access request without disclosing another student 5 min Restrict, verify and correct a contested mark, then list who to notify 6 min Log each request with its dates and deadline 4 min ✱ Stretch: A correction changes a count in a table that was already released: decide whether the release is reissued, and log why",
@@ -273,34 +282,34 @@
     {
       "deck": "day1",
       "id": "s3",
-      "n": 30,
+      "n": 31,
       "session": 3,
       "title": "Withdrawal: what stops, what stays",
-      "text": "Session 3 Withdrawal: what stops, what stays Tell which datasets of an analysis rest on consent and which rest on another legal basis Apply a withdrawal to the next run of an analysis, to the files that hold the student's rows and to the parties who received them Explain why results computed before the withdrawal stay lawful, and what changes at the next refresh 03",
+      "text": "Session 3 Withdrawal: what stops, what stays Tell which datasets of an analysis rest on consent and which rest on another legal basis Apply a withdrawal to the next run of an analysis, to the files that hold the student's rows and to the parties who received them Explain why results computed before the withdrawal stay lawful, and what changes at the next refresh 03 Day 1 Personal data in a dataset You are here Day 2 Safe outputs and fair data Day 3 Bias in use and the impact assessment Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
       "deck": "day1",
       "id": "survey-case",
-      "n": 31,
+      "n": 32,
       "session": 3,
       "title": "An optional survey, run on consent, linked to the extract",
-      "text": "The case An optional survey, run on consent, linked to the extract 1,200 students answered 15 Nov first results published 37 withdrew, from 20 Nov Wellbeing score, stress and sleep: health-related, so consent was explicit Answers joined to college and referral through the project code",
+      "text": "The case An optional survey, run on consent, linked to the extract 1,200 students answered 15 Nov first results published 37 withdrew, from 20 Nov Wellbeing score, stress and sleep: health-related, so consent was explicit: a clear yes that can be proven Answers joined to college and referral through the project code",
       "href": "../slides/day1.html#survey-case"
     },
     {
       "deck": "day1",
       "id": "basis-per-file",
-      "n": 32,
+      "n": 33,
       "session": 3,
-      "title": "Withdrawal reaches what rests on consent, file by file",
-      "text": "First question Withdrawal reaches what rests on consent, file by file File Basis Withdrawal reaches it? Survey answers consent Yes Answers joined to the extract made from the answers Yes Counselling contact list consent Yes Analysis extract support duties No Published report identifies nobody No Drive backup copies Follows its files",
+      "title": "Which files does the withdrawal reach?",
+      "text": "First question Which files does the withdrawal reach? File Basis Withdrawal reaches it? Survey answers consent Yes Answers joined to the extract made from the answers Yes Counselling contact list consent Yes Analysis extract support duties No Published report identifies nobody No Drive backup copies Follows its files Withdrawal reaches what rests on consent, file by file.",
       "href": "../slides/day1.html#basis-per-file"
     },
     {
       "deck": "day1",
       "id": "what-stops",
-      "n": 33,
+      "n": 34,
       "session": 3,
       "title": "From the withdrawal on, consent-based processing stops",
       "text": "What stops From the withdrawal on, consent-based processing stops Stop without undue delay Consent was the only basis for the answers, so they are destroyed, not only skipped Files made from them go with them Not enough. A filter in the notebook leaves the rows on the drive.",
@@ -309,16 +318,16 @@
     {
       "deck": "day1",
       "id": "what-stays",
-      "n": 34,
+      "n": 35,
       "session": 3,
-      "title": "Work done before the withdrawal stays lawful",
-      "text": "What stays Work done before the withdrawal stays lawful The published report Published 15 Nov, before every withdrawal. It is not recalled. The registry extract Rests on another basis. The student's row stays; only the survey link goes.",
+      "title": "The report and the registry row after a withdrawal",
+      "text": "Before the withdrawal The report and the registry row after a withdrawal The published report Published 15 Nov, before every withdrawal. It is not recalled. The registry extract Rests on another basis. The student's row stays; only the survey link goes. Both stay lawful: work done before the withdrawal, and processing on another basis.",
       "href": "../slides/day1.html#what-stays"
     },
     {
       "deck": "day1",
       "id": "consent-design",
-      "n": 35,
+      "n": 36,
       "session": 3,
       "title": "Ask for consent only where consent is the basis",
       "text": "A design lesson Ask for consent only where consent is the basis Consent you do not need If the registry data were also put \"on consent\", a withdrawal would seem to reach the referral rule itself. Consent that fits An optional survey the student may refuse with no effect on their studies.",
@@ -327,7 +336,7 @@
     {
       "deck": "day1",
       "id": "next-refresh",
-      "n": 36,
+      "n": 37,
       "session": 3,
       "title": "New figures are computed on 1,163 respondents",
       "text": "The next refresh New figures are computed on 1,163 respondents Figure Published Refresh Mean wellbeing, referred 5.36 5.35 Mean wellbeing, not referred 6.49 6.51 High stress, Computing 20.4% 21.4% Small is not the reason. The report stays because it was lawful when made.",
@@ -336,16 +345,16 @@
     {
       "deck": "day1",
       "id": "as-easy",
-      "n": 37,
+      "n": 38,
       "session": 3,
-      "title": "Withdrawing must be as easy as consenting",
-      "text": "How they withdrew Withdrawing must be as easy as consenting 16 at the advising desk 12 in the survey portal 9 by email So. A desk request counts the day it is made. Nobody is sent back to the form.",
+      "title": "Thirty-seven withdrawals through three channels",
+      "text": "How they withdrew Thirty-seven withdrawals through three channels 16 at the advising desk 12 in the survey portal 9 by email As easy as consenting. A desk request counts the day it is made. Nobody is sent back to the form.",
       "href": "../slides/day1.html#as-easy"
     },
     {
       "deck": "day1",
       "id": "notify-recipients",
-      "n": 38,
+      "n": 39,
       "session": 3,
       "title": "Tell each recipient, and ask it to destroy the rows",
       "text": "Data that left the unit Tell each recipient, and ask it to destroy the rows Counselling service Received 103 contact rows; 9 belong to students who withdrew. Ask it to stop and destroy them, and to confirm. Drive backup Not edited. The destroyed answers age out on its 90-day cycle.",
@@ -354,7 +363,7 @@
     {
       "deck": "day1",
       "id": "withdrawal-log",
-      "n": 39,
+      "n": 40,
       "session": 3,
       "title": "One log line per withdrawal",
       "text": "The evidence One log line per withdrawal Respondent Received Channel Answers Counselling W0031 20 Nov survey portal destroyed not held … … … … … 37 lines 37 destroyed 9 asked to destroy",
@@ -363,7 +372,7 @@
     {
       "deck": "day1",
       "id": "check-withdraw",
-      "n": 40,
+      "n": 41,
       "session": 3,
       "title": "What does a withdrawal change?",
       "text": "Checkpoint What does a withdrawal change? A respondent withdraws after the report is published. The student also has a row in the registry extract. What changes? The report is recalled and the extract row is deleted The survey answers are destroyed; the report and the extract row stay The answers are excluded from new analyses but kept on file The answers are destroyed and the extract row too",
@@ -372,7 +381,7 @@
     {
       "deck": "day1",
       "id": "lab-1-3",
-      "n": 41,
+      "n": 42,
       "session": 3,
       "title": "Thirty-seven withdrawals",
       "text": "Lab 1.3 · 25 min Thirty-seven withdrawals Apply 37 consent withdrawals to a survey linked to the extract: what stops, what is destroyed, who is told, and which numbers change. Open in Colab Sort the study's files by their legal basis 4 min Remove the withdrawn students from the consent-based files and rerun the analysis 7 min Decide which released numbers stay and which change at the next refresh 6 min List the recipients to notify and the destruction requests to send 4 min Log the withdrawals with their dates 4 min ✱ Stretch: One withdrawing student is also in the registry extract used to evaluate the referral rule: decide what the withdrawal changes there",
@@ -381,52 +390,52 @@
     {
       "deck": "day1",
       "id": "s4",
-      "n": 42,
+      "n": 43,
       "session": 4,
       "title": "Destroy or retain",
-      "text": "Session 4 Destroy or retain Decide for each copy of an analysis whether to destroy it, retain it until a stated date, or keep it because it identifies nobody Find the copies an analysis leaves behind: extracts, notebook outputs, exports, attachments and backups Write destruction log entries that a reviewer can check 04",
+      "text": "Session 4 Destroy or retain Decide for each copy of an analysis whether to destroy it, retain it until a stated date, or keep it because it identifies nobody Find the copies an analysis leaves behind: extracts, notebook outputs, exports, attachments and backups Write destruction log entries that a reviewer can check 04 Day 1 Personal data in a dataset You are here Day 2 Safe outputs and fair data Day 3 Bias in use and the impact assessment Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
       "deck": "day1",
       "id": "purpose-ends",
-      "n": 43,
+      "n": 44,
       "session": 4,
-      "title": "When the purpose is met, the data that served it goes",
-      "text": "The end of a purpose When the purpose is met, the data that served it goes 10 Dec evaluation report approved Destroy without undue delay once the data is no longer needed for its purpose Every copy, including backups",
+      "title": "The purpose is met on 10 Dec",
+      "text": "The end of a purpose The purpose is met on 10 Dec 10 Dec evaluation report approved Destroy without undue delay once the data is no longer needed for its purpose Every copy, including backups",
       "href": "../slides/day1.html#purpose-ends"
     },
     {
       "deck": "day1",
       "id": "reasons-to-keep",
-      "n": 44,
+      "n": 45,
       "session": 4,
       "title": "Three reasons a copy may outlive the purpose",
-      "text": "The exceptions Three reasons a copy may outlive the purpose It identifies nobody Released, checked aggregates may be kept. A rule sets a period Keep for that period or until the purpose is met, whichever is longer, then destroy. A court case Keep what is closely related until the procedure ends.",
+      "text": "The exceptions Three reasons a copy may outlive the purpose It identifies nobody Released, checked aggregates may be kept. A rule sets a period Keep for that retention period or until the purpose is met, whichever is longer, then destroy. A court case Keep what is closely related until the procedure ends.",
       "href": "../slides/day1.html#reasons-to-keep"
     },
     {
       "deck": "day1",
       "id": "three-verdicts",
-      "n": 45,
+      "n": 46,
       "session": 4,
       "title": "Every copy gets one of three verdicts",
-      "text": "Twelve copies Every copy gets one of three verdicts 7 destroy 2 retain for a set period 3 keep: identifies nobody Retain: the advisor worklist (records schedule) and the request log (five years) Keep: the released table, the report and the minimisation log",
+      "text": "Twelve copies Every copy gets one of three verdicts 7 destroy 2 retain for a set period 3 keep: identifies nobody Retain: the advisor worklist (registrar's schedule) and the request log (five years) Keep: the released table, the report and the minimisation log",
       "href": "../slides/day1.html#three-verdicts"
     },
     {
       "deck": "day1",
       "id": "working-files",
-      "n": 46,
+      "n": 47,
       "session": 4,
       "title": "Working files are the copies nobody thinks of as data",
-      "text": "What goes Working files are the copies nobody thinks of as data Copy Why it is personal data Analysis extract Pseudonymised rows Low-attendance export Pseudonymised rows Evaluation notebook Prints 20 rows in its outputs Emailed draft table Small cells, in two mailboxes",
+      "text": "What goes Working files are the copies nobody thinks of as data Copy Why it is personal data Analysis extract Pseudonymised rows Low-attendance export Pseudonymised rows Evaluation notebook Prints 20 rows in its outputs Emailed draft table Counts that point at students, in two mailboxes",
       "href": "../slides/day1.html#working-files"
     },
     {
       "deck": "day1",
       "id": "disclosed-copies",
-      "n": 47,
+      "n": 48,
       "session": 4,
       "title": "You cannot delete another office's copy; you notify and ask",
       "text": "Copies sent away You cannot delete another office's copy; you notify and ask Notify the bridging office and the tutoring programme → Ask destroy by the due date → Record the confirmation in the log",
@@ -435,16 +444,16 @@
     {
       "deck": "day1",
       "id": "missed-copies",
-      "n": 48,
+      "n": 49,
       "session": 4,
       "title": "The project folder holds four copies nobody listed",
-      "text": "The folder knows more than the inventory The project folder holds four copies nobody listed Path What it holds exports/extract_final_v2.csv A second copy of the extract notebooks/scratch_checks.ipynb 15 printed rows scratch/merge_debug.csv Student numbers beside their codes Downloads/worklist_week42.csv A downloaded worklist",
+      "text": "The project folder The project folder holds four copies nobody listed Path What it holds exports/extract_final_v2.csv A second copy of the extract notebooks/scratch_checks.ipynb 15 printed rows scratch/merge_debug.csv Student numbers beside their codes Downloads/worklist_week42.csv A downloaded worklist",
       "href": "../slides/day1.html#missed-copies"
     },
     {
       "deck": "day1",
       "id": "backups",
-      "n": 49,
+      "n": 50,
       "session": 4,
       "title": "Backups are copies too, and they set the real end date",
       "text": "Backups Backups are copies too, and they set the real end date 10 Dec report approved → 9 Jan working files destroyed → 9 Apr last copy leaves the backups So. \"We deleted it\" on 10 Dec would be untrue for four months.",
@@ -453,7 +462,7 @@
     {
       "deck": "day1",
       "id": "destruction-log",
-      "n": 50,
+      "n": 51,
       "session": 4,
       "title": "A destruction log a reviewer can check line by line",
       "text": "The evidence A destruction log a reviewer can check line by line Item Rule Due How Confirmed by C01 extract W 9 Jan delete the file C06 bridging rows D 9 Jan ask the office, confirm in writing C12 backup B 9 Apr rotation, no edit Eleven lines. Seven inventory copies and four found in the folder.",
@@ -462,25 +471,25 @@
     {
       "deck": "day1",
       "id": "court-hold",
-      "n": 51,
+      "n": 52,
       "session": 4,
-      "title": "A court case holds the copies closely related to it",
-      "text": "When a case arrives A court case holds the copies closely related to it A referred student's appeal reaches a court Hold that student's worklist row, the request log entries and the evidence still held Destroy them when the judicial procedure ends; log the hold and its release",
+      "title": "A court case arrives before the destruction date",
+      "text": "When a case arrives A court case arrives before the destruction date A referred student's appeal reaches a court Hold that student's worklist row, the request log entries and the evidence still held Destroy them when the judicial procedure ends; log the hold and its release",
       "href": "../slides/day1.html#court-hold"
     },
     {
       "deck": "day1",
       "id": "check-retain",
-      "n": 52,
+      "n": 53,
       "session": 4,
       "title": "Which copy may the unit keep?",
-      "text": "Checkpoint Which copy may the unit keep? The evaluation report was approved. No retention rule covers these copies. Which one may the unit keep? The pseudonymised extract, since it holds no names The notebook, once its outputs are hidden on screen The bridging office's copy, since it is not on the unit's drive The released referral-rate table, checked for small cells",
+      "text": "Checkpoint Which copy may the unit keep? The evaluation report was approved. No retention rule covers these copies. Which one may the unit keep? The pseudonymised extract, since it holds no names The notebook, once its outputs are hidden on screen The bridging office's copy, since it is not on the unit's drive The released referral-rate table, checked so it singles out nobody",
       "href": "../slides/day1.html#check-retain"
     },
     {
       "deck": "day1",
       "id": "lab-1-4",
-      "n": 53,
+      "n": 54,
       "session": 4,
       "title": "Twelve copies, three verdicts",
       "text": "Lab 1.4 · 25 min Twelve copies, three verdicts Give each copy of the referral rule's evaluation a verdict (destroy, retain until a date, or keep), find the copies the inventory missed and write the destruction log. Open in Colab Read the inventory of copies and the retention rules 4 min Give each copy a verdict with its reason 8 min Find the copies the inventory missed in the project folder 5 min Write the destruction log 5 min Compute the date the last identifying copy goes 3 min ✱ Stretch: A student's appeal reaches a court: decide which copies the case puts on hold and until when",
@@ -489,7 +498,7 @@
     {
       "deck": "day1",
       "id": "wrap-up",
-      "n": 54,
+      "n": 55,
       "session": 4,
       "title": "Three things to keep",
       "text": "Day 1 Three things to keep The purpose cuts the data Keep, coarsen or drop, with a reason in a log. Rights reach every copy A pseudonymised extract is personal data. Find the rows through the key holder. Every copy has an end Destroy, retain for a set period, or keep because it identifies nobody. Log it.",
@@ -498,10 +507,10 @@
     {
       "deck": "day1",
       "id": "next",
-      "n": 55,
+      "n": 56,
       "session": 4,
       "title": "Day 2: safe outputs and fair data",
-      "text": "Tomorrow Day 2: safe outputs and fair data A table that looks harmless and points at one student. Bias that enters the data before any model is trained. Bring: your setup, working Recall: a confidence interval for a proportion",
+      "text": "Tomorrow Day 2: safe outputs and fair data A table that looks harmless and points at one student. Data that fails one group, found before any model is trained. Bring: your setup, working",
       "href": "../slides/day1.html#next"
     },
     {
@@ -536,8 +545,8 @@
       "id": "approved-extract",
       "n": 4,
       "session": 0,
-      "title": "The group fields were approved separately, and logged",
-      "text": "Where today starts The group fields were approved separately, and logged Yesterday's extract dropped the group fields: its purpose did not need them Checks by group do need them Disability status is health data: the data protection officer decided Log entry L002, approved by the data protection officer Gender, nationality group, disability status and remote accommodation are added for group checks, inside the unit, reported in aggregate.",
+      "title": "Today's extract and the group fields",
+      "text": "Where today starts Today's extract and the group fields Yesterday's extract dropped the group fields: its purpose did not need them Checks by group do need them Disability status is health data Log entry L002, approved by the data protection officer Gender, nationality group, disability status and remote accommodation are added for group checks, inside the unit, reported in aggregate.",
       "href": "../slides/day2.html#approved-extract"
     },
     {
@@ -546,7 +555,7 @@
       "n": 5,
       "session": 1,
       "title": "Aggregate release and small cells",
-      "text": "Session 1 Aggregate release and small cells Explain how a small cell, a total or a rate of 0% or 100% singles out a student Apply a threshold rule with complementary suppression and log each suppressed cell Choose between suppression, coarser categories and rounding by what the reader loses 01",
+      "text": "Session 1 Aggregate release and small cells Explain how a small cell, a total or a rate of 0% or 100% singles out a student Apply a threshold rule with complementary suppression and log each suppressed cell Choose between suppression, coarser categories and rounding by what the reader loses 01 Day 1 Personal data in a dataset Day 2 Safe outputs and fair data You are here Day 3 Bias in use and the impact assessment Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -554,8 +563,8 @@
       "id": "aggregates-disclose",
       "n": 6,
       "session": 1,
-      "title": "An aggregate table can point at one student in three ways",
-      "text": "The idea of this session An aggregate table can point at one student in three ways A small cell A count of 1 in \"Computing, non-Saudi, registered disability\" is a person, to anyone who knows that college. A total Hide the 1 and print the row total: the reader subtracts and has it back. All or none \"All 14 students of a programme were referred\": no small cell, and each student's status is known.",
+      "title": "How can a table of counts point at one student?",
+      "text": "The idea of this session How can a table of counts point at one student? A small cell A count so low it is a person: 1 in \"Computing, non-Saudi, registered disability\". A total Hide the 1 and print the row total: the reader subtracts and has it back. All or none \"All 14 students of a programme were referred\": no small cell, and each student's status is known.",
       "href": "../slides/day2.html#aggregates-disclose"
     },
     {
@@ -573,7 +582,7 @@
       "n": 8,
       "session": 1,
       "title": "The draft: students with a registered disability, by college and nationality group",
-      "text": "From the lab's run The draft: students with a registered disability, by college and nationality group College Saudi non-Saudi Total Arts and Humanities 65 8 73 Business 92 8 100 Computing 54 1 55 Engineering 81 12 93 Health Sciences 51 3 54 Science 50 4 54 5 cells from 1 to 9 One student. The 1 is a health fact about a nameable person.",
+      "text": "A draft table The draft: students with a registered disability, by college and nationality group College Saudi non-Saudi Total Arts and Humanities 65 8 73 Business 92 8 100 Computing 54 1 55 Engineering 81 12 93 Health Sciences 51 3 54 Science 50 4 54 5 cells from 1 to 9 One student. The 1 is a health fact about a nameable person.",
       "href": "../slides/day2.html#draft-table"
     },
     {
@@ -581,8 +590,8 @@
       "id": "subtraction-attack",
       "n": 9,
       "session": 1,
-      "title": "Suppress the small cells, keep the totals, and all five come back",
-      "text": "Attack one Suppress the small cells, keep the totals, and all five come back College Saudi non-Saudi Total Arts and Humanities 65 c 73 Business 92 c 100 Computing 54 c 55 Engineering 81 12 93 Health Sciences 51 c 54 Science 50 c 54 55 - 54 # Computing, non-Saudi: 1 54 - 51 # Health Sciences: 3 What changed. How the table looks. Not what it reveals.",
+      "title": "Hide the small cells and keep the totals: is the table safe?",
+      "text": "Attack one Hide the small cells and keep the totals: is the table safe? College Saudi non-Saudi Total Arts and Humanities 65 c 73 Business 92 c 100 Computing 54 c 55 Engineering 81 12 93 Health Sciences 51 c 54 Science 50 c 54 Hiding a cell's count is suppression; \"c\" marks it. 55 - 54 # Computing, non-Saudi: 1 54 - 51 # Health Sciences: 3 All five come back. Suppression changed how the table looks, not what it reveals.",
       "href": "../slides/day2.html#subtraction-attack"
     },
     {
@@ -590,8 +599,8 @@
       "id": "complementary",
       "n": 10,
       "session": 1,
-      "title": "Complementary suppression protects the cell and can eat the table",
-      "text": "The repair, and its price Complementary suppression protects the cell and can eat the table Hide a second cell in each row and column with one hidden cell Repeat until no subtraction is left In the draft: 10 of 12 cells end up hidden, counts of 50 to 92 among them Redesign beats repair Two one-way tables: by college (54 to 100) and by nationality group (393 and 36). No cell under 10, nothing hidden.",
+      "title": "How do you stop the subtraction, and what does it cost?",
+      "text": "The repair, and its price How do you stop the subtraction, and what does it cost? Hide a second cell in each row and column with one hidden cell: complementary suppression Repeat until no subtraction is left In the draft: 10 of 12 cells end up hidden, counts of 50 to 92 among them Redesign beats repair Two one-way tables, by college and by nationality group: no cell under 10, nothing hidden.",
       "href": "../slides/day2.html#complementary"
     },
     {
@@ -600,7 +609,7 @@
       "n": 11,
       "session": 1,
       "title": "Suppression is one of four tools",
-      "text": "Beyond suppression Suppression is one of four tools Method What it does What the reader loses Coarsen Merge categories Detail; often the cheapest loss Suppress Hide small cells and complements Cells, sometimes most Round or band Base of 5; \"fewer than 10\" Exactness of every cell Perturb Small random changes Trust in each number Later, in DS-309. Differencing attacks, noise with a guarantee and measured re-identification risk.",
+      "text": "Beyond suppression Suppression is one of four tools Method What it does What the reader loses Coarsen Merge categories Detail; often the cheapest loss Suppress Hide small cells and complements Cells, sometimes most Round or band Base of 5; \"fewer than 10\" Exactness of every cell Perturb Small random changes Trust in each number",
       "href": "../slides/day2.html#other-methods"
     },
     {
@@ -636,7 +645,7 @@
       "n": 15,
       "session": 2,
       "title": "Where bias enters",
-      "text": "Session 2 Where bias enters Trace a rule's data from the event to the decision and mark where bias can enter Distinguish a recording problem, a coverage problem, a label problem and a use problem Measure one entry point with data instead of arguing about it 02",
+      "text": "Session 2 Where bias enters Trace a rule's data from the event to the decision and mark where bias can enter Distinguish a recording problem, a coverage problem, a label problem and a use problem Measure one entry point with data instead of arguing about it 02 Day 1 Personal data in a dataset Day 2 Safe outputs and fair data You are here Day 3 Bias in use and the impact assessment Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -654,7 +663,7 @@
       "n": 17,
       "session": 2,
       "title": "The rule's data passes six stages, and each is an entry point",
-      "text": "Walk the path The rule's data passes six stages, and each is an entry point 1 · Recording A card read at the door 2 · Marks Midterm marks in the registry 3 · Thresholds 75% and 2.5, set in 2023 4 · Outcome label \"Struggled\": a term average below 2.5 5 · Use An advisor contacts the student 6 · Reporting One rate for the whole university At each stage, ask: for whom could this step go wrong more often?",
+      "text": "Walk the path The rule's data passes six stages, and each is an entry point 1 · Recording A card read at the door 2 · Marks Midterm marks in the registry 3 · Thresholds 75% and 2.5, set in 2023 4 · Outcome \"Struggled\": a term average below 2.5 5 · Use An advisor contacts the student 6 · Reporting One rate for the whole university At each stage, ask: for whom could this step go wrong more often?",
       "href": "../slides/day2.html#six-stages"
     },
     {
@@ -662,8 +671,8 @@
       "id": "recording-gap",
       "n": 18,
       "session": 2,
-      "title": "The card record is 17 points too low for students who attend remotely",
-      "text": "Entry point 1, measured The card record is 17 points too low for students who attend remotely Remote accommodation 16.8 points Other students -0.1 points Roll call minus card record, audit of 1,600 students Of 300 remote students, 191 are under the 75% limit on the card record On the roll call, 14 are",
+      "title": "Is the card record right for students who attend remotely?",
+      "text": "Entry point 1, measured Is the card record right for students who attend remotely? Remote accommodation 16.8 points Other students -0.1 points Roll call minus card record, audit of 1,600 students Of 300 remote students, 191 are under the 75% limit on the card record On the roll call, 14 are",
       "href": "../slides/day2.html#recording-gap"
     },
     {
@@ -671,8 +680,8 @@
       "id": "coverage-gap",
       "n": 19,
       "session": 2,
-      "title": "Over a third of non-Saudi students have no midterm mark in the registry",
-      "text": "Entry point 2, measured Over a third of non-Saudi students have no midterm mark in the registry Non-Saudi students 36.2% Saudi students 3.4% 1,244 students have no mark; every one is a bridging-year entrant Their marks sit in the bridging programme's system For them, half of the rule cannot fire Where you see it is not where it comes from. The effect appears under nationality; the cause is the admission route.",
+      "title": "Who has no midterm mark in the registry?",
+      "text": "Entry point 2, measured Who has no midterm mark in the registry? Non-Saudi students 36.2% Saudi students 3.4% 1,244 students have no mark; every one is a bridging-year entrant Their marks sit in the bridging programme's system For them, half of the rule cannot fire Where you see it is not where it comes from. The effect appears under nationality; the cause is the admission route.",
       "href": "../slides/day2.html#coverage-gap"
     },
     {
@@ -680,23 +689,32 @@
       "id": "thresholds-and-labels",
       "n": 20,
       "session": 2,
-      "title": "Thresholds carry their history, and labels carry a definition",
-      "text": "Entry points 3 and 4 Thresholds carry their history, and labels carry a definition Thresholds from 2023 Tuned on two colleges; Health Sciences has twice their share of struggling students. Historical bias. \"Struggled\" is a choice A term average below 2.5. A student who withdraws early keeps a good average and counts as \"ok\". What goes wrong. Treating the outcome column as the truth. It is one more measurement.",
+      "title": "Thresholds from 2023: 75% and 2.5",
+      "text": "Entry point 3 Thresholds from 2023: 75% and 2.5 Tuned on two colleges Health Sciences has twice their share of struggling students. Thresholds carry their history.",
       "href": "../slides/day2.html#thresholds-and-labels"
     },
     {
       "deck": "day2",
-      "id": "use-and-feedback",
+      "id": "outcome-definition",
       "n": 21,
       "session": 2,
+      "title": "Who counts as \"struggled\" is a choice",
+      "text": "Entry point 4 Who counts as \"struggled\" is a choice A term average below 2.5 A student who withdraws early keeps a good average and counts as \"ok\". What goes wrong. Treating the outcome column as the truth. It is one more measurement.",
+      "href": "../slides/day2.html#outcome-definition"
+    },
+    {
+      "deck": "day2",
+      "id": "use-and-feedback",
+      "n": 22,
+      "session": 2,
       "title": "Use and reporting can bend the data too",
-      "text": "Entry points 5 and 6 Use and reporting can bend the data too 5 · Use Who answers an advisor's call, and who can come in working hours, changes the next data. 6 · Reporting One rate for the whole university hides a rule that fails a small group. Day 3. When a system's own choices become its next data: feedback loops.",
+      "text": "Entry points 5 and 6 Use and reporting can bend the data too 5 · Use Who answers an advisor's call, and who can come in working hours, changes the next data. 6 · Reporting One rate for the whole university hides a rule that fails a small group.",
       "href": "../slides/day2.html#use-and-feedback"
     },
     {
       "deck": "day2",
       "id": "measure-not-argue",
-      "n": 22,
+      "n": 23,
       "session": 2,
       "title": "An entry point is a hypothesis until someone measures it",
       "text": "Method An entry point is a hypothesis until someone measures it An opinion \"Attendance data is probably unfair to some students.\" Nobody can act on it or refute it. A measurement \"For 300 remote students the record is 17 points low; 191 fall under the limit on paper, 14 in fact.\" The audit took all 300 students of the small group and 1,300 others at random",
@@ -705,7 +723,7 @@
     {
       "deck": "day2",
       "id": "check-entry-point",
-      "n": 23,
+      "n": 24,
       "session": 2,
       "title": "Where did the bias enter?",
       "text": "Checkpoint Where did the bias enter? A library fines late returns. Evening students are fined twice as often. Returns are logged when staff scan the book; the desk closes before evening classes end, and the drop box is scanned next morning. Where is the gap from? Recording: the return time is logged later than the true return for one group Outcome: evening students return books later Thresholds: the loan period is too short for evening students Reporting: the fine rate is reported for all students together",
@@ -714,7 +732,7 @@
     {
       "deck": "day2",
       "id": "lab-2-2",
-      "n": 24,
+      "n": 25,
       "session": 2,
       "title": "Four entry points",
       "text": "Lab 2.2 · 25 min Four entry points Mark four points where bias can enter the referral data, and measure two of them. Open in Colab Trace the referral rule's data from the event to the referral 5 min Mark four points where bias can enter 8 min Measure the attendance record against the roll-call audit 6 min Measure missing midterm marks by group 4 min Rank which entry point to check first 2 min ✱ Stretch: Find a fifth entry point after the referral: who takes up the support that is offered",
@@ -723,25 +741,25 @@
     {
       "deck": "day2",
       "id": "s3",
-      "n": 25,
+      "n": 26,
       "session": 3,
       "title": "Measuring bias in a dataset before training",
-      "text": "Session 3 Measuring bias in a dataset before training Compare each group's share of the training data with its share of the population the model will serve Compute label rates and missing-value rates by group, and the rows each cleaning step drops by group Find a selective row drop and choose a repair that keeps the group 03",
+      "text": "Session 3 Measuring bias in a dataset before training Compare each group's share of the training data with its share of the population the model will serve Compute label rates and missing-value rates by group, and the rows each cleaning step drops by group Find a selective row drop and choose a repair that keeps the group 03 Day 1 Personal data in a dataset Day 2 Safe outputs and fair data You are here Day 3 Bias in use and the impact assessment Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
       "deck": "day2",
       "id": "model-learns-data",
-      "n": 26,
+      "n": 27,
       "session": 3,
-      "title": "A model learns the data it is given, so check the data by group first",
-      "text": "The idea of this session A model learns the data it is given, so check the data by group first Population 18,000 students → Cleaning three steps → Training table 16,648 rows → Model next month Four questions per group. Who is in it? Who has the label? Who has values missing? Whom did each step drop?",
+      "title": "A model learns the data it is given: check it by group first",
+      "text": "The idea of this session A model learns the data it is given: check it by group first Population 18,000 students → Cleaning three steps → Training table 16,648 rows → Model next month Recap. A label is the recorded outcome a model learns to predict; here, whether a student struggled. Four questions per group. Who is in it? Who has the label? Who has values missing? Whom did each step drop?",
       "href": "../slides/day2.html#model-learns-data"
     },
     {
       "deck": "day2",
       "id": "four-measures",
-      "n": 27,
+      "n": 28,
       "session": 3,
       "title": "Four counts by group, each with a warning sign",
       "text": "Four dataset measures Four counts by group, each with a warning sign Measure Computed as Warning sign Share ratio training share ÷ population share far from 1.0 Label rate rows with the label ÷ rows changes when rows drop Missing rate empty values ÷ rows, per column high in one group Drop rate rows a step removes ÷ rows before it falls on one group",
@@ -750,25 +768,25 @@
     {
       "deck": "day2",
       "id": "seven-percent",
-      "n": 28,
+      "n": 29,
       "session": 3,
-      "title": "The vendor reports 7.5% of rows dropped; for some groups it is a third or more",
-      "text": "From the lab's run The vendor reports 7.5% of rows dropped; for some groups it is a third or more Bridging-year entrants 57.7% Non-Saudi students 36.4% Remote accommodation 32.0% Registered disability 20.3% All students 7.5%",
+      "title": "The vendor reports 7.5% of rows dropped: is it 7.5% for every group?",
+      "text": "Drops by group The vendor reports 7.5% of rows dropped: is it 7.5% for every group? All students 7.5% Registered disability 20.3% Remote accommodation 32.0% Non-Saudi students 36.4% Bridging-year entrants 57.7%",
       "href": "../slides/day2.html#seven-percent"
     },
     {
       "deck": "day2",
       "id": "share-ratios",
-      "n": 29,
+      "n": 30,
       "session": 3,
-      "title": "The model would see bridging-year entrants at less than half their weight",
-      "text": "Who is in it The model would see bridging-year entrants at less than half their weight Group Population share Training share Ratio Bridging-year entrants 12.0% 5.5% 0.46 Non-Saudi students 10.8% 7.4% 0.69 Remote accommodation 1.7% 1.2% 0.74 Registered disability 2.4% 2.1% 0.86 Women 45.7% 45.7% 1.00",
+      "title": "Does the training table give each group its true weight?",
+      "text": "Who is in it Does the training table give each group its true weight? Group Population share Training share Ratio Bridging-year entrants 12.0% 5.5% 0.46 Non-Saudi students 10.8% 7.4% 0.69 Remote accommodation 1.7% 1.2% 0.74 Registered disability 2.4% 2.1% 0.86 Women 45.7% 45.7% 1.00 Bridging-year entrants carry less than half their weight.",
       "href": "../slides/day2.html#share-ratios"
     },
     {
       "deck": "day2",
       "id": "label-rates",
-      "n": 30,
+      "n": 31,
       "session": 3,
       "title": "Label rates differ by group, and the dropped rows struggled more often",
       "text": "Who has the label Label rates differ by group, and the dropped rows struggled more often Rows Struggled Remote accommodation 17.3% All other students 12.1% Rows the steps dropped 16.9% Training table 11.8% A rate that differs by group is information A rate that falls when rows are dropped is a defect of the cleaning The model loses the students it most needs",
@@ -777,43 +795,43 @@
     {
       "deck": "day2",
       "id": "drops-by-step",
-      "n": 31,
+      "n": 32,
       "session": 3,
-      "title": "Run the steps one at a time: two of three fall on one group",
-      "text": "Whom each step drops Run the steps one at a time: two of three fall on one group Step Non-Saudi Saudi Remote Others Drop duplicate students 0% 0% 0% 0% Drop rows with no midterm mark 36.2% 3.4% 6.0% 6.9% Drop attendance outliers 0.4% 0.7% 27.7% 0.2% Read it. Share of the rows left before each step that the step removes.",
+      "title": "Run the steps one at a time: which of the three fall on one group?",
+      "text": "Whom each step drops Run the steps one at a time: which of the three fall on one group? Step Non-Saudi Saudi Remote Others Drop duplicate students 0% 0% 0% 0% Drop rows with no midterm mark 36.2% 3.4% 6.0% 6.9% Drop attendance outliers 0.4% 0.7% 27.7% 0.2% Read it. Share of the rows left before each step that the step removes.",
       "href": "../slides/day2.html#drops-by-step"
     },
     {
       "deck": "day2",
       "id": "outlier-is-a-group",
-      "n": 32,
+      "n": 33,
       "session": 3,
-      "title": "The outlier rule removed the students whose record is wrong",
-      "text": "A neutral-looking rule The outlier rule removed the students whose record is wrong The rule: more than 3 standard deviations below the mean, here under 66.7% The record is 17 points low for remote students So the rule drops 78 of 282 remote students, and 30 of 16,474 others Selective row drop A step that removes one group far more than others. A defective record looks like an outlier.",
+      "title": "The vendor's outlier rule",
+      "text": "A neutral-looking rule The vendor's outlier rule The rule: more than 3 standard deviations below the mean, here under 66.7% The record is 17 points low for remote students So the rule drops 78 of 282 remote students, and 30 of 16,474 others Selective row drop A step that removes one group far more than others. A defective record looks like an outlier.",
       "href": "../slides/day2.html#outlier-is-a-group"
     },
     {
       "deck": "day2",
       "id": "flag-not-drop",
-      "n": 33,
+      "n": 34,
       "session": 3,
-      "title": "Keep the group: flag the problem instead of dropping the row",
-      "text": "Repair Keep the group: flag the problem instead of dropping the row Problem The vendor's step Repair No midterm mark drop the row keep it, add mark_missing, ask for the bridging marks Low attendance drop as a card fault keep it, add attendance_suspect, fix the remote feed After the repair every share ratio is 1.0; the feeds still need fixing.",
+      "title": "What replaces the two drop steps",
+      "text": "Repair What replaces the two drop steps Problem The vendor's step Repair No midterm mark drop the row keep it, add mark_missing, ask for the bridging marks Low attendance drop as a card fault keep it, add attendance_suspect, fix the remote feed After the repair every share ratio is 1.0; the feeds still need fixing.",
       "href": "../slides/day2.html#flag-not-drop"
     },
     {
       "deck": "day2",
       "id": "profile-deliverable",
-      "n": 34,
+      "n": 35,
       "session": 3,
       "title": "A bias profile is one table a reviewer reads before anyone trains",
-      "text": "The deliverable A bias profile is one table a reviewer reads before anyone trains Per group: shares, ratio, label rate, missing rate Per cleaning step: drop rate by group A flag rule set in advance, for example a ratio under 0.8 0.8 is a convention , not a legal test. The profile feeds Day 3's impact assessment.",
+      "text": "The deliverable A bias profile is one table a reviewer reads before anyone trains Per group: shares, ratio, label rate, missing rate Per cleaning step: drop rate by group A flag rule set in advance, for example a ratio under 0.8 0.8 is a convention , not a legal test. The profile is evidence for Day 3's assessment.",
       "href": "../slides/day2.html#profile-deliverable"
     },
     {
       "deck": "day2",
       "id": "check-profile",
-      "n": 35,
+      "n": 36,
       "session": 3,
       "title": "What should the analyst do first?",
       "text": "Checkpoint What should the analyst do first? A training table for a model that will serve every student: evening-programme students are 14% of the students and 6% of the table. Nothing is trained yet. Nothing: 6% of a large table is still many students Find which cleaning step removed them, with its drop rate by group Weight evening rows by 2.3 and train as planned Train first, then compare the model's accuracy by group",
@@ -822,7 +840,7 @@
     {
       "deck": "day2",
       "id": "lab-2-3",
-      "n": 36,
+      "n": 37,
       "session": 3,
       "title": "A bias profile of the training data",
       "text": "Lab 2.3 · 25 min A bias profile of the training data Profile the planned training table by group, run the cleaning steps one at a time, and find the step that removes one group. Open in Colab Compare group shares in the training table with the population 5 min Compute label rates by group 4 min Compute missing-value rates by group, column by column 5 min Run the cleaning steps one at a time and count the rows each drops by group 7 min Choose a repair for the step that drops one group 4 min ✱ Stretch: Write the unit's flag rule (for example, a share ratio under 0.8) and apply it to every group of the profile",
@@ -831,43 +849,43 @@
     {
       "deck": "day2",
       "id": "s4",
-      "n": 37,
+      "n": 38,
       "session": 4,
       "title": "Naming the bias",
-      "text": "Session 4 Naming the bias Match an observed gap to candidate bias types in the AI Bias Reference Guide Design the check that separates two candidate causes Say what the check leaves open and who decides the rest 04",
+      "text": "Session 4 Naming the bias Match an observed gap to candidate bias types in the AI Bias Reference Guide Design the check that separates two candidate causes Say what the check leaves open and who decides the rest 04 Day 1 Personal data in a dataset Day 2 Safe outputs and fair data You are here Day 3 Bias in use and the impact assessment Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
       "deck": "day2",
       "id": "gap-is-not-cause",
-      "n": 38,
+      "n": 39,
       "session": 4,
       "title": "A gap is an observation; a bias type is an explanation",
-      "text": "The idea of this session A gap is an observation; a bias type is an explanation 1 · Observe a gap with its interval → 2 · Name two candidates that would need different fixes → 3 · Design a check on which they disagree → 4 · Run it and say what stays open What goes wrong. Stopping at the first name that fits.",
+      "text": "The idea of this session A gap is an observation; a bias type is an explanation 1 · Observe a gap, and how sure it is → 2 · Name two candidates that would need different fixes → 3 · Design a check on which they disagree → 4 · Run it and say what stays open What goes wrong. Stopping at the first name that fits.",
       "href": "../slides/day2.html#gap-is-not-cause"
     },
     {
       "deck": "day2",
       "id": "monitoring-gaps",
-      "n": 39,
+      "n": 40,
       "session": 4,
-      "title": "Last term's report found two clear gaps in the rule's errors",
-      "text": "The unit's monitoring report Last term's report found two clear gaps in the rule's errors Gap Error rate Computed as Difference (95%) A · registered disability False referral referred ÷ did not struggle +29.7 points (25.0 to 34.7) B · non-Saudi Missed not referred ÷ struggled +18.9 points (12.0 to 25.4) First generation Missed not referred ÷ struggled +1.1 points (−3.3 to 5.6)",
+      "title": "Last term's report: the rule's errors in three groups",
+      "text": "The unit's monitoring report Last term's report: the rule's errors in three groups Gap Error rate Computed as Difference (95%) A · registered disability False referral referred ÷ did not struggle +29.7 points (25.0 to 34.7) B · non-Saudi Missed not referred ÷ struggled +18.9 points (12.0 to 25.4) First generation Missed not referred ÷ struggled +1.1 points (−3.3 to 5.6) Two gaps are clear, A and B; the third interval includes zero. Recap. A 95% confidence interval is the range of values the data leave plausible for a rate; small groups give wide ones.",
       "href": "../slides/day2.html#monitoring-gaps"
     },
     {
       "deck": "day2",
       "id": "the-guide",
-      "n": 40,
+      "n": 41,
       "session": 4,
-      "title": "The AI Bias Reference Guide defines each type and its mitigation",
-      "text": "The national reference The AI Bias Reference Guide defines each type and its mitigation Type In one line (our wording) Measurement bias Recorded values are systematically too high or too low Coverage bias Part of the population is under-represented Aggregation bias Groups that differ are combined; the result fits the largest Historical bias Past conditions no longer fit the present",
+      "title": "The AI Bias Reference Guide names and defines each type",
+      "text": "The national reference The AI Bias Reference Guide names and defines each type What goes wrong (our wording) The guide's name Recorded values are systematically too high or too low Measurement bias Part of the population is under-represented Coverage bias Groups that differ are combined; the result fits the largest Aggregation bias Past conditions no longer fit the present Historical bias",
       "href": "../slides/day2.html#the-guide"
     },
     {
       "deck": "day2",
       "id": "gap-a-candidates",
-      "n": 41,
+      "n": 42,
       "session": 4,
       "title": "Is the record wrong, or does one limit not fit?",
       "text": "Gap A · false referrals, registered disability Is the record wrong, or does one limit not fit? Measurement bias Attendance is recorded too low. Prediction: the gap is confined to students with a remote accommodation. Fix the record. Aggregation bias The record is right; one 75% limit does not fit this group. Prediction: the gap covers every registered student. Fix the rule. The check. Split the false-referral rate by remote accommodation.",
@@ -876,34 +894,34 @@
     {
       "deck": "day2",
       "id": "gap-a-result",
-      "n": 42,
+      "n": 43,
       "session": 4,
-      "title": "The gap is confined to students whose attendance is under-recorded",
-      "text": "Gap A · the check's result The gap is confined to students whose attendance is under-recorded Registered, remote accommodation 59.4% Registered, no remote accommodation 3.6% No registered disability 4.6% False-referral rates, Lab 2.4 Intervals: 52.5 to 65.9; 1.7 to 7.7; 4.2 to 4.9 Measurement bias. Fix the feed of remote attendance",
+      "title": "Split by remote accommodation: where is the gap?",
+      "text": "Gap A · the check's result Split by remote accommodation: where is the gap? Registered, remote accommodation 59.4% Registered, no remote accommodation 3.6% No registered disability 4.6% False-referral rates Intervals: 52.5 to 65.9; 1.7 to 7.7; 4.2 to 4.9 Measurement bias: confined to under-recorded students. Fix the remote attendance feed",
       "href": "../slides/day2.html#gap-a-result"
     },
     {
       "deck": "day2",
       "id": "gap-b-result",
-      "n": 43,
+      "n": 44,
       "session": 4,
-      "title": "Compare like with like and the gap moves to where the marks are missing",
-      "text": "Gap B · missed students, non-Saudi Compare like with like and the gap moves to where the marks are missing Missed rate Saudi non-Saudi Mark present 41.6% (39.4 to 43.9) 45.9% (37.6 to 54.3) Mark missing 76.7% (65.8 to 84.9) 86.2% (77.4 to 91.9) Candidates: coverage (no marks) or aggregation (limits that do not fit) With a mark, similar rates; without one, three in four missed Coverage bias. Bring the bridging marks into the registry",
+      "title": "Compare students with a mark and without one: where does the gap go?",
+      "text": "Gap B · missed students, non-Saudi Compare students with a mark and without one: where does the gap go? Missed rate Saudi non-Saudi Mark present 41.6% (39.4 to 43.9) 45.9% (37.6 to 54.3) Mark missing 76.7% (65.8 to 84.9) 86.2% (77.4 to 91.9) Candidates: coverage (no marks) or aggregation (limits that do not fit) With a mark, similar rates; without one, three in four missed Coverage bias. Bring the bridging marks into the registry",
       "href": "../slides/day2.html#gap-b-result"
     },
     {
       "deck": "day2",
       "id": "name-decides-fix",
-      "n": 44,
+      "n": 45,
       "session": 4,
-      "title": "A wrong name produces a harmful fix",
-      "text": "Why the name matters A wrong name produces a harmful fix If you had concluded You would have And then \"The limit does not fit students with a disability\" Lowered their limit Missed those who stop attending; record still wrong \"The rule does not fit non-Saudi students\" Set limits by nationality Treated students by nationality; still missed Saudi bridging entrants Measurement and coverage Repaired two data feeds Fixed it for everyone the feeds had failed",
+      "title": "Where each conclusion would have led",
+      "text": "Why the name matters Where each conclusion would have led If you had concluded You would have And then \"The limit does not fit students with a disability\" Lowered their limit Missed those who stop attending; record still wrong \"The rule does not fit non-Saudi students\" Set limits by nationality Treated students by nationality; still missed Saudi bridging entrants Measurement and coverage Repaired two data feeds Fixed it for everyone the feeds had failed",
       "href": "../slides/day2.html#name-decides-fix"
     },
     {
       "deck": "day2",
       "id": "check-name-bias",
-      "n": 45,
+      "n": 46,
       "session": 4,
       "title": "Which check separates the two candidates?",
       "text": "Checkpoint Which check separates the two candidates? A training centre flags trainees with fewer than three logged sessions a week. One branch is flagged three times as often: either its sessions are logged too low, or one limit does not fit its fewer, longer sessions. Which check separates the two? Recompute the flag rates with confidence intervals Compare logged sessions with the branch's attendance sheets Lower that branch's limit and see if the gap closes Ask the trainers if the rule seems fair",
@@ -912,7 +930,7 @@
     {
       "deck": "day2",
       "id": "lab-2-4",
-      "n": 46,
+      "n": 47,
       "session": 4,
       "title": "Two gaps, two names",
       "text": "Lab 2.4 · 25 min Two gaps, two names Match two observed gaps to bias types in the national guide and run the check that separates them. Open in Colab Read the two gaps and their intervals 3 min Pick two candidate bias types for each gap 6 min Design the check that separates them 6 min Run the two checks 7 min Record the conclusion and what stays open 3 min ✱ Stretch: Change the rule to equalise false referrals and report what happens to missed students",
@@ -921,7 +939,7 @@
     {
       "deck": "day2",
       "id": "wrap-up",
-      "n": 47,
+      "n": 48,
       "session": 4,
       "title": "Three things to keep",
       "text": "Day 2 Three things to keep Attack your own table Small cells, totals, all-or-none rates. When suppression eats the table, redesign it. Profile the data first Shares, labels, missing values and drops by group, before anyone trains. Two candidates and a check A gap is not a cause. The name decides the fix, so earn the name.",
@@ -930,10 +948,10 @@
     {
       "deck": "day2",
       "id": "next",
-      "n": 48,
+      "n": 49,
       "session": 4,
-      "title": "Day 3: bias in use and the impact assessment",
-      "text": "Tomorrow Day 3: bias in use and the impact assessment Today checked the data. Tomorrow checks how the system is used, and writes one assessment. What the label really measures, and for whom it differs Feedback loops and human review of a system's output",
+      "title": "Day 3: bias in use",
+      "text": "Tomorrow Day 3: bias in use Today checked the data; tomorrow, how the system is used. What the label really measures, and for whom it differs What a system's own choices do to its next data, and whether its human review is real",
       "href": "../slides/day2.html#next"
     },
     {
@@ -978,7 +996,7 @@
       "n": 5,
       "session": 1,
       "title": "Proxy targets",
-      "text": "Session 1 Proxy targets Tell the decision's real target from the proxy that the data records Measure how far the proxy and the target disagree, by group Choose a better label or a correction, and state what it still misses 01",
+      "text": "Session 1 Proxy targets Tell the decision's real target from the proxy that the data records Measure how far the proxy and the target disagree, by group Choose a better label or a correction, and state what it still misses 01 Day 1 Personal data in a dataset Day 2 Safe outputs and fair data Day 3 Bias in use and the impact assessment You are here Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -987,7 +1005,7 @@
       "n": 6,
       "session": 1,
       "title": "A model learns the label it is given, not the decision you meant",
-      "text": "Proxy targets A model learns the label it is given, not the decision you meant The target What the decision needs: the students who will struggle without support. The proxy label What is recorded and stands in for it. Arabic: اسم بالوكالة. The question. For whom does the proxy differ from the target? Later, in DS-310: proxies for a late outcome when a question is framed, and guarding one that carries a target.",
+      "text": "What the label stands for A model learns the label it is given, not the decision you meant The target What the decision needs: the students who will struggle without support. What is recorded A proxy label is recorded and stands in for the target. Arabic: اسم بالوكالة. The question. For whom does the proxy differ from the target? Later, in DS-310: proxies for a late outcome when a question is framed, and guarding one that carries a target.",
       "href": "../slides/day3.html#target-and-proxy"
     },
     {
@@ -1013,8 +1031,8 @@
       "id": "cross-the-labels",
       "n": 9,
       "session": 1,
-      "title": "The proxy misses a third of the students who struggled",
-      "text": "Measure it The proxy misses a third of the students who struggled Used the centre Did not Struggled 1,456 735 Did not struggle 305 15,504 Read it. 735 of 2,191 struggling students never reach the label.",
+      "title": "How many struggling students does the proxy miss?",
+      "text": "Measure it How many struggling students does the proxy miss? Used the centre Did not Struggled 1,456 735 Did not struggle 305 15,504 A third. 735 of 2,191 struggling students never reach the label.",
       "href": "../slides/day3.html#cross-the-labels"
     },
     {
@@ -1022,8 +1040,8 @@
       "id": "who-is-missed",
       "n": 10,
       "session": 1,
-      "title": "The misses fall on students who cannot come in working hours",
-      "text": "By group The misses fall on students who cannot come in working hours Work 15 hours or more 79% (75 to 83) Remote accommodation 67% (54 to 79) Non-Saudi 38% (32 to 45) Do not work 23% (21 to 25) Share of struggling students the proxy misses, with 95% intervals.",
+      "title": "Whom does the proxy miss?",
+      "text": "By group Whom does the proxy miss? Do not work 23% (21 to 25) Non-Saudi 38% (32 to 45) Remote accommodation 67% (54 to 79) Work 15 hours or more 79% (75 to 83) Share of struggling students the proxy misses, with 95% intervals. The pattern. The misses fall on students who cannot come in working hours.",
       "href": "../slides/day3.html#who-is-missed"
     },
     {
@@ -1031,8 +1049,8 @@
       "id": "two-lists",
       "n": 11,
       "session": 1,
-      "title": "Overall the two lists look alike; for working students they do not",
-      "text": "What the model does with it Overall the two lists look alike; for working students they do not Model trained on Struggling students reached Of those who work Support-centre visits 1,204 18% The term outcome 1,267 56% The lesson. One overall hit count would approve either model.",
+      "title": "Do the two models reach the same students?",
+      "text": "What the model does with it Do the two models reach the same students? Model trained on Struggling students reached Of those who work Support-centre visits 1,204 18% The term outcome 1,267 56% The lesson. One overall hit count would approve either model.",
       "href": "../slides/day3.html#two-lists"
     },
     {
@@ -1086,7 +1104,7 @@
       "n": 17,
       "session": 2,
       "title": "Feedback loops",
-      "text": "Session 2 Feedback loops Recognise a feedback loop in which a system's choices produce its next labels Simulate several terms of retraining on the outcomes the system itself selected Keep a share of decisions drawn by lot, and measure what it reveals 02",
+      "text": "Session 2 Feedback loops Recognise a feedback loop in which a system's choices produce its next labels Simulate several terms of retraining on the outcomes the system itself selected Keep a share of decisions drawn by lot, and measure what it reveals 02 Day 1 Personal data in a dataset Day 2 Safe outputs and fair data Day 3 Bias in use and the impact assessment You are here Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -1095,7 +1113,7 @@
       "n": 18,
       "session": 2,
       "title": "A feedback loop: the system's choices become its next training data",
-      "text": "Feedback loops A feedback loop: the system's choices become its next training data The list chooses whom an advisor sees → The record need is noted for those students → Retraining learns from those records Arabic. حلقة تغذية راجعة.",
+      "text": "Output becomes input A feedback loop: the system's choices become its next training data The list chooses whom an advisor sees → The record need is noted for those students → Retraining learns from those records Arabic. حلقة تغذية راجعة.",
       "href": "../slides/day3.html#loop-defined"
     },
     {
@@ -1103,8 +1121,8 @@
       "id": "selective-labels",
       "n": 19,
       "session": 2,
-      "title": "Need is recorded only where the list sent an advisor",
-      "text": "Selective labels Need is recorded only where the list sent an advisor A referred student: the advisor records \"needed support\" or not A student not referred: nothing is recorded In the training data, \"nothing recorded\" reads as \"no need\"",
+      "title": "The advisors' records of need",
+      "text": "What gets recorded The advisors' records of need A referred student: the advisor records \"needed support\" or not A student not referred: nothing is recorded In the training data, \"nothing recorded\" reads as \"no need\" The name. Outcomes recorded only where a past decision looked: selective labels.",
       "href": "../slides/day3.html#selective-labels"
     },
     {
@@ -1130,8 +1148,8 @@
       "id": "loop-result",
       "n": 22,
       "session": 2,
-      "title": "The loop locks in the first term's choice",
-      "text": "Result The loop locks in the first term's choice Term Contacts, no midterm mark Share of contacts In need, seen by nobody 1 44 2.2% 131 2 49 2.4% 128 4 61 3.0% 120 Their share of all need: 7.3%, in every term.",
+      "title": "Does retraining let the group catch up?",
+      "text": "Result Does retraining let the group catch up? Term Contacts, no midterm mark Share of contacts In need, seen by nobody 1 44 2.2% 131 2 49 2.4% 128 4 61 3.0% 120 The loop locks in the first choice. Their share of all need: 7.3%, in every term.",
       "href": "../slides/day3.html#loop-result"
     },
     {
@@ -1139,8 +1157,8 @@
       "id": "quiet-loop",
       "n": 23,
       "session": 2,
-      "title": "Nothing in the records can show the loop",
-      "text": "Why nobody notices Nothing in the records can show the loop Every record is accurate about the student it describes Accuracy on recorded cases stays high every term The missing need is in students nobody looked at",
+      "title": "What a check of the records sees",
+      "text": "Validation What a check of the records sees Every record is accurate about the student it describes Accuracy on recorded cases stays high every term The missing need is in students nobody looked at: nothing in the records shows it",
       "href": "../slides/day3.html#quiet-loop"
     },
     {
@@ -1148,8 +1166,8 @@
       "id": "help-hides-itself",
       "n": 24,
       "session": 2,
-      "title": "Support that works makes its referrals look unnecessary",
-      "text": "A second loop Support that works makes its referrals look unnecessary What happened The advisor helped, and the student passed. What the record says Referred, passed: a false alarm. Retraining refers students like this one less.",
+      "title": "A referred student who was helped",
+      "text": "A second loop A referred student who was helped What happened The advisor helped, and the student passed. What the record says Referred, passed: a false alarm. Retraining refers students like this one less.",
       "href": "../slides/day3.html#help-hides-itself"
     },
     {
@@ -1166,8 +1184,8 @@
       "id": "lot-reveals",
       "n": 26,
       "session": 2,
-      "title": "After one term, the lottery shows the records' 2.3% was never the need",
-      "text": "What it shows After one term, the lottery shows the records' 2.3% was never the need Term Need found by lot, no mark 95% interval Their contacts 2 12% 6 to 24% 97 4 13% 8 to 19% 225",
+      "title": "The records say 2.3%: what need does the lottery find?",
+      "text": "What it shows The records say 2.3%: what need does the lottery find? Term Need found by lot, no mark 95% interval Their contacts 2 12% 6 to 24% 97 4 13% 8 to 19% 225 The records' 2.3% was never the need.",
       "href": "../slides/day3.html#lot-reveals"
     },
     {
@@ -1175,8 +1193,8 @@
       "id": "lot-cost",
       "n": 27,
       "session": 2,
-      "title": "The lottery costs about 47 students reached each term",
-      "text": "The price The lottery costs about 47 students reached each term 12 in need, found by 100 draws 59 the same 100 contacts on the list 47 the price of seeing the loop",
+      "title": "What does the lottery cost each term?",
+      "text": "The price What does the lottery cost each term? 12 in need, found by 100 draws 59 the same 100 contacts on the list 47 fewer students reached: the price of seeing the loop",
       "href": "../slides/day3.html#lot-cost"
     },
     {
@@ -1203,7 +1221,7 @@
       "n": 30,
       "session": 3,
       "title": "Automation bias and human review",
-      "text": "Session 3 Automation bias and human review Measure whether reviewers add information: agreement, overrides, time per case and results on seeded cases Tell a reviewer who rubber-stamps from a system that is simply right Design a review that can disagree: a first look without the score, seeded cases and recorded reasons 03",
+      "text": "Session 3 Automation bias and human review Measure whether reviewers add information: agreement, overrides, time per case and results on seeded cases Tell a reviewer who rubber-stamps from a system that is simply right Design a review that can disagree: a first look without the score, seeded cases and recorded reasons 03 Day 1 Personal data in a dataset Day 2 Safe outputs and fair data Day 3 Bias in use and the impact assessment You are here Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1211,8 +1229,8 @@
       "id": "automation-bias",
       "n": 31,
       "session": 3,
-      "title": "Automation bias: following the system when it is wrong",
-      "text": "Automation bias Automation bias: following the system when it is wrong Omission Missing a problem because the system did not flag it. Commission Acting on a wrong output, against other evidence. Arabic. تحيُّز الأتمتة.",
+      "title": "A reviewer can follow the system when it is wrong, in two ways",
+      "text": "Trusting the system A reviewer can follow the system when it is wrong, in two ways Omission Missing a problem because the system did not flag it. Commission Acting on a wrong output, against other evidence. The name. This is automation bias. Arabic: تحيُّز الأتمتة.",
       "href": "../slides/day3.html#automation-bias"
     },
     {
@@ -1221,7 +1239,7 @@
       "n": 32,
       "session": 3,
       "title": "\"An advisor reviews every case\" is a claim, so measure it",
-      "text": "The plan's safeguard \"An advisor reviews every case\" is a claim, so measure it The impact assessment will rely on it It decides whether a decision is made solely by automated processing The unit ran the model for one term, and twelve advisors reviewed it",
+      "text": "The plan's safeguard \"An advisor reviews every case\" is a claim, so measure it Session 4's assessment of the plan will rely on it It decides whether a decision is made solely by automated processing The unit ran the model for one term, and twelve advisors reviewed it",
       "href": "../slides/day3.html#review-claim"
     },
     {
@@ -1265,8 +1283,8 @@
       "id": "seeded-results",
       "n": 37,
       "session": 3,
-      "title": "Three advisors caught 3 of 24 seeded cases; A06 caught 7 of 8",
-      "text": "The check that separates them Three advisors caught 3 of 24 seeded cases; A06 caught 7 of 8 A03, A07, A11 3 of 24 A06 7 of 8 Other eight 55 of 64 Verdict. A06 agrees and checks. The other three are a rubber stamp.",
+      "title": "Who catches the seeded cases?",
+      "text": "The check that separates them Who catches the seeded cases? A03, A07, A11 3 of 24 A06 7 of 8 Other eight 55 of 64 Verdict. A06 agrees and checks. The other three are a rubber stamp.",
       "href": "../slides/day3.html#seeded-results"
     },
     {
@@ -1284,7 +1302,7 @@
       "n": 39,
       "session": 3,
       "title": "Which evidence separates the two explanations?",
-      "text": "Checkpoint Which evidence separates the two explanations? Two advisors each agreed with all of their roughly 150 cases. The unit asks whether either is rubber-stamping the list. Which evidence separates a careful reviewer from a rubber stamp? Their agreement rates over a longer period An override target of 5% for each advisor Their catch rates on seeded cases, with time per case The list's precision on the students they contacted",
+      "text": "Checkpoint Which evidence separates the two explanations? Two advisors each agreed with all of their roughly 150 cases. The unit asks whether either is rubber-stamping the list. Which evidence separates a careful reviewer from a rubber stamp? Their agreement rates over a longer period An override target of 5% for each advisor Their catch rates on seeded cases, with time per case The share of the students they contacted who struggled",
       "href": "../slides/day3.html#check-review"
     },
     {
@@ -1302,7 +1320,7 @@
       "n": 41,
       "session": 4,
       "title": "The impact assessment for sensitive data",
-      "text": "Session 4 The impact assessment for sensitive data Recognise when an analysis needs an impact assessment under the PDPL Implementing Regulation Write the assessment's elements for a planned analysis: purpose and basis, data and sources, necessity, impacts with severity and likelihood, and measures Name the changes in scope or design that trigger a new assessment, and choose the capstone engagement 04",
+      "text": "Session 4 The impact assessment for sensitive data Recognise when an analysis needs an impact assessment under the PDPL Implementing Regulation Write the assessment's elements for a planned analysis: purpose and basis, data and sources, necessity, impacts with severity and likelihood, and measures Name the changes in scope or design that trigger a new assessment, and choose the capstone engagement 04 Day 1 Personal data in a dataset Day 2 Safe outputs and fair data Day 3 Bias in use and the impact assessment You are here Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1311,7 +1329,7 @@
       "n": 42,
       "session": 4,
       "title": "Any one of four cases requires a written assessment",
-      "text": "The impact assessment Any one of four cases requires a written assessment Implementing Regulation, Article 25(1) a Processing sensitive data b Collecting, comparing or linking datasets from different sources c Large-scale, repetitive processing: new technology, automated decisions, monitoring, or people lacking capacity d A product or service likely to cause serious harm to privacy",
+      "text": "When it is required Any one of four cases requires a written assessment The term. Before processing starts, the controller writes down the harm the processing may do to people and how to reduce it. That document is a privacy impact assessment. Implementing Regulation, Article 25(1) a Processing sensitive data b Collecting, comparing or linking datasets from different sources c Large-scale, repetitive processing: new technology, automated decisions, monitoring, or people lacking capacity d A product or service likely to cause serious harm to privacy",
       "href": "../slides/day3.html#when-required"
     },
     {
@@ -1319,8 +1337,8 @@
       "id": "which-apply",
       "n": 43,
       "session": 4,
-      "title": "Three of the four cases apply, each on its own",
-      "text": "The referral model Three of the four cases apply, each on its own a. Disability fields from the disability office are health data b. Five sources linked: registry, bridging system, cards, platform, disability office c. 18,000 students every term, a new technology, an automated list d. Decided by the assessment itself",
+      "title": "The four cases, applied to the referral model",
+      "text": "The referral model The four cases, applied to the referral model a. Disability fields from the disability office are health data b. Five sources linked: registry, bridging system, cards, platform, disability office c. 18,000 students every term, a new technology, an automated list d. Decided by the assessment itself Three of the four apply , each enough on its own.",
       "href": "../slides/day3.html#which-apply"
     },
     {
@@ -1329,7 +1347,7 @@
       "n": 44,
       "session": 4,
       "title": "Eight elements, from purpose to whether the measures fit",
-      "text": "What it contains Eight elements, from purpose to whether the measures fit a Purpose and legal basis b Nature, data types, sources, recipients c Scope, including geography d Context: students, university, processors e Necessity and proportionality f Impacts: severity and likelihood g Measures h Whether the measures are suitable",
+      "text": "What it contains Eight elements, from purpose to whether the measures fit a Purpose and legal basis b Nature, data types, sources, recipients c Scope, including geography d Context: students, university, processors e Necessity and proportionality f Impacts: severity and likelihood g Measures h Whether the measures are suitable Recap. A processor handles personal data on the controller's behalf; here, the vendor.",
       "href": "../slides/day3.html#elements"
     },
     {
@@ -1337,8 +1355,8 @@
       "id": "necessity",
       "n": 45,
       "session": 4,
-      "title": "Drop the disability fields from the inputs; keep them for the check",
-      "text": "Element e Drop the disability fields from the inputs; keep them for the check Model inputs College, level, midterm marks, attendance, logins. The label: the term outcome. Held by the disability office Disability and accommodation fields, used only to check reach by group, in aggregate.",
+      "title": "Where the disability fields go",
+      "text": "Element e Where the disability fields go Model inputs College, level, midterm marks, attendance, logins. The label: the term outcome. Held by the disability office Disability and accommodation fields, used only to check reach by group, in aggregate.",
       "href": "../slides/day3.html#necessity"
     },
     {
@@ -1347,7 +1365,7 @@
       "n": 46,
       "session": 4,
       "title": "Rate each impact by severity and likelihood",
-      "text": "Element f Rate each impact by severity and likelihood Severity Unlikely Possible Likely High medium high high Medium low medium high Low low low medium Recall FN-106. The same logic as the national AI risk scoring: rate before and after the controls.",
+      "text": "Element f Rate each impact by severity and likelihood Severity Unlikely Possible Likely High medium high high Medium low medium high Low low low medium Rate twice. Before the measures and after them.",
       "href": "../slides/day3.html#rating-grid"
     },
     {
@@ -1364,8 +1382,8 @@
       "id": "measures-residual",
       "n": 48,
       "session": 4,
-      "title": "Each measure lowers likelihood; most severity remains",
-      "text": "Elements g and h Each measure lowers likelihood; most severity remains Impact Measure Level before Level after I1 Outcome label; reach by group each term high medium I2 Worklists never show disability fields high medium I3 Flag deleted at term end; \"offered support\" medium low I4 First view before score; seeded cases high medium",
+      "title": "The four measures and the levels they leave",
+      "text": "Elements g and h The four measures and the levels they leave Impact Measure Level before Level after I1 Outcome label; reach by group each term high medium I2 Worklists never show disability fields high medium I3 Flag deleted at term end; \"offered support\" medium low I4 First view before score; seeded cases high medium Each measure lowers likelihood; most severity remains.",
       "href": "../slides/day3.html#measures-residual"
     },
     {

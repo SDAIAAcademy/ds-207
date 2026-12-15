@@ -1,35 +1,35 @@
-# Pre-work: back to the law and the classification levels
+# Pre-work: the law and the classification levels
 
-Do this before Day 1. It takes about two hours. You revisit what FN-106 (Responsible Data and AI
-Practice in the Kingdom) taught about the Personal Data Protection Law and data
-classification, read three short parts that are new, and take an entry quiz of ten questions.
+Do this before Day 1. It takes about two hours. You read the basics of the Personal Data
+Protection Law and data classification; FN-106 (Responsible Data and AI Practice in the Kingdom)
+teaches them, and the instruments are linked below. Then you read three short parts that go
+further, and take an entry quiz of ten questions.
 
-This course does not teach the law again. It starts from the summaries below and asks a
+Day 1 recaps the terms of the law that the course uses, one line each. The course then asks a
 different question: what do they mean for someone who analyses data?
 
 **AI policy for the pre-work.** An assistant may tutor you through an instrument, but check every
 answer against the official text: assistants invent article numbers. Take the entry quiz without
 an assistant.
 
-## Part 1 · Revisit your FN-106 summaries (about 70 minutes)
+## Part 1 · The basics (about 70 minutes)
 
-Open your notes and the session summaries of FN-106. For each row, write two sentences of your
-own before you look anything up.
+If you took FN-106, write each row from memory, then check it against the text. If not, read the
+part named in the row first, then write two sentences of your own. All the instruments are on
+SDAIA's regulations and policies page:
+<https://sdaia.gov.sa/en/SDAIA/about/Pages/RegulationsAndPolicies.aspx>.
 
-| # | From FN-106 | Write, from memory |
-|---|---|---|
-| 1 | Day 1 · Where personal data flows | What makes data "personal"? Which kinds does the law call sensitive? |
-| 2 | Day 1 · Lawful basis and minimisation | When may data be processed without consent? What does "minimum necessary" ask you to do? |
-| 3 | Day 1 · Pseudonymisation and its limits | Why is a pseudonymised file still personal data? What would make it anonymous? |
-| 4 | Day 1 · Rights, retention and breaches | Which rights does a data subject have? How long does a controller have to answer? |
-| 5 | Day 2 · Data classification levels | What are the four levels, and what decides the level of a dataset? |
-| 6 | Day 2 · What may reach an external model | Which data may be entered into a generative AI tool? |
-| 7 | Day 2 · Sharing with another entity | What must a requester state, and what limits it afterwards? |
+| # | Topic (taught in FN-106) | Where to read | Write two sentences |
+|---|---|---|---|
+| 1 | Personal and sensitive data | Personal Data Protection Law, Article 1 (definitions) | What makes data "personal"? Which kinds does the law call sensitive? |
+| 2 | Lawful basis and minimisation | Personal Data Protection Law, Articles 5, 6 and 11 | When may data be processed without consent? What does "minimum necessary" ask you to do? |
+| 3 | Pseudonymisation and its limits | Personal Data Destruction, Anonymization and Pseudonymisation Guideline | Why is a pseudonymised file still personal data? What would make it anonymous? |
+| 4 | Rights and deadlines | Personal Data Protection Law, Article 4; Implementing Regulation, Article 3 | Which rights does a data subject have? How long does a controller have to answer? |
+| 5 | Data classification levels | Data Classification Policy | What are the four levels, and what decides the level of a dataset? |
+| 6 | What may reach an external model | Generative AI Guidelines for Government | Which data may be entered into a generative AI tool? |
+| 7 | Sharing with another entity | Data Sharing Policy | What must a requester state, and what limits it afterwards? |
 
-Then check each answer against the text. All instruments are on SDAIA's regulations and policies
-page: <https://sdaia.gov.sa/en/SDAIA/about/Pages/RegulationsAndPolicies.aspx>.
-
-## Part 2 · Three short readings that are new (about 35 minutes)
+## Part 2 · Three short readings that go further (about 35 minutes)
 
 | # | Instrument | Read | Answer while you read |
 |---|---|---|---|
@@ -66,7 +66,7 @@ the course grade.
 
 <details><summary>Answers</summary>
 
-1. b: pseudonymised data stays personal data while a key exists (the pseudonymisation guideline; FN-106 Day 1, session 3).
+1. b: pseudonymised data stays personal data while a key exists (the pseudonymisation guideline, row 3 of Part 1).
 2. c: health data is on the law's list of sensitive data (Article 1).
 3. c: 30 days, which may be extended with notice (Implementing Regulation, Article 3).
 4. b: the content of the data is limited to what the purpose needs (Article 11).
@@ -81,4 +81,4 @@ the course grade.
 ## Before Day 1
 
 - Run `00_setup_check.ipynb`, in Colab or locally (see [`README.md`](README.md)).
-- Bring your two-sentence answers from Part 1. Day 1 opens with them.
+- Bring your two-sentence answers from Part 1. Day 1's recap asks for some of them.

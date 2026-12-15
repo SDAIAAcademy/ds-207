@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Practice in Analytical Work"
 code: "DS-207"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -66,12 +66,14 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - Measure how far the proxy and the target disagree, by group
 - Choose a better label or a correction, and state what it still misses
 
+Course map: Day 3 of 3, session 1 of 4
+
 #### [day3#target-and-proxy] A model learns the label it is given, not the decision you meant
 
-*Proxy targets*
+*What the label stands for*
 
 - **The target.** What the decision needs: the students who will struggle without support.
-- **The proxy label.** What is recorded and stands in for it. Arabic: اسم بالوكالة.
+- **What is recorded.** A proxy label is recorded and stands in for the target. Arabic: اسم بالوكالة.
 
 > **The question.** For whom does the proxy differ from the target?
 
@@ -93,7 +95,7 @@ Later, in DS-310: proxies for a late outcome when a question is framed, and guar
 - **Why it appeals.** Recorded for every student, early in the term, and cheap. Two in three struggling students used the centre.
 - **What it records.** Two or more visits to a centre that opens in working hours. It records access to support, not need for it.
 
-#### [day3#cross-the-labels] The proxy misses a third of the students who struggled
+#### [day3#cross-the-labels] How many struggling students does the proxy miss?
 
 *Measure it*
 
@@ -102,22 +104,24 @@ Later, in DS-310: proxies for a late outcome when a question is framed, and guar
 | Struggled | 1,456 | 735 |
 | Did not struggle | 305 | 15,504 |
 
-> **Read it.** 735 of 2,191 struggling students never reach the label.
+> **A third.** 735 of 2,191 struggling students never reach the label.
 
-#### [day3#who-is-missed] The misses fall on students who cannot come in working hours
+#### [day3#who-is-missed] Whom does the proxy miss?
 
 *By group*
 
 | Item | Value |
 | --- | --- |
-| Work 15 hours or more | 79% (75 to 83) |
-| Remote accommodation | 67% (54 to 79) |
-| Non-Saudi | 38% (32 to 45) |
 | Do not work | 23% (21 to 25) |
+| Non-Saudi | 38% (32 to 45) |
+| Remote accommodation | 67% (54 to 79) |
+| Work 15 hours or more | 79% (75 to 83) |
 
 Share of struggling students the proxy misses, with 95% intervals.
 
-#### [day3#two-lists] Overall the two lists look alike; for working students they do not
+> **The pattern.** The misses fall on students who cannot come in working hours.
+
+#### [day3#two-lists] Do the two models reach the same students?
 
 *What the model does with it*
 
@@ -189,9 +193,11 @@ Compare a label built from support-centre visits with the outcome it stands in f
 - Simulate several terms of retraining on the outcomes the system itself selected
 - Keep a share of decisions drawn by lot, and measure what it reveals
 
+Course map: Day 3 of 3, session 2 of 4
+
 #### [day3#loop-defined] A feedback loop: the system's choices become its next training data
 
-*Feedback loops*
+*Output becomes input*
 
 1. **The list** chooses whom an advisor sees
 2. **The record** need is noted for those students
@@ -199,13 +205,15 @@ Compare a label built from support-centre visits with the outcome it stands in f
 
 > **Arabic.** حلقة تغذية راجعة.
 
-#### [day3#selective-labels] Need is recorded only where the list sent an advisor
+#### [day3#selective-labels] The advisors' records of need
 
-*Selective labels*
+*What gets recorded*
 
 - A referred student: the advisor records "needed support" or not
 - A student not referred: nothing is recorded
 - In the training data, "nothing recorded" reads as "no need"
+
+> **The name.** Outcomes recorded only where a past decision looked: selective labels.
 
 #### [day3#what-records-say] The records say students without a midterm mark rarely need support
 
@@ -224,7 +232,7 @@ Compare a label built from support-centre visits with the outcome it stands in f
 - Need is recorded only for referred students
 - Next term, a group's contacts follow its share of confirmed needs
 
-#### [day3#loop-result] The loop locks in the first term's choice
+#### [day3#loop-result] Does retraining let the group catch up?
 
 *Result*
 
@@ -234,17 +242,17 @@ Compare a label built from support-centre visits with the outcome it stands in f
 | 2 | 49 | 2.4% | 128 |
 | 4 | 61 | 3.0% | 120 |
 
-> **Their share of all need:** 7.3%, in every term.
+> **The loop locks in the first choice.** Their share of all need: 7.3%, in every term.
 
-#### [day3#quiet-loop] Nothing in the records can show the loop
+#### [day3#quiet-loop] What a check of the records sees
 
-*Why nobody notices*
+*Validation*
 
 - Every record is accurate about the student it describes
 - Accuracy on recorded cases stays high every term
-- The missing need is in students nobody looked at
+- The missing need is in students nobody looked at: nothing in the records shows it
 
-#### [day3#help-hides-itself] Support that works makes its referrals look unnecessary
+#### [day3#help-hides-itself] A referred student who was helped
 
 *A second loop*
 
@@ -259,7 +267,7 @@ Compare a label built from support-centre visits with the outcome it stands in f
 - An advisor checks them exactly like listed students
 - Their need is an estimate the model did not choose
 
-#### [day3#lot-reveals] After one term, the lottery shows the records' 2.3% was never the need
+#### [day3#lot-reveals] The records say 2.3%: what need does the lottery find?
 
 *What it shows*
 
@@ -268,13 +276,15 @@ Compare a label built from support-centre visits with the outcome it stands in f
 | 2 | 12% | 6 to 24% | 97 |
 | 4 | 13% | 8 to 19% | 225 |
 
-#### [day3#lot-cost] The lottery costs about 47 students reached each term
+> **The records' 2.3% was never the need.**
+
+#### [day3#lot-cost] What does the lottery cost each term?
 
 *The price*
 
 - **12** in need, found by 100 draws
 - **59** the same 100 contacts on the list
-- **47** the price of seeing the loop
+- **47** fewer students reached: the price of seeing the loop
 
 #### [day3#check-loop] What breaks the loop?
 
@@ -312,20 +322,22 @@ Simulate three terms in which advisors record need only for referred students an
 - Tell a reviewer who rubber-stamps from a system that is simply right
 - Design a review that can disagree: a first look without the score, seeded cases and recorded reasons
 
-#### [day3#automation-bias] Automation bias: following the system when it is wrong
+Course map: Day 3 of 3, session 3 of 4
 
-*Automation bias*
+#### [day3#automation-bias] A reviewer can follow the system when it is wrong, in two ways
+
+*Trusting the system*
 
 - **Omission.** Missing a problem because the system did not flag it.
 - **Commission.** Acting on a wrong output, against other evidence.
 
-> **Arabic.** تحيُّز الأتمتة.
+> **The name.** This is automation bias. Arabic: تحيُّز الأتمتة.
 
 #### [day3#review-claim] "An advisor reviews every case" is a claim, so measure it
 
 *The plan's safeguard*
 
-- The impact assessment will rely on it
+- Session 4's assessment of the plan will rely on it
 - It decides whether a decision is made solely by automated processing
 - The unit ran the model for one term, and twelve advisors reviewed it
 
@@ -368,7 +380,7 @@ Simulate three terms in which advisors record need only for referred students an
 - A graduated student, a duplicate, a student on approved leave
 - Each should be removed; catching one takes reading the record
 
-#### [day3#seeded-results] Three advisors caught 3 of 24 seeded cases; A06 caught 7 of 8
+#### [day3#seeded-results] Who catches the seeded cases?
 
 *The check that separates them*
 
@@ -401,7 +413,7 @@ Simulate three terms in which advisors record need only for referred students an
 - A. Their agreement rates over a longer period
 - B. An override target of 5% for each advisor
 - C. Their catch rates on seeded cases, with time per case
-- D. The list's precision on the students they contacted
+- D. The share of the students they contacted who struggled
 
 #### [day3#lab-3-3] Is the review real?
 
@@ -428,9 +440,13 @@ Read a term of advisors' review records, measure agreement, overrides and time p
 - Write the assessment's elements for a planned analysis: purpose and basis, data and sources, necessity, impacts with severity and likelihood, and measures
 - Name the changes in scope or design that trigger a new assessment, and choose the capstone engagement
 
+Course map: Day 3 of 3, session 4 of 4
+
 #### [day3#when-required] Any one of four cases requires a written assessment
 
-*The impact assessment*
+*When it is required*
+
+> **The term.** Before processing starts, the controller writes down the harm the processing may do to people and how to reduce it. That document is a privacy impact assessment.
 
 |  | Implementing Regulation, Article 25(1) |
 | --- | --- |
@@ -439,7 +455,7 @@ Read a term of advisors' review records, measure agreement, overrides and time p
 | c | Large-scale, repetitive processing: new technology, automated decisions, monitoring, or people lacking capacity |
 | d | A product or service likely to cause serious harm to privacy |
 
-#### [day3#which-apply] Three of the four cases apply, each on its own
+#### [day3#which-apply] The four cases, applied to the referral model
 
 *The referral model*
 
@@ -447,6 +463,8 @@ Read a term of advisors' review records, measure agreement, overrides and time p
 - **b.** Five sources linked: registry, bridging system, cards, platform, disability office
 - **c.** 18,000 students every term, a new technology, an automated list
 - **d.** Decided by the assessment itself
+
+> **Three of the four apply**, each enough on its own.
 
 #### [day3#elements] Eight elements, from purpose to whether the measures fit
 
@@ -462,7 +480,9 @@ Read a term of advisors' review records, measure agreement, overrides and time p
 - **g** Measures
 - **h** Whether the measures are suitable
 
-#### [day3#necessity] Drop the disability fields from the inputs; keep them for the check
+> **Recap.** A processor handles personal data on the controller's behalf; here, the vendor.
+
+#### [day3#necessity] Where the disability fields go
 
 *Element e*
 
@@ -479,7 +499,7 @@ Read a term of advisors' review records, measure agreement, overrides and time p
 | Medium | low | medium | high |
 | Low | low | low | medium |
 
-> **Recall FN-106.** The same logic as the national AI risk scoring: rate before and after the controls.
+> **Rate twice.** Before the measures and after them.
 
 #### [day3#evidence-ratings] The day's measurements are the evidence for the ratings
 
@@ -492,7 +512,7 @@ Read a term of advisors' review records, measure agreement, overrides and time p
 | I3 "At risk" label follows a student | low, likely | 773 of 2,040 listed did not struggle |
 | I4 Contact on the model's word alone | medium, likely | 3 of 24 seeded cases caught |
 
-#### [day3#measures-residual] Each measure lowers likelihood; most severity remains
+#### [day3#measures-residual] The four measures and the levels they leave
 
 *Elements g and h*
 
@@ -502,6 +522,8 @@ Read a term of advisors' review records, measure agreement, overrides and time p
 | I2 | Worklists never show disability fields | high | medium |
 | I3 | Flag deleted at term end; "offered support" | medium | low |
 | I4 | First view before score; seeded cases | high | medium |
+
+> **Each measure lowers likelihood;** most severity remains.
 
 #### [day3#solely-automated] Where consent is the basis, these cases need it explicit
 

@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Practice in Analytical Work"
 code: "DS-207"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -43,13 +43,13 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - C. Recall the report and publish it again without the respondent
 - D. Keep the answers but mark them, so the analysis can be rerun
 
-#### [day2#approved-extract] The group fields were approved separately, and logged
+#### [day2#approved-extract] Today's extract and the group fields
 
 *Where today starts*
 
 - Yesterday's extract dropped the group fields: its purpose did not need them
 - Checks by group **do** need them
-- Disability status is health data: the data protection officer decided
+- Disability status is health data
 
 - **Log entry L002, approved by the data protection officer.** Gender, nationality group, disability status and remote accommodation are added for group checks, inside the unit, reported in aggregate.
 
@@ -63,11 +63,13 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - Apply a threshold rule with complementary suppression and log each suppressed cell
 - Choose between suppression, coarser categories and rounding by what the reader loses
 
-#### [day2#aggregates-disclose] An aggregate table can point at one student in three ways
+Course map: Day 2 of 3, session 1 of 4
+
+#### [day2#aggregates-disclose] How can a table of counts point at one student?
 
 *The idea of this session*
 
-- **A small cell.** A count of 1 in "Computing, non-Saudi, registered disability" is a person, to anyone who knows that college.
+- **A small cell.** A count so low it is a person: 1 in "Computing, non-Saudi, registered disability".
 - **A total.** Hide the 1 and print the row total: the reader subtracts and has it back.
 - **All or none.** "All 14 students of a programme were referred": no small cell, and each student's status is known.
 
@@ -83,7 +85,7 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 #### [day2#draft-table] The draft: students with a registered disability, by college and nationality group
 
-*From the lab's run*
+*A draft table*
 
 | College | Saudi | non-Saudi | Total |
 | --- | --- | --- | --- |
@@ -98,7 +100,7 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 > **One student.** The 1 is a health fact about a nameable person.
 
-#### [day2#subtraction-attack] Suppress the small cells, keep the totals, and all five come back
+#### [day2#subtraction-attack] Hide the small cells and keep the totals: is the table safe?
 
 *Attack one*
 
@@ -111,22 +113,24 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 | Health Sciences | 51 | c | 54 |
 | Science | 50 | c | 54 |
 
+Hiding a cell's count is suppression; "c" marks it.
+
 ```python
 55 - 54   # Computing, non-Saudi: 1
 54 - 51   # Health Sciences: 3
 ```
 
-> **What changed.** How the table looks. Not what it reveals.
+> **All five come back.** Suppression changed how the table looks, not what it reveals.
 
-#### [day2#complementary] Complementary suppression protects the cell and can eat the table
+#### [day2#complementary] How do you stop the subtraction, and what does it cost?
 
 *The repair, and its price*
 
-- Hide a **second** cell in each row and column with one hidden cell
+- Hide a **second** cell in each row and column with one hidden cell: complementary suppression
 - Repeat until no subtraction is left
 - In the draft: **10 of 12 cells** end up hidden, counts of 50 to 92 among them
 
-- **Redesign beats repair.** Two one-way tables: by college (54 to 100) and by nationality group (393 and 36). No cell under 10, nothing hidden.
+- **Redesign beats repair.** Two one-way tables, by college and by nationality group: no cell under 10, nothing hidden.
 
 #### [day2#other-methods] Suppression is one of four tools
 
@@ -138,8 +142,6 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 | Suppress | Hide small cells and complements | Cells, sometimes most |
 | Round or band | Base of 5; "fewer than 10" | Exactness of every cell |
 | Perturb | Small random changes | Trust in each number |
-
-> **Later, in DS-309.** Differencing attacks, noise with a guarantee and measured re-identification risk.
 
 #### [day2#suppression-log] Every suppressed cell has a line in the log
 
@@ -189,6 +191,8 @@ Apply a threshold rule, recover a suppressed cell from the totals, and repair th
 - Distinguish a recording problem, a coverage problem, a label problem and a use problem
 - Measure one entry point with data instead of arguing about it
 
+Course map: Day 2 of 3, session 2 of 4
+
 #### [day2#bias-is-systematic] Bias is a systematic error that falls on some groups more than others
 
 *A working definition*
@@ -206,13 +210,13 @@ Apply a threshold rule, recover a suppressed cell from the totals, and repair th
 - **1 · Recording.** A card read at the door
 - **2 · Marks.** Midterm marks in the registry
 - **3 · Thresholds.** 75% and 2.5, set in 2023
-- **4 · Outcome label.** "Struggled": a term average below 2.5
+- **4 · Outcome.** "Struggled": a term average below 2.5
 - **5 · Use.** An advisor contacts the student
 - **6 · Reporting.** One rate for the whole university
 
 > **At each stage, ask:** for whom could this step go wrong more often?
 
-#### [day2#recording-gap] The card record is 17 points too low for students who attend remotely
+#### [day2#recording-gap] Is the card record right for students who attend remotely?
 
 *Entry point 1, measured*
 
@@ -225,7 +229,7 @@ Apply a threshold rule, recover a suppressed cell from the totals, and repair th
 - Of 300 remote students, **191** are under the 75% limit on the card record
 - On the roll call, **14** are
 
-#### [day2#coverage-gap] Over a third of non-Saudi students have no midterm mark in the registry
+#### [day2#coverage-gap] Who has no midterm mark in the registry?
 
 *Entry point 2, measured*
 
@@ -240,12 +244,17 @@ Apply a threshold rule, recover a suppressed cell from the totals, and repair th
 
 > **Where you see it is not where it comes from.** The effect appears under nationality; the cause is the admission route.
 
-#### [day2#thresholds-and-labels] Thresholds carry their history, and labels carry a definition
+#### [day2#thresholds-and-labels] Thresholds from 2023: 75% and 2.5
 
-*Entry points 3 and 4*
+*Entry point 3*
 
-- **Thresholds from 2023.** Tuned on two colleges; Health Sciences has twice their share of struggling students. Historical bias.
-- **"Struggled" is a choice.** A term average below 2.5. A student who withdraws early keeps a good average and counts as "ok".
+- **Tuned on two colleges.** Health Sciences has twice their share of struggling students. Thresholds carry their history.
+
+#### [day2#outcome-definition] Who counts as "struggled" is a choice
+
+*Entry point 4*
+
+- **A term average below 2.5.** A student who withdraws early keeps a good average and counts as "ok".
 
 > **What goes wrong.** Treating the outcome column as the truth. It is one more measurement.
 
@@ -255,8 +264,6 @@ Apply a threshold rule, recover a suppressed cell from the totals, and repair th
 
 - **5 · Use.** Who answers an advisor's call, and who can come in working hours, changes the next data.
 - **6 · Reporting.** One rate for the whole university hides a rule that fails a small group.
-
-> **Day 3.** When a system's own choices become its next data: feedback loops.
 
 #### [day2#measure-not-argue] An entry point is a hypothesis until someone measures it
 
@@ -303,11 +310,15 @@ Mark four points where bias can enter the referral data, and measure two of them
 - Compute label rates and missing-value rates by group, and the rows each cleaning step drops by group
 - Find a selective row drop and choose a repair that keeps the group
 
-#### [day2#model-learns-data] A model learns the data it is given, so check the data by group first
+Course map: Day 2 of 3, session 3 of 4
+
+#### [day2#model-learns-data] A model learns the data it is given: check it by group first
 
 *The idea of this session*
 
 **Population** 18,000 students → **Cleaning** three steps → **Training table** 16,648 rows → **Model** next month
+
+> **Recap.** A label is the recorded outcome a model learns to predict; here, whether a student struggled.
 
 > **Four questions per group.** Who is in it? Who has the label? Who has values missing? Whom did each step drop?
 
@@ -322,29 +333,31 @@ Mark four points where bias can enter the referral data, and measure two of them
 | Missing rate | empty values ÷ rows, per column | high in one group |
 | Drop rate | rows a step removes ÷ rows before it | falls on one group |
 
-#### [day2#seven-percent] The vendor reports 7.5% of rows dropped; for some groups it is a third or more
+#### [day2#seven-percent] The vendor reports 7.5% of rows dropped: is it 7.5% for every group?
 
-*From the lab's run*
+*Drops by group*
 
 | Item | Value |
 | --- | --- |
-| Bridging-year entrants | 57.7% |
-| Non-Saudi students | 36.4% |
-| Remote accommodation | 32.0% |
-| Registered disability | 20.3% |
 | All students | 7.5% |
+| Registered disability | 20.3% |
+| Remote accommodation | 32.0% |
+| Non-Saudi students | 36.4% |
+| Bridging-year entrants | 57.7% |
 
-#### [day2#share-ratios] The model would see bridging-year entrants at less than half their weight
+#### [day2#share-ratios] Does the training table give each group its true weight?
 
 *Who is in it*
 
 | Group | Population share | Training share | Ratio |
 | --- | --- | --- | --- |
-| Bridging-year entrants | 12.0% | 5.5% | 0.46 |
+| Bridging-year entrants | 12.0% | 5.5% | **0.46** |
 | Non-Saudi students | 10.8% | 7.4% | 0.69 |
 | Remote accommodation | 1.7% | 1.2% | 0.74 |
 | Registered disability | 2.4% | 2.1% | 0.86 |
 | Women | 45.7% | 45.7% | 1.00 |
+
+Bridging-year entrants carry less than half their weight.
 
 #### [day2#label-rates] Label rates differ by group, and the dropped rows struggled more often
 
@@ -361,7 +374,7 @@ Mark four points where bias can enter the referral data, and measure two of them
 - A rate that **falls when rows are dropped** is a defect of the cleaning
 - The model loses the students it most needs
 
-#### [day2#drops-by-step] Run the steps one at a time: two of three fall on one group
+#### [day2#drops-by-step] Run the steps one at a time: which of the three fall on one group?
 
 *Whom each step drops*
 
@@ -373,7 +386,7 @@ Mark four points where bias can enter the referral data, and measure two of them
 
 > **Read it.** Share of the rows left before each step that the step removes.
 
-#### [day2#outlier-is-a-group] The outlier rule removed the students whose record is wrong
+#### [day2#outlier-is-a-group] The vendor's outlier rule
 
 *A neutral-looking rule*
 
@@ -383,7 +396,7 @@ Mark four points where bias can enter the referral data, and measure two of them
 
 - **Selective row drop.** A step that removes one group far more than others. A defective record looks like an outlier.
 
-#### [day2#flag-not-drop] Keep the group: flag the problem instead of dropping the row
+#### [day2#flag-not-drop] What replaces the two drop steps
 
 *Repair*
 
@@ -402,7 +415,7 @@ Mark four points where bias can enter the referral data, and measure two of them
 - Per cleaning step: drop rate by group
 - A flag rule set in advance, for example a ratio under 0.8
 
-> **0.8 is a convention**, not a legal test. The profile feeds Day 3's impact assessment.
+> **0.8 is a convention**, not a legal test. The profile is evidence for Day 3's assessment.
 
 #### [day2#check-profile] What should the analyst do first?
 
@@ -440,18 +453,20 @@ Profile the planned training table by group, run the cleaning steps one at a tim
 - Design the check that separates two candidate causes
 - Say what the check leaves open and who decides the rest
 
+Course map: Day 2 of 3, session 4 of 4
+
 #### [day2#gap-is-not-cause] A gap is an observation; a bias type is an explanation
 
 *The idea of this session*
 
-1. **1 · Observe** a gap with its interval
+1. **1 · Observe** a gap, and how sure it is
 2. **2 · Name two candidates** that would need different fixes
 3. **3 · Design a check** on which they disagree
 4. **4 · Run it** and say what stays open
 
 > **What goes wrong.** Stopping at the first name that fits.
 
-#### [day2#monitoring-gaps] Last term's report found two clear gaps in the rule's errors
+#### [day2#monitoring-gaps] Last term's report: the rule's errors in three groups
 
 *The unit's monitoring report*
 
@@ -461,16 +476,20 @@ Profile the planned training table by group, run the cleaning steps one at a tim
 | B · non-Saudi | Missed | not referred ÷ struggled | +18.9 points (12.0 to 25.4) |
 | First generation | Missed | not referred ÷ struggled | +1.1 points (−3.3 to 5.6) |
 
-#### [day2#the-guide] The AI Bias Reference Guide defines each type and its mitigation
+Two gaps are clear, A and B; the third interval includes zero.
+
+> **Recap.** A 95% confidence interval is the range of values the data leave plausible for a rate; small groups give wide ones.
+
+#### [day2#the-guide] The AI Bias Reference Guide names and defines each type
 
 *The national reference*
 
-| Type | In one line (our wording) |
+| What goes wrong (our wording) | The guide's name |
 | --- | --- |
-| Measurement bias | Recorded values are systematically too high or too low |
-| Coverage bias | Part of the population is under-represented |
-| Aggregation bias | Groups that differ are combined; the result fits the largest |
-| Historical bias | Past conditions no longer fit the present |
+| Recorded values are systematically too high or too low | Measurement bias |
+| Part of the population is under-represented | Coverage bias |
+| Groups that differ are combined; the result fits the largest | Aggregation bias |
+| Past conditions no longer fit the present | Historical bias |
 
 #### [day2#gap-a-candidates] Is the record wrong, or does one limit not fit?
 
@@ -481,7 +500,7 @@ Profile the planned training table by group, run the cleaning steps one at a tim
 
 > **The check.** Split the false-referral rate by remote accommodation.
 
-#### [day2#gap-a-result] The gap is confined to students whose attendance is under-recorded
+#### [day2#gap-a-result] Split by remote accommodation: where is the gap?
 
 *Gap A · the check's result*
 
@@ -491,11 +510,11 @@ Profile the planned training table by group, run the cleaning steps one at a tim
 | Registered, no remote accommodation | 3.6% |
 | No registered disability | 4.6% |
 
-- False-referral rates, Lab 2.4
+- False-referral rates
 - Intervals: 52.5 to 65.9; 1.7 to 7.7; 4.2 to 4.9
-- **Measurement bias.** Fix the feed of remote attendance
+- **Measurement bias:** confined to under-recorded students. Fix the remote attendance feed
 
-#### [day2#gap-b-result] Compare like with like and the gap moves to where the marks are missing
+#### [day2#gap-b-result] Compare students with a mark and without one: where does the gap go?
 
 *Gap B · missed students, non-Saudi*
 
@@ -508,7 +527,7 @@ Profile the planned training table by group, run the cleaning steps one at a tim
 - With a mark, similar rates; without one, three in four missed
 - **Coverage bias.** Bring the bridging marks into the registry
 
-#### [day2#name-decides-fix] A wrong name produces a harmful fix
+#### [day2#name-decides-fix] Where each conclusion would have led
 
 *Why the name matters*
 
@@ -552,11 +571,11 @@ Match two observed gaps to bias types in the national guide and run the check th
 - **Profile the data first.** Shares, labels, missing values and drops by group, before anyone trains.
 - **Two candidates and a check.** A gap is not a cause. The name decides the fix, so earn the name.
 
-#### [day2#next] Day 3: bias in use and the impact assessment
+#### [day2#next] Day 3: bias in use
 
 *Tomorrow*
 
-Today checked the data. Tomorrow checks how the system is used, and writes one assessment.
+Today checked the data; tomorrow, how the system is used.
 
 - What the label really measures, and for whom it differs
-- Feedback loops and human review of a system's output
+- What a system's own choices do to its next data, and whether its human review is real

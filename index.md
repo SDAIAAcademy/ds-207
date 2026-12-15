@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Practice in Analytical Work"
 code: "DS-207"
-version: "2027.2.0"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-207/index.html"
@@ -191,4 +191,4 @@ A responsible-practice pack for one of three synthetic engagements (minimised ex
 
 SDAIA Academy · Data Science Track · Responsible Data Practice in Analytical Work
 
-Course version 2027.2.0 · engine 1.0.5 · built 2026-12-15 · commit 7ce8abb
+Course version 2027.3.0 · engine 1.1.0 · built 2026-12-15 · commit f150d79

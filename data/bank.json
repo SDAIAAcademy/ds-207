@@ -6,7 +6,7 @@
     "code": "DS-207",
     "title": "Responsible Data Practice in Analytical Work",
     "lang": "en",
-    "version": "2027.2.0"
+    "version": "2027.3.0"
   },
   "questions": [
     {
@@ -107,7 +107,7 @@
         "The pseudonymised extract, since it holds no names",
         "The notebook, once its outputs are hidden on screen",
         "The bridging office's copy, since it is not on the unit's drive",
-        "The released referral-rate table, checked for small cells"
+        "The released referral-rate table, checked so it singles out nobody"
       ],
       "correct": [
         3
@@ -375,7 +375,7 @@
         "Their agreement rates over a longer period",
         "An override target of 5% for each advisor",
         "Their catch rates on seeded cases, with time per case",
-        "The list's precision on the students they contacted"
+        "The share of the students they contacted who struggled"
       ],
       "correct": [
         2
@@ -385,7 +385,7 @@
         "Both agree with every case, so their agreement rates cannot separate them",
         "An override target makes advisors override to meet it, whether or not the case is wrong",
         "",
-        "The list's precision on struggling students is the same for both and says nothing about either review"
+        "The share of contacted students who struggled is the same for both and says nothing about either review"
       ],
       "lo": [
         "LO5"
