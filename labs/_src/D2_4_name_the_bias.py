@@ -7,13 +7,13 @@
 #
 # Day 2 · Session 4 (Naming the bias) · 25 min.
 #
-# The unit's monitoring report found two clear gaps in Awn's errors last term. A gap is an
+# The unit's monitoring report found two clear gaps in the referral rule's errors last term. A gap is an
 # observation; a bias type is an explanation, and one gap usually has more than one candidate.
 # For each gap you pick two bias types from SDAIA's AI Bias Reference Guide, design the check
 # whose result would differ between them, run it, and record what you conclude and what stays
 # open.
 #
-# **Reference state.** `data/awn_monitoring_gaps.json` (the gaps of the unit's monitoring report),
+# **Reference state.** `data/referral_monitoring_gaps.json` (the gaps of the unit's monitoring report),
 # `data/bias_types.json`, `data/analysis_extract.csv` and `data/roll_call_audit.csv`. Nothing from
 # another lab.
 #
@@ -36,19 +36,19 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ds-207"], check=True)
     os.chdir("/content/ds-207/labs")
 else:
-    while not Path("qimam.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import qimam as U
+import university as U
 import json
 
 BIAS_TYPES = U.json("bias_types.json")
 NAMES = [b["type"] for b in BIAS_TYPES]
 extract = U.load("analysis_extract.csv")
 extract["attendance_rate"] = extract["attendance_rate"].astype(float)
-extract["referred"] = extract["awn_referred"] == "yes"
+extract["referred"] = extract["rule_referred"] == "yes"
 extract["struggled"] = extract["term_outcome"] == "struggled"
 audit = U.load("roll_call_audit.csv")
 
@@ -56,7 +56,7 @@ audit = U.load("roll_call_audit.csv")
 # ## 1 · The two gaps (3')
 
 # %%
-supplied = U.json("awn_monitoring_gaps.json")
+supplied = U.json("referral_monitoring_gaps.json")
 GAPS = {"A": next(g for g in supplied if g["group"] == "disability_status"),
         "B": next(g for g in supplied if g["group"] == "nationality_group")}
 for key, g in GAPS.items():
@@ -238,8 +238,8 @@ U.table([{"gap": k, **v} for k, v in concl.items()])
 # ## Check yourself
 #
 # 1. Nationality showed Gap B, yet the cause is the admission route. Why does that matter for the fix?
-# 2. Both checks used fields the Awn evaluation itself did not need. What made that lawful?
-# 3. After both fixes, will Awn be fair?
+# 2. Both checks used fields the evaluation of the referral rule itself did not need. What made that lawful?
+# 3. After both fixes, will the referral rule be fair?
 #
 # <details><summary>Answers</summary>
 #

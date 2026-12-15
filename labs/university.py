@@ -1,6 +1,6 @@
-"""Shared helpers for the DS-207 labs (Al-Qimam University, synthetic data).
+"""Shared helpers for the DS-207 labs (a public university's Student Success Unit, synthetic data).
 
-    import qimam as U
+    import university as U
 
 U.DATA            the data folder (labs/data)
 U.QUICK           True when DS207_QUICK=1: smaller runs where a lab resamples

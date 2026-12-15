@@ -1,6 +1,6 @@
 # Career Centre: the internship shortlist rule
 
-**Unit.** Career Centre, Al-Qimam University (fictional). 4,000 synthetic records in `records.csv`.
+**Unit.** Career Centre of a public university (fictional, the case organisation). 4,000 synthetic records in `records.csv`.
 
 **The rule.** A student is shortlisted for an internship interview when the grade average is at least 3.9 or the student attended at least three career workshops. The flag is the column `shortlisted`; the outcome the rule is meant
 to find is the column `ready_for_internship`, taken from a one-off review of every record at the end of

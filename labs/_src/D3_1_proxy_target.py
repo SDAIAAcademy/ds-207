@@ -36,12 +36,12 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ds-207"], check=True)
     os.chdir("/content/ds-207/labs")
 else:
-    while not Path("qimam.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import qimam as U
+import university as U
 
 df = U.load("d3_label_candidates.csv")
 df["struggled"] = df["struggled"] == "yes"
@@ -49,7 +49,7 @@ df["proxy"] = df["used_support"] == "yes"
 for c in ["score_outcome", "score_visits"]:
     df[c] = df[c].astype(float)
 df["centre_visits"] = df["centre_visits"].astype(int)
-LIST_SIZE = 2040  # the advisors' capacity: the same number of contacts as Awn made
+LIST_SIZE = 2040  # the advisors' capacity: the same number of contacts as the referral rule made
 print(len(df), "students ·", int(df["struggled"].sum()), "struggled ·", int(df["proxy"].sum()), "used the support centre")
 
 # %% [markdown]

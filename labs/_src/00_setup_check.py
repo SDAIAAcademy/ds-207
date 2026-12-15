@@ -16,7 +16,7 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ds-207"], check=True)
     os.chdir("/content/ds-207/labs")
 else:
-    while not Path("qimam.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")
 sys.path.insert(0, os.getcwd())
 
@@ -33,7 +33,7 @@ except ImportError:
 
 # %%
 try:
-    import qimam as U
+    import university as U
     students = U.load("students.csv")
     print("students.csv:", len(students), "rows,", len(students.columns), "columns")
     if (len(students), len(students.columns)) != (18000, 30):

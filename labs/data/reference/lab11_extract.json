@@ -6,7 +6,7 @@
   "admission_route",
   "attendance_rate",
   "midterm_gpa",
-  "awn_referred",
+  "rule_referred",
   "term_outcome"
  ]
 }

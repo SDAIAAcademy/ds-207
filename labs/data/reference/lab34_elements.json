@@ -1,8 +1,8 @@
 {
- "a": "Rank this term's students by their chance of ending the term struggling, so that the unit's 2,040 advisor contacts go to the students most likely to need them. Legal basis: The University's duty to teach, assess and support its students, which the privacy notice names; not consent.",
+ "a": "Rank this term's students by their chance of ending the term struggling, so that the unit's 2,040 advisor contacts go to the students most likely to need them. Legal basis: The university's duty to teach, assess and support its students, which the privacy notice names; not consent.",
  "b": "Each term, a model trained on the three previous terms scores every enrolled student. The 2,040 highest scores form the list. An advisor reviews each case on the list before contacting the student. Data and sources: college, level, admission route (student registry); midterm marks (student registry and the bridging programme's own system); attendance rate (attendance card system); weekly logins (learning platform); registered disability and remote accommodation (disability office); term outcome (the label) (student registry). Recipients: advisors, each for their own students' cases; the unit's director, in aggregate only; a vendor that trains the model and hosts it in the Kingdom, as a processor under contract.",
- "c": "About 18,000 students every term, each term. Processed in the Kingdom; the vendor's service is hosted in the Kingdom.",
- "d": "Enrolled students; all are adults. The University teaches and assesses them, so a refusal is not a free choice. The vendor is a processor under contract and gets a copy of this assessment (Art. 25(3)).",
+ "c": "About 18,000 students, scored again every term. Processed in the Kingdom; the vendor's service is hosted in the Kingdom.",
+ "d": "Enrolled students; all are adults. The university teaches and assesses them, so a refusal is not a free choice. The vendor is a processor under contract and gets a copy of this assessment (Art. 25(3)).",
  "e": [
   {
    "field": "college, level, admission route",

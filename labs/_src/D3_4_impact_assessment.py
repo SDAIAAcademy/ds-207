@@ -37,12 +37,12 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ds-207"], check=True)
     os.chdir("/content/ds-207/labs")
 else:
-    while not Path("qimam.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import qimam as U
+import university as U
 
 plan = U.json("d3_planned_model.json")
 GRID = U.json("d3_impact_grid.json")["level"]
@@ -116,7 +116,7 @@ def elements(plan: dict) -> dict:
         "b": plan["processing"] + " Data and sources: " + "; ".join(f"{d['field']} ({d['source']})" for d in plan["data"])
              + ". Recipients: " + "; ".join(plan["recipients"]) + ".",
         "c": f"{plan['scale']} {plan['geography']}",
-        "d": f"{plan['data_subjects']} The University teaches and assesses them, so a refusal is not a free choice. The vendor is a processor under contract and gets a copy of this assessment (Art. 25(3)).",
+        "d": f"{plan['data_subjects']} The university teaches and assesses them, so a refusal is not a free choice. The vendor is a processor under contract and gets a copy of this assessment (Art. 25(3)).",
         "e": [
             {"field": "college, level, admission route", "verdict": "keep", "why": "needed to rank within the unit's capacity"},
             {"field": "midterm marks", "verdict": "keep", "why": "the strongest early signal of the outcome"},
@@ -245,7 +245,7 @@ fills = {
     "## a. Purpose and legal basis": "## a. Purpose and legal basis\n" + el["a"],
     "## b. Nature of the processing, types and sources of the data, recipients": "## b. Nature of the processing, types and sources of the data, recipients\n" + el["b"],
     "## c. Scope: the data and the geographical scope": "## c. Scope: the data and the geographical scope\n" + el["c"],
-    "## d. Context: the relationship between the students, the University and its processors": "## d. Context: the relationship between the students, the University and its processors\n" + el["d"],
+    "## d. Context: the relationship between the students, the university and its processors": "## d. Context: the relationship between the students, the university and its processors\n" + el["d"],
     "## e. Necessity and proportionality: the minimum data the purpose needs": "## e. Necessity and proportionality: the minimum data the purpose needs\n" + "\n".join(f"- {r['field']}: {r['verdict']} ({r['why']})" for r in el["e"]),
     "|---|---|---|---|---|---|": "|---|---|---|---|---|---|\n" + rows_f,
     "## g. Measures to prevent or reduce each impact": "## g. Measures to prevent or reduce each impact\n" + "\n".join(f"- {m['id']} ({m['for']}): {m['measure']}" for m in plan["candidate_measures"]),

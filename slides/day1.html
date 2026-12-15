@@ -9,14 +9,14 @@
   <h2>One unit, one rule, one analyst and every copy the work leaves</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>Al-Qimam University</b>: a fictional public university, six colleges, 18,000 students</li>
-      <li><b>The Student Success Unit</b> runs <b>Awn</b>, a rule that refers students to academic support</li>
+      <li><b>A public university</b> (the case organisation): fictional, six colleges, 18,000 students</li>
+      <li><b>The Student Success Unit</b> runs <b>a referral rule</b> that refers students to academic support</li>
       <li><b>You are the unit's analyst</b></li>
       <li>Every record is synthetic, made with a fixed seed</li>
     </ul>
     <table class="t small">
       <tr><th>Role</th><th>Part in the case</th></tr>
-      <tr><td>Director of the unit</td><td>Decides whether to extend Awn</td></tr>
+      <tr><td>Director of the unit</td><td>Decides whether to extend the referral rule</td></tr>
       <tr><td>Registrar</td><td>Data owner of the student records</td></tr>
       <tr><td>Data protection officer</td><td>Decides on new purposes; holds the keys</td></tr>
       <tr><td>Advising office</td><td>Contacts referred students</td></tr>
@@ -26,9 +26,9 @@
   <aside class="notes"><p>Introduce the roles now; they return in every lab and in the impact assessment of Day 3. The university is public on purpose: the national data policies apply to it directly. The data protection officer's office holding the keys matters in session 2.</p></aside>
 </section>
 
-<section class="slide" id="awn-rule" data-lo="LO1">
+<section class="slide" id="referral-rule" data-lo="LO1">
   <div class="kicker">The rule under study</div>
-  <h2>Awn refers a student on two signals</h2>
+  <h2>The referral rule refers a student on two signals</h2>
   <div class="flow">
     <div class="step c-teal"><b>Attendance</b>recorded rate below 75%</div>
     <div class="arrow">→</div>
@@ -38,7 +38,7 @@
   </div>
   <div class="cols cols-3 mt">
     <div class="stat center"><div class="big">18,000</div><div class="lbl">students this term</div></div>
-    <div class="stat center"><div class="big">2,040</div><div class="lbl">referred by Awn</div></div>
+    <div class="stat center"><div class="big">2,040</div><div class="lbl">referred by the rule</div></div>
     <div class="stat center"><div class="big">2,191</div><div class="lbl">ended the term struggling</div></div>
   </div>
   <aside class="notes"><p>"Struggling" is a term grade average below 2.5. The two counts are close and the two groups are not the same students: that gap is Day 2. Today the question is what the unit owes the students whose rows it holds, from the first cut to the last copy. Numbers are from the course data, <code>labs/data/students.csv</code>.</p></aside>
@@ -75,7 +75,7 @@
   <h2>A purpose is precise enough when it can reject a column</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>Too loose to decide anything</h4><p class="small mb0">"Understand student success." Every one of the 30 columns might help.</p></div>
-    <div class="card c-teal"><h4>Precise enough to cut with</h4><p class="small mb0">"Evaluate whether Awn's term 1 referrals reached the students who ended it struggling, by college and level, to decide on extending it."</p></div>
+    <div class="card c-teal"><h4>Precise enough to cut with</h4><p class="small mb0">"Evaluate whether the referral rule's term 1 referrals reached the students who ended it struggling, by college and level, to decide on extending it."</p></div>
   </div>
   <ul class="bullets mt">
     <li>It names the <b>decision</b>, the <b>population</b>, the <b>measure</b> and the <b>breakdown</b></li>
@@ -97,7 +97,7 @@
 
 <section class="slide" id="thirty-to-eight" data-lo="LO1">
   <div class="kicker">From the lab's run</div>
-  <h2>The Awn evaluation needs 8 of the registry's 30 columns</h2>
+  <h2>Evaluating the rule needs 8 of the registry's 30 columns</h2>
   <div class="cols cols-2 mid">
     <div class="bars">
       <div class="row"><span>Dropped</span><div class="bar c-coral" style="--w:100%"></div><span class="val">22</span></div>
@@ -139,7 +139,7 @@
     </ul>
     <div class="card c-cyan"><h4>The General Rules for Secondary Use of Data</h4><p class="small mb0">For requests between entities: a legitimate purpose that is not profit-seeking, the minimum data, and the source entity's approval.</p></div>
   </div>
-  <aside class="notes"><p>Inside the University the same idea holds without the Rules: a dean who wants referred students' counselling visits for a talk is asking for a new purpose, and none of the listed cases fits. The stretch of Lab 1.1 applies the Rules to a government partner's study. A rejection under the Rules must give its reasons.</p><p>Sources: Personal Data Protection Law, Article 10; General Rules for Secondary Use of Data.</p></aside>
+  <aside class="notes"><p>Inside the university the same idea holds without the Rules: a dean who wants referred students' counselling visits for a talk is asking for a new purpose, and none of the listed cases fits. The stretch of Lab 1.1 applies the Rules to a government partner's study. A rejection under the Rules must give its reasons.</p><p>Sources: Personal Data Protection Law, Article 10; General Rules for Secondary Use of Data.</p></aside>
 </section>
 
 <section class="slide" id="minimisation-log" data-lo="LO1">
@@ -279,7 +279,7 @@
   <div class="cols cols-2">
     <div class="stat center"><div class="big">1.96 → 3.40</div><div class="lbl">midterm mark, corrected</div></div>
     <ul class="bullets">
-      <li>With the right mark and 80% attendance, Awn would not have referred this student</li>
+      <li>With the right mark and 80% attendance, the rule would not have referred this student</li>
       <li>The referral happened; its record stays true</li>
       <li>The evaluation now counts one referral caused by a recording error</li>
     </ul>
@@ -401,7 +401,7 @@
   <div class="kicker">A design lesson</div>
   <h2>Ask for consent only where consent is the basis</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Consent you do not need</h4><p class="small mb0">If the registry data were also put "on consent", a withdrawal would seem to reach Awn itself.</p></div>
+    <div class="card c-coral"><h4>Consent you do not need</h4><p class="small mb0">If the registry data were also put "on consent", a withdrawal would seem to reach the referral rule itself.</p></div>
     <div class="card c-teal"><h4>Consent that fits</h4><p class="small mb0">An optional survey the student may refuse with no effect on their studies.</p></div>
   </div>
   <aside class="notes"><p>This is practice, not a clause: a consent box on data that rests on another basis creates a promise the unit cannot keep. Ask the room for one form in their organisation that asks consent for something it does anyway.</p></aside>

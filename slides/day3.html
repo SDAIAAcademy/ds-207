@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 2 measured bias in Awn's data. Today the unit plans to replace Awn with a model trained on past terms, and three things can go wrong in use: the label, the loop and the review. Session 4 turns the day's measurements into the impact assessment the regulation requires. No new statistics: rates with intervals from Day 2 carry the day.</p></aside>
+  <aside class="notes"><p>Day 2 measured bias in the referral rule's data. Today the Student Success Unit of the case organisation, a public university, plans to replace the rule with a model trained on past terms, and three things can go wrong in use: the label, the loop and the review. Session 4 turns the day's measurements into the impact assessment the regulation requires. No new statistics: rates with intervals from Day 2 carry the day.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -22,7 +22,7 @@
 
 <section class="slide" id="the-plan" data-lo="LO5 LO6">
   <div class="kicker">Today's case</div>
-  <h2>The unit plans to replace Awn with a model trained on past terms</h2>
+  <h2>The unit plans to replace its referral rule with a model trained on past terms</h2>
   <div class="flow">
     <div class="step c-teal"><b>Train</b>on three past terms</div>
     <div class="arrow">→</div>
@@ -37,7 +37,7 @@
     <div class="card c-cyan"><h4>Session 2</h4><p class="small mb0">What does the system feed back to itself?</p></div>
     <div class="card c-coral"><h4>Session 3</h4><p class="small mb0">Is the human review real?</p></div>
   </div>
-  <aside class="notes"><p>The plan is in <code>labs/data/d3_planned_model.json</code>. Each of the first three sessions checks one link of this chain; Session 4 writes what they found into the impact assessment. The 2,040 is the advisors' capacity: the same number of contacts as Awn made.</p></aside>
+  <aside class="notes"><p>The plan is in <code>labs/data/d3_planned_model.json</code>. Each of the first three sessions checks one link of this chain; Session 4 writes what they found into the impact assessment. The 2,040 is the advisors' capacity: the same number of contacts as the referral rule made.</p></aside>
 </section>
 
 <!-- Session 1 -->
@@ -204,7 +204,7 @@
     <tr><td>Mark recorded</td><td class="num">16,756</td><td class="num">1,996</td><td class="num">7.0%</td><td class="num">12.1%</td></tr>
     <tr><td>No midterm mark</td><td class="num">1,244</td><td class="num">44</td><td class="num"><span class="hl">2.3%</span></td><td class="num">12.9%</td></tr>
   </table>
-  <aside class="notes"><p>Recorded need is confirmed needs divided by all students in the group. Every record is correct about the student it describes. The records are silent about everyone Awn did not refer, and Awn rarely referred students without a mark: half of its rule cannot fire for them.</p></aside>
+  <aside class="notes"><p>Recorded need is confirmed needs divided by all students in the group. Every record is correct about the student it describes. The records are silent about everyone the rule did not refer, and the rule rarely referred students without a mark: one of its two conditions cannot fire for them.</p></aside>
 </section>
 
 <section class="slide" id="the-loop-rule" data-lo="LO5">
@@ -460,7 +460,7 @@
       <li><b>a</b> Purpose and legal basis</li>
       <li><b>b</b> Nature, data types, sources, recipients</li>
       <li><b>c</b> Scope, including geography</li>
-      <li><b>d</b> Context: students, University, processors</li>
+      <li><b>d</b> Context: students, university, processors</li>
     </ul>
     <ul class="bullets">
       <li><b>e</b> Necessity and proportionality</li>
@@ -469,7 +469,7 @@
       <li><b>h</b> Whether the measures are suitable</li>
     </ul>
   </div>
-  <aside class="notes"><p>Article 25(2) lists these as the minimum. The template in <code>labs/data/d3_pia_template.md</code> follows the same order and adds the residual table and the list of changes. Element d matters here: students cannot freely refuse the University that grades them.</p></aside>
+  <aside class="notes"><p>Article 25(2) lists these as the minimum. The template in <code>labs/data/d3_pia_template.md</code> follows the same order and adds the residual table and the list of changes. Element d matters here: students cannot freely refuse the university that grades them.</p></aside>
 </section>
 
 <section class="slide" id="necessity" data-lo="LO6">
@@ -529,7 +529,7 @@
     <li>Decisions made solely on automated processing</li>
     <li>A rubber-stamp review can make a decision solely automated in practice</li>
   </ul>
-  <aside class="notes"><p>Implementing Regulation Article 11(2) requires explicit consent in these cases, along with credit data, when consent is the legal basis. The plan's basis is the University's duty to support its students, not consent. Session 3's finding still matters: the assessment cannot claim a human review that the log shows is not happening.</p><p>Sources: Implementing Regulation, Art. 11.</p></aside>
+  <aside class="notes"><p>Implementing Regulation Article 11(2) requires explicit consent in these cases, along with credit data, when consent is the legal basis. The plan's basis is the university's duty to support its students, not consent. Session 3's finding still matters: the assessment cannot claim a human review that the log shows is not happening.</p><p>Sources: Implementing Regulation, Art. 11.</p></aside>
 </section>
 
 <section class="slide" id="reassess" data-lo="LO6">

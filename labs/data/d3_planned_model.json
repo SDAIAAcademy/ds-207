@@ -1,7 +1,7 @@
 {
  "name": "The planned referral model",
  "purpose": "Rank this term's students by their chance of ending the term struggling, so that the unit's 2,040 advisor contacts go to the students most likely to need them.",
- "legal_basis": "The University's duty to teach, assess and support its students, which the privacy notice names; not consent.",
+ "legal_basis": "The university's duty to teach, assess and support its students, which the privacy notice names; not consent.",
  "processing": "Each term, a model trained on the three previous terms scores every enrolled student. The 2,040 highest scores form the list. An advisor reviews each case on the list before contacting the student.",
  "data": [
   {

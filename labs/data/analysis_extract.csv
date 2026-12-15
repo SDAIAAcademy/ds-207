@@ -1,4 +1,4 @@
-pid,college,level_year,admission_route,gender,nationality_group,disability_status,first_generation,remote_accommodation,attendance_rate,midterm_gpa,awn_referred,term_outcome
+pid,college,level_year,admission_route,gender,nationality_group,disability_status,first_generation,remote_accommodation,attendance_rate,midterm_gpa,rule_referred,term_outcome
 P0001a700b3,Engineering,1,direct,F,Saudi,none,no,no,0.891,3.97,no,ok
 P0006a49987,Engineering,3,direct,M,Saudi,none,no,no,0.867,2.81,no,ok
 P000a93037e,Health Sciences,1,bridging_year,M,non-Saudi,none,no,no,0.970,,no,struggled

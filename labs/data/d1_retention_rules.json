@@ -5,7 +5,7 @@
  "rules": {
   "W": "Working files of an evaluation (extracts, exports, notebooks that print rows, drafts with small cells): destroy within 30 days after the evaluation report is approved.",
   "D": "Copies disclosed to another office for the evaluation: ask the recipient to destroy them by the same date, and record the confirmation.",
-  "S": "Advising records such as worklists: the University's records schedule keeps them 5 years after the student graduates. The registrar owns them; the unit does not destroy them.",
+  "S": "Advising records such as worklists: the university's records schedule keeps them 5 years after the student graduates. The registrar owns them; the unit does not destroy them.",
   "Q": "Records of data subject requests: keep 5 years after the request is closed.",
   "P": "Released tables and reports checked under the release policy: keep; they identify nobody.",
   "L": "Logs that hold no student data: keep with the project record.",

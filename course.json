@@ -66,8 +66,8 @@
     }
   ],
   "case_study": {
-    "name": "Al-Qimam University, Student Success Unit",
-    "summary": "Al-Qimam University is a fictional public university with six colleges. Its Student Success Unit runs Awn, a rule that refers students to academic support from attendance and midterm marks, and plans to replace it with a model trained on past terms. Its analyst evaluates the rule, answers students' requests about their data, publishes tables and prepares the training data and the impact assessment. All 18,000 student records are synthetic, generated with a fixed seed, and planted with the problems the labs find: identifiers in free-text notes, a student's rows in five copies, small cells that a subtraction recovers, attendance that is under-recorded for one group, marks that are missing for another, a cleaning step that drops one group, a label that stands in for need, and a review that rarely disagrees."
+    "name": "A public university, Student Success Unit",
+    "summary": "The case organisation is a fictional public university with six colleges. Its Student Success Unit runs a referral rule that refers students to academic support from attendance and midterm marks, and plans to replace it with a model trained on past terms. Its analyst evaluates the rule, answers students' requests about their data, publishes tables and prepares the training data and the impact assessment. All 18,000 student records are synthetic, generated with a fixed seed, and planted with the problems the labs find: identifiers in free-text notes, a student's rows in five copies, small cells that a subtraction recovers, attendance that is under-recorded for one group, marks that are missing for another, a cleaning step that drops one group, a label that stands in for need, and a review that rarely disagrees."
   },
   "format": "intensive",
   "format_note": "Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -209,7 +209,7 @@
                 "minutes": 4
               }
             ],
-            "stretch": "One withdrawing student is also in the registry extract used for Awn: decide what the withdrawal changes there"
+            "stretch": "One withdrawing student is also in the registry extract used to evaluate the referral rule: decide what the withdrawal changes there"
           }
         },
         {
@@ -226,7 +226,7 @@
           "lab": {
             "id": "1.4",
             "title": "Twelve copies, three verdicts",
-            "summary": "Give each copy of the Awn evaluation a verdict (destroy, retain until a date, or keep), find the copies the inventory missed and write the destruction log.",
+            "summary": "Give each copy of the referral rule's evaluation a verdict (destroy, retain until a date, or keep), find the copies the inventory missed and write the destruction log.",
             "minutes": 25,
             "href": "D1_4_destroy_or_retain.ipynb",
             "steps": [
@@ -324,7 +324,7 @@
             "href": "D2_2_bias_entry_points.ipynb",
             "steps": [
               {
-                "text": "Trace Awn's data from the event to the referral",
+                "text": "Trace the referral rule's data from the event to the referral",
                 "minutes": 5
               },
               {

@@ -12,7 +12,7 @@ Which cases of Article 25(1) of the PDPL Implementing Regulation apply, and why.
 
 ## c. Scope: the data and the geographical scope
 
-## d. Context: the relationship between the students, the University and its processors
+## d. Context: the relationship between the students, the university and its processors
 
 ## e. Necessity and proportionality: the minimum data the purpose needs
 

@@ -1,6 +1,6 @@
 # Scholarship Office: the award review rule
 
-**Unit.** Scholarship Office, Al-Qimam University (fictional). 4,000 synthetic records in `records.csv`.
+**Unit.** Scholarship Office of a public university (fictional, the case organisation). 4,000 synthetic records in `records.csv`.
 
 **The rule.** An award is flagged for review when the term grade average is below 3.0 or the recorded study load is below 12 credit hours. The flag is the column `flagged_for_review`; the outcome the rule is meant
 to find is the column `award_at_risk`, taken from a one-off review of every record at the end of

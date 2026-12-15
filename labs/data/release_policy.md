@@ -1,4 +1,4 @@
-# Student Success Unit: release policy for statistics (synthetic, the University's own rule)
+# Student Success Unit: release policy for statistics (synthetic, the university's own rule)
 
 1. No count of 1 to 9 students is released. Such a cell is suppressed and logged with its reason.
 2. Where one suppressed cell could be recovered from a total, a second cell is suppressed.
@@ -8,4 +8,4 @@
 5. Every release has a version, a date, an approver and a line that says what the table must
    not be used for.
 
-The threshold of 10 is this University's choice. No national instrument sets a number.
+The threshold of 10 is this university's choice. No national instrument sets a number.

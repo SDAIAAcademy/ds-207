@@ -7,7 +7,8 @@
 #
 # Day 1 · Session 1 (Purpose, minimisation and secondary use) · 25 min.
 #
-# The director asks whether Awn's referrals reach the students who end the term struggling. That is
+# The case organisation is a public university with six colleges. The director of its Student Success
+# Unit asks whether the referral rule reaches the students who end the term struggling. That is
 # inside the collection purpose, so the work may start. It starts with a cut: the
 # registry has 30 columns and the purpose needs a handful. You decide each field, look inside the
 # free-text notes with pattern rules, build the extract under a project pseudonym and write the
@@ -35,12 +36,12 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ds-207"], check=True)
     os.chdir("/content/ds-207/labs")
 else:
-    while not Path("qimam.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import qimam as U
+import university as U
 import re
 
 students = U.load("students.csv")
@@ -51,7 +52,7 @@ students = U.load("students.csv")
 # The purpose, as agreed with the director of the unit:
 
 # %%
-PURPOSE = ("Evaluate whether Awn's referrals in term 1 of 2026-27 reached the students who ended the term "
+PURPOSE = ("Evaluate whether the referral rule's referrals in term 1 of 2026-27 reached the students who ended the term "
            "struggling, by college and level, to decide whether to extend the rule.")
 print(PURPOSE, "\n")
 print(len(students), "rows,", len(students.columns), "columns")
@@ -79,7 +80,7 @@ def decide() -> dict[str, tuple[str, str]]:
     d["admission_route"] = ("keep", "bridging-year entrants have no midterm mark; needed to read the rule's result")
     d["attendance_rate"] = ("keep", "an input of the rule")
     d["midterm_gpa"] = ("keep", "an input of the rule")
-    d["awn_referred"] = ("keep", "what is being evaluated")
+    d["rule_referred"] = ("keep", "what is being evaluated")
     d["term_outcome"] = ("keep", "the outcome the referral is compared with")
     d["term_gpa"] = ("drop", "term_outcome already says struggled or not")
     d["disability_type"] = ("drop", "health data; the purpose does not need it")
@@ -91,7 +92,7 @@ def decide() -> dict[str, tuple[str, str]]:
 # %%
 MUST_DROP = {"national_id", "full_name", "email", "phone", "home_address", "bank_iban", "date_of_birth",
              "disability_type", "counselling_visits", "advisor_note"}
-MUST_STAY = {"college", "level_year", "attendance_rate", "midterm_gpa", "awn_referred", "term_outcome"}
+MUST_STAY = {"college", "level_year", "attendance_rate", "midterm_gpa", "rule_referred", "term_outcome"}
 try:
     decision = decide()
 except NotImplementedError:

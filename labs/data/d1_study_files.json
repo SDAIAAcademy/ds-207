@@ -15,7 +15,7 @@
   "file": "analysis_extract.csv",
   "what": "registry fields under the project pseudonym",
   "holder": "the unit",
-  "basis_stated": "the University's teaching and support duties in the privacy notice"
+  "basis_stated": "the university's teaching and support duties in the privacy notice"
  },
  {
   "file": "d1_counselling_contacts.csv",
@@ -27,7 +27,7 @@
  {
   "file": "d1_wellbeing_report.json",
   "what": "the first results: means and shares by group, no rows",
-  "holder": "published inside the University",
+  "holder": "published inside the university",
   "basis_stated": "aggregates that identify nobody"
  },
  {

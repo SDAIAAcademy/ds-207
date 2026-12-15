@@ -7,7 +7,7 @@
       "type": "single",
       "prompt": "A university unit cut an extract from its student registry to evaluate its own academic-support rule. A government labour-market body now asks for the same extract to plan programme places.\nRequest: all 18,000 students;\nFields: the extract's 8 fields plus the national identity number;\nPurpose: link study records to employment records;\nStorage: the body's servers inside the Kingdom.\nWhat should the analyst conclude before anything is sent?",
       "options": [
-        "A secondary use by another entity: check the purpose, cut the data to the minimum, get the University's approval",
+        "A secondary use by another entity: check the purpose, cut the data to the minimum, get the university's approval",
         "The extract was already approved for the unit, so that approval also covers sending it with one added field",
         "It is a transfer outside the Kingdom, so it needs the rules for transfers abroad first",
         "A public entity acting in the public interest may receive it exactly as requested, with no further steps"
@@ -15,7 +15,7 @@
       "correct": [
         0
       ],
-      "explanation": "The data was collected to teach and support students; employment planning is another purpose, asked by another entity. The General Rules for Secondary Use of Data then ask for a legitimate purpose, only the minimum data (not all 18,000 students or every field) and the approval of the source entity, here the University.",
+      "explanation": "The data was collected to teach and support students; employment planning is another purpose, asked by another entity. The General Rules for Secondary Use of Data then ask for a legitimate purpose, only the minimum data (not all 18,000 students or every field) and the approval of the source entity, here the university.",
       "misconceptions": [
         "",
         "Treats an approval as covering the data rather than one purpose",
@@ -125,7 +125,7 @@
     {
       "id": "q-withdraw-01",
       "type": "single",
-      "prompt": "An optional wellbeing survey ran on explicit consent and was joined to the registry extract through a project code. Facts:\nRespondents: 1,200; results published inside the University on 15 November;\nWithdrawals: 37, received from 20 November to 5 December;\nCounselling contact list: 103 respondents who ticked \"contact me\" in the survey, sent to the counselling office; 9 of them among the 37;\nRegistry extract: rests on the University's support duties.\nWhich set of actions is correct?",
+      "prompt": "An optional wellbeing survey ran on explicit consent and was joined to the registry extract through a project code. Facts:\nRespondents: 1,200; results published inside the university on 15 November;\nWithdrawals: 37, received from 20 November to 5 December;\nCounselling contact list: 103 respondents who ticked \"contact me\" in the survey, sent to the counselling office; 9 of them among the 37;\nRegistry extract: rests on the university's support duties.\nWhich set of actions is correct?",
       "options": [
         "Recall the 15 November results, destroy the 37 answers and remove the 37 students' registry rows",
         "Destroy the 37 answers and joined rows; keep the results and registry rows; ask counselling to destroy 9 rows",

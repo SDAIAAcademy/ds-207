@@ -7,7 +7,7 @@
 #
 # Day 2 · Session 3 (Measuring bias in a dataset before training) · 25 min.
 #
-# The unit plans to replace Awn with a model trained on this term's records. A vendor has
+# The unit plans to replace its referral rule with a model trained on this term's records. A vendor has
 # cleaned the pseudonymised extract into a training table. The model will serve all 18,000
 # students next term, so the training table must stand for all of them. Before anyone trains, you
 # profile the table by group: who is in it, who has the label, who has values missing, and whom
@@ -35,12 +35,12 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ds-207"], check=True)
     os.chdir("/content/ds-207/labs")
 else:
-    while not Path("qimam.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import qimam as U
+import university as U
 
 population = U.load("analysis_extract.csv")
 population["attendance"] = population["attendance_rate"].astype(float)

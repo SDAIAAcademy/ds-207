@@ -1,6 +1,6 @@
 [
- "awn_eval/exports/extract_final_v2.csv",
- "awn_eval/notebooks/scratch_checks.ipynb",
- "awn_eval/scratch/merge_debug.csv",
+ "referral_eval/exports/extract_final_v2.csv",
+ "referral_eval/notebooks/scratch_checks.ipynb",
+ "referral_eval/scratch/merge_debug.csv",
  "Downloads/worklist_week42.csv"
 ]

@@ -34,14 +34,14 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ds-207"], check=True)
     os.chdir("/content/ds-207/labs")
 else:
-    while not Path("qimam.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import datetime as dt
 import re
 import pandas as pd
-import qimam as U
+import university as U
 
 case = U.json("d1_rights_requests.json")
 files = {c["file"]: U.load(c["file"]) for c in case["copies"]}
@@ -263,7 +263,7 @@ request_log
 #    holder. The same link is what lets the unit find the rows.
 # 2. It is an internal code of the project, not the student's data. Showing it adds nothing for them and teaches
 #    readers of the answer what the code looks like.
-# 3. No. Both can be known to other people. Use the channel the University has for verified requests,
+# 3. No. Both can be known to other people. Use the channel the university has for verified requests,
 #    such as the student portal, and record the call.
 # </details>
 #

@@ -9,7 +9,7 @@ each request, the survey and its withdrawals, the copies) and the capstone data 
 | Quantity | Value |
 |---|---|
 | Students, columns in `students.csv` | 18,000 · 30 |
-| Referred by Awn (attendance under 75% or midterm under 2.5 of 5) | 2,040 (11.3%) |
+| Referred by the referral rule (attendance under 75% or midterm under 2.5 of 5) | 2,040 (11.3%) |
 | Ended the term struggling | 2,191 |
 | Referred and struggled · referred and did not · struggled and not referred · neither | 1,209 · 831 · 982 · 14,978 |
 | False-referral rate · missed rate | 5.3% · 44.8% |

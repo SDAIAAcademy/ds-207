@@ -7,17 +7,17 @@
 #
 # Day 2 · Session 2 (Where bias enters) · 25 min.
 #
-# Before comparing any rates, you walk the path of Awn's data from the event in a teaching room to
+# Before comparing any rates, you walk the path of the referral rule's data from the event in a teaching room to
 # the report on the director's desk, and mark where a systematic error could enter. Then you stop
 # arguing and measure two of the points with data: the attendance record against an audit of
 # instructors' roll calls, and the midterm marks that are missing.
 #
-# **Reference state.** `data/awn_pipeline.json`, `data/analysis_extract.csv` (the pseudonymised
+# **Reference state.** `data/referral_pipeline.json`, `data/analysis_extract.csv` (the pseudonymised
 # extract with the group fields the data protection officer approved) and
 # `data/roll_call_audit.csv`. Nothing from another lab.
 #
 # **Tasks**
-# - [ ] 1 · Trace Awn's data from the event to the referral (5')
+# - [ ] 1 · Trace the referral rule's data from the event to the referral (5')
 # - [ ] 2 · Mark four points where bias can enter (8')
 # - [ ] 3 · Measure the attendance record against the roll-call audit (6')
 # - [ ] 4 · Measure missing midterm marks by group (4')
@@ -35,14 +35,14 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ds-207"], check=True)
     os.chdir("/content/ds-207/labs")
 else:
-    while not Path("qimam.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import qimam as U
+import university as U
 
-PIPELINE = U.json("awn_pipeline.json")
+PIPELINE = U.json("referral_pipeline.json")
 extract = U.load("analysis_extract.csv")
 audit = U.load("roll_call_audit.csv")
 extract["attendance_rate"] = extract["attendance_rate"].astype(float)
@@ -80,7 +80,7 @@ def entry_points() -> dict[str, dict]:
                "who": "students who withdraw during the term"},
         "S5": {"how": "Support that works turns a correct referral into an apparent false alarm.",
                "who": "referred students in colleges where advisors act quickly"},
-        "S6": {"how": "One rate for the whole University hides a rule that works well for most and badly for a small group.",
+        "S6": {"how": "One rate for the whole university hides a rule that works well for most and badly for a small group.",
                "who": "any small group: 429 students have a registered disability"},
     }
     # END SOLUTION
@@ -193,7 +193,7 @@ print("students with no mark:", n_missing, "· students with a remote accommodat
 # %% [markdown]
 # ## ✱ Stretch · After the referral
 #
-# Awn's output is a referral; the benefit is support that a student takes up. Who is less likely
+# The rule's output is a referral; the benefit is support that a student takes up. Who is less likely
 # to answer an advisor's call or come to an appointment during working hours? Which data would
 # show it, and is the unit allowed to collect it?
 

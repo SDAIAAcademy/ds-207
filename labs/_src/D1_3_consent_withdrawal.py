@@ -7,9 +7,10 @@
 #
 # Day 1 · Session 3 (Withdrawal: what stops, what stays) · 25 min.
 #
-# In October the unit ran an optional wellbeing survey. Students gave explicit consent on the form,
+# In October the Student Success Unit of a public university (the case organisation) ran an optional
+# wellbeing survey. Students gave explicit consent on the form,
 # and the answers were joined to the evaluation's extract through the project pseudonym. The first
-# results were published inside the University. Then 37 respondents withdrew their consent. You sort
+# results were published inside the university. Then 37 respondents withdrew their consent. You sort
 # the study's files by legal basis, take the withdrawn students out, decide what happens to the
 # published numbers, and log it all.
 #
@@ -23,7 +24,7 @@
 # - [ ] 3 · Decide which released numbers stay and which change at the next refresh (6')
 # - [ ] 4 · List the recipients to notify and the destruction requests to send (4')
 # - [ ] 5 · Log the withdrawals with their dates (4')
-# - [ ] ✱ Stretch · One withdrawing student is also in the registry extract used for Awn: decide what the withdrawal changes there
+# - [ ] ✱ Stretch · One withdrawing student is also in the registry extract used to evaluate the referral rule: decide what the withdrawal changes there
 
 # %%
 import os, sys, subprocess
@@ -36,12 +37,12 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ds-207"], check=True)
     os.chdir("/content/ds-207/labs")
 else:
-    while not Path("qimam.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import qimam as U
+import university as U
 
 study = U.json("d1_study_files.json")
 responses = U.load("d1_survey_responses.csv")
@@ -112,7 +113,7 @@ def summarise(linked: pd.DataFrame) -> dict:
     score = linked["wellbeing_score"].astype(int)
     out = {"respondents": len(linked), "wellbeing_by_referral": {}, "high_stress_by_college": {}}
     for flag, name in (("yes", "referred"), ("no", "not referred")):
-        g = score[linked["awn_referred"] == flag]
+        g = score[linked["rule_referred"] == flag]
         out["wellbeing_by_referral"][name] = {"n": int(len(g)), "mean": round(float(g.mean()), 2)}
     for college in report["high_stress_by_college"]:
         g = linked[linked["college"] == college]
@@ -123,7 +124,7 @@ try:
     kept = remove_withdrawn(responses, withdrawals)
 except NotImplementedError:
     kept = responses[responses["respondent_id"].isin(U.reference("lab13_kept"))].reset_index(drop=True)
-survey_linked = kept.merge(extract[["pid", "college", "awn_referred"]], on="pid", how="left")
+survey_linked = kept.merge(extract[["pid", "college", "rule_referred"]], on="pid", how="left")
 refresh = summarise(survey_linked)
 U.check(len(kept) == 1163, "1,200 respondents less 37 withdrawals leaves 1,163")
 U.check(not kept["respondent_id"].isin(withdrawals["respondent_id"]).any(), "no withdrawn respondent is left")
@@ -239,7 +240,7 @@ wlog.head()
 # %% [markdown]
 # ## ✱ Stretch · The same student in the registry extract
 #
-# Every respondent also has a row in `analysis_extract.csv`, which feeds the Awn evaluation. Pick one
+# Every respondent also has a row in `analysis_extract.csv`, which feeds the evaluation of the referral rule. Pick one
 # withdrawn respondent and decide what changes for that row, and what does not. Write one log line.
 
 # %% [markdown]
@@ -252,7 +253,7 @@ wlog.head()
 # <details><summary>Answers</summary>
 #
 # 1. No. Withdrawal does not affect processing done before it. The figures change at the next refresh.
-# 2. The extract rests on another legal basis, the University's support duties in the privacy notice.
+# 2. The extract rests on another legal basis, the university's support duties in the privacy notice.
 #    Withdrawing consent to the survey does not touch it; only the survey link goes.
 # 3. Yes. Withdrawal may be made through any available means, and must be no harder than consent was.
 # </details>

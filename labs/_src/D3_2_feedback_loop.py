@@ -12,7 +12,7 @@
 # those records. You run three terms of that loop for two groups that need support equally often,
 # then add a few contacts drawn by lot, which the model never chooses, and run the terms again.
 #
-# **Reference state.** `data/analysis_extract.csv` (term 1 is Awn's real referrals). Nothing from
+# **Reference state.** `data/analysis_extract.csv` (term 1 is the referral rule's real referrals). Nothing from
 # another lab.
 #
 # **The model of the loop, in three lines.** (1) Each group's referrals confirm need as often as
@@ -38,17 +38,17 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ds-207"], check=True)
     os.chdir("/content/ds-207/labs")
 else:
-    while not Path("qimam.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import qimam as U
+import university as U
 
 ex = U.load("analysis_extract.csv")
 ex["group"] = ex["midterm_gpa"].map(lambda v: "no midterm mark" if v == "" else "mark recorded")
 ex["need"] = ex["term_outcome"] == "struggled"
-ex["referred"] = ex["awn_referred"] == "yes"
+ex["referred"] = ex["rule_referred"] == "yes"
 CONTACTS = 2040
 GROUPS = ["mark recorded", "no midterm mark"]
 print(ex.groupby("group").size().to_dict())
@@ -56,7 +56,7 @@ print(ex.groupby("group").size().to_dict())
 # %% [markdown]
 # ## 1 · What the records show after term 1 (3')
 #
-# In term 1 Awn referred 2,040 students. An advisor saw each one and recorded whether the student
+# In term 1 the referral rule referred 2,040 students. An advisor saw each one and recorded whether the student
 # needed support. Here a referred student who went on to struggle is a **confirmed** need.
 #
 # ✏️ **Exercise** · Write `term_one(ex)`: one row per group with `students`, `need` (struggled),
@@ -87,8 +87,8 @@ U.check(t1.loc["no midterm mark", "recorded_rate"] < 0.03, "but the records say 
 
 # %% [markdown]
 # **Look at** `recorded_rate` against `true_rate`. The records are not wrong about anyone they
-# describe. They are silent about everyone Awn did not refer, and Awn rarely referred students
-# without a midterm mark (Day 2: half of its rule cannot fire for them).
+# describe. They are silent about everyone the rule did not refer, and the rule rarely referred students
+# without a midterm mark (Day 2: one of its two conditions cannot fire for them).
 
 # %% [markdown]
 # ## 2 · Three terms of retraining on the records (7')

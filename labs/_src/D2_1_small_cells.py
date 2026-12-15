@@ -32,19 +32,19 @@ if IN_COLAB:
         subprocess.run(["git", "clone", "-q", REPO_URL, "/content/ds-207"], check=True)
     os.chdir("/content/ds-207/labs")
 else:
-    while not Path("qimam.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import pandas as pd
-import qimam as U
+import university as U
 
 print(U.text("release_policy.md"))
 T = U.THRESHOLD
 students = U.load("students.csv")
 students["nationality_group"] = students["nationality"].where(students["nationality"] == "Saudi", "non-Saudi")
 registered = students[students["disability_status"] == "registered"]
-referred = students[students["awn_referred"] == "yes"]
+referred = students[students["rule_referred"] == "yes"]
 
 # %% [markdown]
 # ## 1 · Three draft tables (4')

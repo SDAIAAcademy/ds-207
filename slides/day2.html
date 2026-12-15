@@ -184,22 +184,22 @@
     </ul>
     <div class="card c-teal"><h4>The national frame</h4><p class="small mb0">SDAIA's AI Ethics Principles start with fairness. The AI Bias Reference Guide names over a hundred types.</p></div>
   </div>
-  <aside class="notes"><p>Awn is a two-line rule, not a trained model. Everything the guide says about data applies to it all the same: the rule's inputs are recorded data and its thresholds were set on historical data.</p><p>Sources: AI Ethics Principles, principle 1 (fairness); AI Bias Reference Guide, introduction.</p></aside>
+  <aside class="notes"><p>The referral rule of the Student Success Unit, at a public university (the case organisation), has two conditions and is not a trained model. Everything the guide says about data applies to it all the same: the rule's inputs are recorded data and its thresholds were set on historical data.</p><p>Sources: AI Ethics Principles, principle 1 (fairness); AI Bias Reference Guide, introduction.</p></aside>
 </section>
 
 <section class="slide" id="six-stages" data-lo="LO4">
   <div class="kicker">Walk the path</div>
-  <h2>Awn's data passes six stages, and each is an entry point</h2>
+  <h2>The rule's data passes six stages, and each is an entry point</h2>
   <div class="cols cols-3">
     <div class="card flat c-teal"><h4>1 · Recording</h4><p class="small mb0">A card read at the door</p></div>
     <div class="card flat c-cyan"><h4>2 · Marks</h4><p class="small mb0">Midterm marks in the registry</p></div>
     <div class="card flat c-purple"><h4>3 · Thresholds</h4><p class="small mb0">75% and 2.5, set in 2023</p></div>
     <div class="card flat c-amber"><h4>4 · Outcome label</h4><p class="small mb0">"Struggled": a term average below 2.5</p></div>
     <div class="card flat c-coral"><h4>5 · Use</h4><p class="small mb0">An advisor contacts the student</p></div>
-    <div class="card flat c-navy"><h4>6 · Reporting</h4><p class="small mb0">One rate for the whole University</p></div>
+    <div class="card flat c-navy"><h4>6 · Reporting</h4><p class="small mb0">One rate for the whole university</p></div>
   </div>
   <div class="callout tip mt"><b>At each stage, ask:</b> for whom could this step go wrong more often?</div>
-  <aside class="notes"><p>The stages are in <code>labs/data/awn_pipeline.json</code>, with one sentence each. The framework behind the walk is the life-cycle view of sources of harm: historical, representation, measurement, aggregation, evaluation and deployment.</p><p>Sources: Suresh and Guttag, A Framework for Understanding Sources of Harm throughout the Machine Learning Life Cycle.</p></aside>
+  <aside class="notes"><p>The stages are in <code>labs/data/referral_pipeline.json</code>, with one sentence each. The framework behind the walk is the life-cycle view of sources of harm: historical, representation, measurement, aggregation, evaluation and deployment.</p><p>Sources: Suresh and Guttag, A Framework for Understanding Sources of Harm throughout the Machine Learning Life Cycle.</p></aside>
 </section>
 
 <section class="slide" id="recording-gap" data-lo="LO4">
@@ -253,7 +253,7 @@
   <h2>Use and reporting can bend the data too</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>5 · Use</h4><p class="small mb0">Who answers an advisor's call, and who can come in working hours, changes the next data.</p></div>
-    <div class="card c-navy"><h4>6 · Reporting</h4><p class="small mb0">One rate for the whole University hides a rule that fails a small group.</p></div>
+    <div class="card c-navy"><h4>6 · Reporting</h4><p class="small mb0">One rate for the whole university hides a rule that fails a small group.</p></div>
   </div>
   <div class="callout note mt"><b>Day 3.</b> When a system's own choices become its next data: feedback loops.</div>
   <aside class="notes"><p>Keep this short: entry point 5 is the subject of Day 3, sessions 2 and 3 (feedback loops, and whether human review adds anything). Entry point 6 is why session 3 profiles every group separately. Combining groups that differ, so that the result fits the largest one, is the guide's aggregation bias.</p><p>Sources: AI Bias Reference Guide, aggregation bias and feedback loop bias.</p></aside>
@@ -309,7 +309,7 @@
     <div class="step c-coral"><b>Model</b>next month</div>
   </div>
   <div class="callout tip mt"><b>Four questions per group.</b> Who is in it? Who has the label? Who has values missing? Whom did each step drop?</div>
-  <aside class="notes"><p>The case moves on: the unit plans to replace Awn with a model trained on this term's records, and a vendor has cleaned the pseudonymised extract into a training table. Nothing is trained in this course. The point is that every measure here can be computed before training, when a repair is still cheap. Measures of a trained model's errors by group are in AE-201 and DS-309.</p></aside>
+  <aside class="notes"><p>The case moves on: the unit plans to replace the referral rule with a model trained on this term's records, and a vendor has cleaned the pseudonymised extract into a training table. Nothing is trained in this course. The point is that every measure here can be computed before training, when a repair is still cheap. Measures of a trained model's errors by group are in AE-201 and DS-309.</p></aside>
 </section>
 
 <section class="slide" id="four-measures" data-lo="LO4">
@@ -408,7 +408,7 @@
     <tr><td>Low attendance</td><td>drop as a card fault</td><td>keep it, add <code>attendance_suspect</code>, fix the remote feed</td></tr>
   </table>
   <div class="callout tip mt"><b>After the repair</b> every share ratio is 1.0; the feeds still need fixing.</div>
-  <aside class="notes"><p>Task 5 of Lab 2.3. An indicator lets a model treat "no mark" as its own case instead of pretending the student does not exist. It does not supply the missing mark: the upstream repair is the bridging programme's marks in the registry, which session 4 confirms as the cause of a gap in Awn's errors.</p></aside>
+  <aside class="notes"><p>Task 5 of Lab 2.3. An indicator lets a model treat "no mark" as its own case instead of pretending the student does not exist. It does not supply the missing mark: the upstream repair is the bridging programme's marks in the registry, which session 4 confirms as the cause of a gap in the referral rule's errors.</p></aside>
 </section>
 
 <section class="slide" id="profile-deliverable" data-lo="LO4">
@@ -465,14 +465,14 @@
 
 <section class="slide" id="monitoring-gaps" data-lo="LO4">
   <div class="kicker">The unit's monitoring report</div>
-  <h2>Last term's report found two clear gaps in Awn's errors</h2>
+  <h2>Last term's report found two clear gaps in the rule's errors</h2>
   <table class="t small">
     <tr><th>Gap</th><th>Error rate</th><th>Computed as</th><th class="num">Difference (95%)</th></tr>
     <tr class="hl"><td>A · registered disability</td><td>False referral</td><td>referred ÷ did not struggle</td><td class="num">+29.7 points (25.0 to 34.7)</td></tr>
     <tr class="hl"><td>B · non-Saudi</td><td>Missed</td><td>not referred ÷ struggled</td><td class="num">+18.9 points (12.0 to 25.4)</td></tr>
     <tr><td>First generation</td><td>Missed</td><td>not referred ÷ struggled</td><td class="num">+1.1 points (−3.3 to 5.6)</td></tr>
   </table>
-  <aside class="notes"><p>The file is <code>labs/data/awn_monitoring_gaps.json</code>; intervals are Newcombe's, built from Wilson intervals. The first-generation interval includes zero: no clear gap, which is not the same as no gap. Error rates of a deployed rule by group are a monitoring task the unit repeats every term; choosing between fairness criteria is DS-309's subject. Here the question is only what caused the two clear gaps.</p></aside>
+  <aside class="notes"><p>The file is <code>labs/data/referral_monitoring_gaps.json</code>; intervals are Newcombe's, built from Wilson intervals. The first-generation interval includes zero: no clear gap, which is not the same as no gap. Error rates of a deployed rule by group are a monitoring task the unit repeats every term; choosing between fairness criteria is DS-309's subject. Here the question is only what caused the two clear gaps.</p></aside>
 </section>
 
 <section class="slide" id="the-guide" data-lo="LO4">
@@ -565,7 +565,7 @@
 </section>
 
 <section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
-  <aside class="notes"><p>The lab loads the gaps from the monitoring report's file, <code>labs/data/awn_monitoring_gaps.json</code>; it does not depend on Lab 2.3. Task 3 is written work and the heart of the lab: insist on two different predictions before any code runs. The lab writes its findings to <code>labs/artifacts/</code>.</p></aside>
+  <aside class="notes"><p>The lab loads the gaps from the monitoring report's file, <code>labs/data/referral_monitoring_gaps.json</code>; it does not depend on Lab 2.3. Task 3 is written work and the heart of the lab: insist on two different predictions before any code runs. The lab writes its findings to <code>labs/artifacts/</code>.</p></aside>
 </section>
 
 <section class="slide" id="wrap-up" data-lo="LO3 LO4">

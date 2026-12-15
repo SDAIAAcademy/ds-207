@@ -49,21 +49,21 @@
   "confirmed_by": ""
  },
  {
-  "item": "awn_eval/exports/extract_final_v2.csv",
+  "item": "referral_eval/exports/extract_final_v2.csv",
   "rule": "W",
   "due": "2027-01-09",
   "how": "delete the file",
   "confirmed_by": ""
  },
  {
-  "item": "awn_eval/notebooks/scratch_checks.ipynb",
+  "item": "referral_eval/notebooks/scratch_checks.ipynb",
   "rule": "W",
   "due": "2027-01-09",
   "how": "delete the file",
   "confirmed_by": ""
  },
  {
-  "item": "awn_eval/scratch/merge_debug.csv",
+  "item": "referral_eval/scratch/merge_debug.csv",
   "rule": "W",
   "due": "2027-01-09",
   "how": "delete the file",
