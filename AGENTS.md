@@ -1,6 +1,6 @@
-# Responsible Data Practice and Conduct in Analytical Work: notes for coding agents
+# Responsible Data Practice in Analytical Work: notes for coding agents
 
-This repository is one SDAIA Academy course: **Responsible Data Practice and Conduct in Analytical Work** (`ds-207`, catalog code DS-207). It holds content only.
+This repository is one SDAIA Academy course: **Responsible Data Practice in Analytical Work** (`ds-207`, catalog code DS-207). It holds content only.
 The SDAIA Academy engine (major version 1) turns it into a static site: slide decks
 with speaker notes and a presenter view, the course page, lab pages, a practice page and Markdown
 for AI assistants. The repository is public, and so is everything in it.
