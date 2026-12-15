@@ -173,7 +173,7 @@ Lab 1.1 · 25 min
 
 Cut an extract to the fields the purpose needs, recording why, and find the identifiers hiding in free text.
 
-[D1_1_cut_extract.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_1_cut_extract.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_1_cut_extract.ipynb)
 
 - [ ] Read the purpose and the 30 columns of the registry (3 min)
 - [ ] Decide keep, coarsen or drop for each field, with a reason (8 min)
@@ -318,7 +318,7 @@ Lab 1.2 · 25 min
 
 Find one student's rows in five files through the key holder, answer an access request and carry out a correction with its notices.
 
-[D1_2_rights_requests.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_2_rights_requests.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_2_rights_requests.ipynb)
 
 - [ ] Read the three requests and the inventory of copies (4 min)
 - [ ] Find the requester's rows through the key holder's lookup (6 min)
@@ -441,7 +441,7 @@ Lab 1.3 · 25 min
 
 Apply 37 consent withdrawals to a survey linked to the extract: what stops, what is destroyed, who is told, and which numbers change.
 
-[D1_3_consent_withdrawal.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_3_consent_withdrawal.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_3_consent_withdrawal.ipynb)
 
 - [ ] Sort the study's files by their legal basis (4 min)
 - [ ] Remove the withdrawn students from the consent-based files and rerun the analysis (7 min)
@@ -563,7 +563,7 @@ Lab 1.4 · 25 min
 
 Give each copy of the referral rule's evaluation a verdict (destroy, retain until a date, or keep), find the copies the inventory missed and write the destruction log.
 
-[D1_4_destroy_or_retain.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_4_destroy_or_retain.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_4_destroy_or_retain.ipynb)
 
 - [ ] Read the inventory of copies and the retention rules (4 min)
 - [ ] Give each copy a verdict with its reason (8 min)

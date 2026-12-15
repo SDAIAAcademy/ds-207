@@ -189,7 +189,7 @@ Lab 1.1 · 25 min
 
 Cut an extract to the fields the purpose needs, recording why, and find the identifiers hiding in free text.
 
-[D1_1_cut_extract.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_1_cut_extract.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_1_cut_extract.ipynb)
 
 - [ ] Read the purpose and the 30 columns of the registry (3 min)
 - [ ] Decide keep, coarsen or drop for each field, with a reason (8 min)
@@ -334,7 +334,7 @@ Lab 1.2 · 25 min
 
 Find one student's rows in five files through the key holder, answer an access request and carry out a correction with its notices.
 
-[D1_2_rights_requests.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_2_rights_requests.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_2_rights_requests.ipynb)
 
 - [ ] Read the three requests and the inventory of copies (4 min)
 - [ ] Find the requester's rows through the key holder's lookup (6 min)
@@ -457,7 +457,7 @@ Lab 1.3 · 25 min
 
 Apply 37 consent withdrawals to a survey linked to the extract: what stops, what is destroyed, who is told, and which numbers change.
 
-[D1_3_consent_withdrawal.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_3_consent_withdrawal.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_3_consent_withdrawal.ipynb)
 
 - [ ] Sort the study's files by their legal basis (4 min)
 - [ ] Remove the withdrawn students from the consent-based files and rerun the analysis (7 min)
@@ -579,7 +579,7 @@ Lab 1.4 · 25 min
 
 Give each copy of the referral rule's evaluation a verdict (destroy, retain until a date, or keep), find the copies the inventory missed and write the destruction log.
 
-[D1_4_destroy_or_retain.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_4_destroy_or_retain.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_4_destroy_or_retain.ipynb)
 
 - [ ] Read the inventory of copies and the retention rules (4 min)
 - [ ] Give each copy a verdict with its reason (8 min)
@@ -764,7 +764,7 @@ Lab 2.1 · 25 min
 
 Apply a threshold rule, recover a suppressed cell from the totals, and repair the table.
 
-[D2_1_small_cells.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_1_small_cells.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_1_small_cells.ipynb)
 
 - [ ] Count the cells under the threshold in three draft tables (4 min)
 - [ ] Suppress them and log each cell with its reason (6 min)
@@ -878,7 +878,7 @@ Lab 2.2 · 25 min
 
 Mark four points where bias can enter the referral data, and measure two of them.
 
-[D2_2_bias_entry_points.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_2_bias_entry_points.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_2_bias_entry_points.ipynb)
 
 - [ ] Trace the referral rule's data from the event to the referral (5 min)
 - [ ] Mark four points where bias can enter (8 min)
@@ -1015,7 +1015,7 @@ Lab 2.3 · 25 min
 
 Profile the planned training table by group, run the cleaning steps one at a time, and find the step that removes one group.
 
-[D2_3_bias_profile.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_3_bias_profile.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_3_bias_profile.ipynb)
 
 - [ ] Compare group shares in the training table with the population (5 min)
 - [ ] Compute label rates by group (4 min)
@@ -1129,7 +1129,7 @@ Lab 2.4 · 25 min
 
 Match two observed gaps to bias types in the national guide and run the check that separates them.
 
-[D2_4_name_the_bias.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_4_name_the_bias.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_4_name_the_bias.ipynb)
 
 - [ ] Read the two gaps and their intervals (3 min)
 - [ ] Pick two candidate bias types for each gap (6 min)
@@ -1314,7 +1314,7 @@ Lab 3.1 · 25 min
 
 Compare a label built from support-centre visits with the outcome it stands in for, by group, and see whom a list ranked on it misses.
 
-[D3_1_proxy_target.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_1_proxy_target.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_1_proxy_target.ipynb)
 
 - [ ] Read the proposed label and the decision it serves (3 min)
 - [ ] Cross the proxy with the outcome it stands for (5 min)
@@ -1437,7 +1437,7 @@ Lab 3.2 · 25 min
 
 Simulate three terms in which advisors record need only for referred students and contacts are reallocated on those records, then add a share drawn by lot.
 
-[D3_2_feedback_loop.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_2_feedback_loop.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_2_feedback_loop.ipynb)
 
 - [ ] Read how labels are recorded after a referral (3 min)
 - [ ] Run three terms of retuning on the recorded labels (7 min)
@@ -1553,7 +1553,7 @@ Lab 3.3 · 25 min
 
 Read a term of advisors' review records, measure agreement, overrides and time per case, and score the review on seeded cases.
 
-[D3_3_review_log.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_3_review_log.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_3_review_log.ipynb)
 
 - [ ] Read the review log and how cases reach a reviewer (3 min)
 - [ ] Compute agreement and override rates by reviewer (6 min)
@@ -1689,7 +1689,7 @@ Lab 3.4 · 25 min
 
 Write the impact assessment of the planned referral model from the template, rate four impacts and choose the capstone engagement.
 
-[D3_4_impact_assessment.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_4_impact_assessment.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_4_impact_assessment.ipynb)
 
 - [ ] Decide which triggers of the regulation apply (4 min)
 - [ ] Fill purpose, basis, data, sources and recipients (5 min)

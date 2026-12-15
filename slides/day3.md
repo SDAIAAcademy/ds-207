@@ -170,7 +170,7 @@ Lab 3.1 · 25 min
 
 Compare a label built from support-centre visits with the outcome it stands in for, by group, and see whom a list ranked on it misses.
 
-[D3_1_proxy_target.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_1_proxy_target.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_1_proxy_target.ipynb)
 
 - [ ] Read the proposed label and the decision it serves (3 min)
 - [ ] Cross the proxy with the outcome it stands for (5 min)
@@ -293,7 +293,7 @@ Lab 3.2 · 25 min
 
 Simulate three terms in which advisors record need only for referred students and contacts are reallocated on those records, then add a share drawn by lot.
 
-[D3_2_feedback_loop.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_2_feedback_loop.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_2_feedback_loop.ipynb)
 
 - [ ] Read how labels are recorded after a referral (3 min)
 - [ ] Run three terms of retuning on the recorded labels (7 min)
@@ -409,7 +409,7 @@ Lab 3.3 · 25 min
 
 Read a term of advisors' review records, measure agreement, overrides and time per case, and score the review on seeded cases.
 
-[D3_3_review_log.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_3_review_log.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_3_review_log.ipynb)
 
 - [ ] Read the review log and how cases reach a reviewer (3 min)
 - [ ] Compute agreement and override rates by reviewer (6 min)
@@ -545,7 +545,7 @@ Lab 3.4 · 25 min
 
 Write the impact assessment of the planned referral model from the template, rate four impacts and choose the capstone engagement.
 
-[D3_4_impact_assessment.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_4_impact_assessment.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_4_impact_assessment.ipynb)
 
 - [ ] Decide which triggers of the regulation apply (4 min)
 - [ ] Fill purpose, basis, data, sources and recipients (5 min)

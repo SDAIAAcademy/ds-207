@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T10:11:47Z",
     "version": "2027.2.0",
@@ -141,7 +141,7 @@
       "n": 15,
       "session": 1,
       "title": "Cut the extract",
-      "text": "Lab 1.1 · 25 min Cut the extract Cut an extract to the fields the purpose needs, recording why, and find the identifiers hiding in free text. D1_1_cut_extract.ipynb Read the purpose and the 30 columns of the registry 3 min Decide keep, coarsen or drop for each field, with a reason 8 min Scan the advisor notes for identifiers with rules 5 min Build the extract with a project pseudonym 6 min Write the minimisation log 3 min ✱ Stretch: Decide the fields again for a second purpose, the partner's study, and say what makes it a secondary use",
+      "text": "Lab 1.1 · 25 min Cut the extract Cut an extract to the fields the purpose needs, recording why, and find the identifiers hiding in free text. Open in Colab Read the purpose and the 30 columns of the registry 3 min Decide keep, coarsen or drop for each field, with a reason 8 min Scan the advisor notes for identifiers with rules 5 min Build the extract with a project pseudonym 6 min Write the minimisation log 3 min ✱ Stretch: Decide the fields again for a second purpose, the partner's study, and say what makes it a secondary use",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -267,7 +267,7 @@
       "n": 29,
       "session": 2,
       "title": "Access and correction through the key",
-      "text": "Lab 1.2 · 25 min Access and correction through the key Find one student's rows in five files through the key holder, answer an access request and carry out a correction with its notices. D1_2_rights_requests.ipynb Read the three requests and the inventory of copies 4 min Find the requester's rows through the key holder's lookup 6 min Answer the access request without disclosing another student 5 min Restrict, verify and correct a contested mark, then list who to notify 6 min Log each request with its dates and deadline 4 min ✱ Stretch: A correction changes a count in a table that was already released: decide whether the release is reissued, and log why",
+      "text": "Lab 1.2 · 25 min Access and correction through the key Find one student's rows in five files through the key holder, answer an access request and carry out a correction with its notices. Open in Colab Read the three requests and the inventory of copies 4 min Find the requester's rows through the key holder's lookup 6 min Answer the access request without disclosing another student 5 min Restrict, verify and correct a contested mark, then list who to notify 6 min Log each request with its dates and deadline 4 min ✱ Stretch: A correction changes a count in a table that was already released: decide whether the release is reissued, and log why",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -375,7 +375,7 @@
       "n": 41,
       "session": 3,
       "title": "Thirty-seven withdrawals",
-      "text": "Lab 1.3 · 25 min Thirty-seven withdrawals Apply 37 consent withdrawals to a survey linked to the extract: what stops, what is destroyed, who is told, and which numbers change. D1_3_consent_withdrawal.ipynb Sort the study's files by their legal basis 4 min Remove the withdrawn students from the consent-based files and rerun the analysis 7 min Decide which released numbers stay and which change at the next refresh 6 min List the recipients to notify and the destruction requests to send 4 min Log the withdrawals with their dates 4 min ✱ Stretch: One withdrawing student is also in the registry extract used to evaluate the referral rule: decide what the withdrawal changes there",
+      "text": "Lab 1.3 · 25 min Thirty-seven withdrawals Apply 37 consent withdrawals to a survey linked to the extract: what stops, what is destroyed, who is told, and which numbers change. Open in Colab Sort the study's files by their legal basis 4 min Remove the withdrawn students from the consent-based files and rerun the analysis 7 min Decide which released numbers stay and which change at the next refresh 6 min List the recipients to notify and the destruction requests to send 4 min Log the withdrawals with their dates 4 min ✱ Stretch: One withdrawing student is also in the registry extract used to evaluate the referral rule: decide what the withdrawal changes there",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -483,7 +483,7 @@
       "n": 53,
       "session": 4,
       "title": "Twelve copies, three verdicts",
-      "text": "Lab 1.4 · 25 min Twelve copies, three verdicts Give each copy of the referral rule's evaluation a verdict (destroy, retain until a date, or keep), find the copies the inventory missed and write the destruction log. D1_4_destroy_or_retain.ipynb Read the inventory of copies and the retention rules 4 min Give each copy a verdict with its reason 8 min Find the copies the inventory missed in the project folder 5 min Write the destruction log 5 min Compute the date the last identifying copy goes 3 min ✱ Stretch: A student's appeal reaches a court: decide which copies the case puts on hold and until when",
+      "text": "Lab 1.4 · 25 min Twelve copies, three verdicts Give each copy of the referral rule's evaluation a verdict (destroy, retain until a date, or keep), find the copies the inventory missed and write the destruction log. Open in Colab Read the inventory of copies and the retention rules 4 min Give each copy a verdict with its reason 8 min Find the copies the inventory missed in the project folder 5 min Write the destruction log 5 min Compute the date the last identifying copy goes 3 min ✱ Stretch: A student's appeal reaches a court: decide which copies the case puts on hold and until when",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -627,7 +627,7 @@
       "n": 14,
       "session": 1,
       "title": "Suppress, then attack",
-      "text": "Lab 2.1 · 25 min Suppress, then attack Apply a threshold rule, recover a suppressed cell from the totals, and repair the table. D2_1_small_cells.ipynb Count the cells under the threshold in three draft tables 4 min Suppress them and log each cell with its reason 6 min Recover a suppressed cell from the totals 4 min Add complementary suppression and test again 6 min Redesign the table as two one-way tables and compare 5 min ✱ Stretch: Round the counts to a base of 5 in place of suppression and compare what a reader loses",
+      "text": "Lab 2.1 · 25 min Suppress, then attack Apply a threshold rule, recover a suppressed cell from the totals, and repair the table. Open in Colab Count the cells under the threshold in three draft tables 4 min Suppress them and log each cell with its reason 6 min Recover a suppressed cell from the totals 4 min Add complementary suppression and test again 6 min Redesign the table as two one-way tables and compare 5 min ✱ Stretch: Round the counts to a base of 5 in place of suppression and compare what a reader loses",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -717,7 +717,7 @@
       "n": 24,
       "session": 2,
       "title": "Four entry points",
-      "text": "Lab 2.2 · 25 min Four entry points Mark four points where bias can enter the referral data, and measure two of them. D2_2_bias_entry_points.ipynb Trace the referral rule's data from the event to the referral 5 min Mark four points where bias can enter 8 min Measure the attendance record against the roll-call audit 6 min Measure missing midterm marks by group 4 min Rank which entry point to check first 2 min ✱ Stretch: Find a fifth entry point after the referral: who takes up the support that is offered",
+      "text": "Lab 2.2 · 25 min Four entry points Mark four points where bias can enter the referral data, and measure two of them. Open in Colab Trace the referral rule's data from the event to the referral 5 min Mark four points where bias can enter 8 min Measure the attendance record against the roll-call audit 6 min Measure missing midterm marks by group 4 min Rank which entry point to check first 2 min ✱ Stretch: Find a fifth entry point after the referral: who takes up the support that is offered",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -825,7 +825,7 @@
       "n": 36,
       "session": 3,
       "title": "A bias profile of the training data",
-      "text": "Lab 2.3 · 25 min A bias profile of the training data Profile the planned training table by group, run the cleaning steps one at a time, and find the step that removes one group. D2_3_bias_profile.ipynb Compare group shares in the training table with the population 5 min Compute label rates by group 4 min Compute missing-value rates by group, column by column 5 min Run the cleaning steps one at a time and count the rows each drops by group 7 min Choose a repair for the step that drops one group 4 min ✱ Stretch: Write the unit's flag rule (for example, a share ratio under 0.8) and apply it to every group of the profile",
+      "text": "Lab 2.3 · 25 min A bias profile of the training data Profile the planned training table by group, run the cleaning steps one at a time, and find the step that removes one group. Open in Colab Compare group shares in the training table with the population 5 min Compute label rates by group 4 min Compute missing-value rates by group, column by column 5 min Run the cleaning steps one at a time and count the rows each drops by group 7 min Choose a repair for the step that drops one group 4 min ✱ Stretch: Write the unit's flag rule (for example, a share ratio under 0.8) and apply it to every group of the profile",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -915,7 +915,7 @@
       "n": 46,
       "session": 4,
       "title": "Two gaps, two names",
-      "text": "Lab 2.4 · 25 min Two gaps, two names Match two observed gaps to bias types in the national guide and run the check that separates them. D2_4_name_the_bias.ipynb Read the two gaps and their intervals 3 min Pick two candidate bias types for each gap 6 min Design the check that separates them 6 min Run the two checks 7 min Record the conclusion and what stays open 3 min ✱ Stretch: Change the rule to equalise false referrals and report what happens to missed students",
+      "text": "Lab 2.4 · 25 min Two gaps, two names Match two observed gaps to bias types in the national guide and run the check that separates them. Open in Colab Read the two gaps and their intervals 3 min Pick two candidate bias types for each gap 6 min Design the check that separates them 6 min Run the two checks 7 min Record the conclusion and what stays open 3 min ✱ Stretch: Change the rule to equalise false referrals and report what happens to missed students",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -1077,7 +1077,7 @@
       "n": 16,
       "session": 1,
       "title": "Visits are not need",
-      "text": "Lab 3.1 · 25 min Visits are not need Compare a label built from support-centre visits with the outcome it stands in for, by group, and see whom a list ranked on it misses. D3_1_proxy_target.ipynb Read the proposed label and the decision it serves 3 min Cross the proxy with the outcome it stands for 5 min Compute by group how often the proxy misses a struggling student 6 min Rank students on each label and compare who reaches the top of the list 7 min Recommend a label and state what it still misses 4 min ✱ Stretch: Build a label that combines the two and say what new error it brings",
+      "text": "Lab 3.1 · 25 min Visits are not need Compare a label built from support-centre visits with the outcome it stands in for, by group, and see whom a list ranked on it misses. Open in Colab Read the proposed label and the decision it serves 3 min Cross the proxy with the outcome it stands for 5 min Compute by group how often the proxy misses a struggling student 6 min Rank students on each label and compare who reaches the top of the list 7 min Recommend a label and state what it still misses 4 min ✱ Stretch: Build a label that combines the two and say what new error it brings",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -1194,7 +1194,7 @@
       "n": 29,
       "session": 2,
       "title": "Three terms of retraining",
-      "text": "Lab 3.2 · 25 min Three terms of retraining Simulate three terms in which advisors record need only for referred students and contacts are reallocated on those records, then add a share drawn by lot. D3_2_feedback_loop.ipynb Read how labels are recorded after a referral 3 min Run three terms of retuning on the recorded labels 7 min Track the referral share and the hidden need by group 6 min Add referrals drawn by lot and run the three terms again 6 min State the cost of the lottery and what it reveals 3 min ✱ Stretch: Change the size of the share drawn by lot and find the smallest one that still shows the drift",
+      "text": "Lab 3.2 · 25 min Three terms of retraining Simulate three terms in which advisors record need only for referred students and contacts are reallocated on those records, then add a share drawn by lot. Open in Colab Read how labels are recorded after a referral 3 min Run three terms of retuning on the recorded labels 7 min Track the referral share and the hidden need by group 6 min Add referrals drawn by lot and run the three terms again 6 min State the cost of the lottery and what it reveals 3 min ✱ Stretch: Change the size of the share drawn by lot and find the smallest one that still shows the drift",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1293,7 +1293,7 @@
       "n": 40,
       "session": 3,
       "title": "Is the review real?",
-      "text": "Lab 3.3 · 25 min Is the review real? Read a term of advisors' review records, measure agreement, overrides and time per case, and score the review on seeded cases. D3_3_review_log.ipynb Read the review log and how cases reach a reviewer 3 min Compute agreement and override rates by reviewer 6 min Compare time per case for agreements and overrides 4 min Score each reviewer on the seeded cases 7 min Propose two changes to the review and the measure for each 5 min ✱ Stretch: Estimate how many seeded cases a term needs to tell a 90% catch rate from 60%",
+      "text": "Lab 3.3 · 25 min Is the review real? Read a term of advisors' review records, measure agreement, overrides and time per case, and score the review on seeded cases. Open in Colab Read the review log and how cases reach a reviewer 3 min Compute agreement and override rates by reviewer 6 min Compare time per case for agreements and overrides 4 min Score each reviewer on the seeded cases 7 min Propose two changes to the review and the measure for each 5 min ✱ Stretch: Estimate how many seeded cases a term needs to tell a 90% catch rate from 60%",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1410,7 +1410,7 @@
       "n": 53,
       "session": 4,
       "title": "Assess the referral model",
-      "text": "Lab 3.4 · 25 min Assess the referral model Write the impact assessment of the planned referral model from the template, rate four impacts and choose the capstone engagement. D3_4_impact_assessment.ipynb Decide which triggers of the regulation apply 4 min Fill purpose, basis, data, sources and recipients 5 min Rate four impacts by severity and likelihood 7 min Choose a measure for each and rate what remains 5 min List the changes that trigger a new assessment and choose the capstone case 4 min ✱ Stretch: Rewrite the assessment after the unit adds the counselling register as a source",
+      "text": "Lab 3.4 · 25 min Assess the referral model Write the impact assessment of the planned referral model from the template, rate four impacts and choose the capstone engagement. Open in Colab Decide which triggers of the regulation apply 4 min Fill purpose, basis, data, sources and recipients 5 min Rate four impacts by severity and likelihood 7 min Choose a measure for each and rate what remains 5 min List the changes that trigger a new assessment and choose the capstone case 4 min ✱ Stretch: Rewrite the assessment after the unit adds the counselling register as a source",
       "href": "../slides/day3.html#lab-3-4"
     },
     {

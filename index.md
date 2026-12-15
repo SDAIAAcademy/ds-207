@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ds-207/slides/day1.md
   - Write a purpose precise enough to decide each field against
   - Cut an extract to the fields the purpose needs, keeping, coarsening or dropping each with a reason
   - Recognise a secondary use and name what the law and the national rules require before it starts
-  - [Lab 1.1: Cut the extract (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_1_cut_extract.ipynb)
+  - [Lab 1.1: Cut the extract](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_1_cut_extract.ipynb)
 - **Session 2: Pseudonymised data and its rights**
   - Explain why a pseudonymised extract is still personal data, and what would make it anonymous
   - Find a requester's rows in the extract and in every file made from it, through the holder of the key
   - Answer an access request and a correction within the deadline: restrict while checking, correct, and notify those who received the data
-  - [Lab 1.2: Access and correction through the key (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_2_rights_requests.ipynb)
+  - [Lab 1.2: Access and correction through the key](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_2_rights_requests.ipynb)
 - **Session 3: Withdrawal: what stops, what stays**
   - Tell which datasets of an analysis rest on consent and which rest on another legal basis
   - Apply a withdrawal to the next run of an analysis, to the files that hold the student's rows and to the parties who received them
   - Explain why results computed before the withdrawal stay lawful, and what changes at the next refresh
-  - [Lab 1.3: Thirty-seven withdrawals (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_3_consent_withdrawal.ipynb)
+  - [Lab 1.3: Thirty-seven withdrawals](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_3_consent_withdrawal.ipynb)
 - **Session 4: Destroy or retain**
   - Decide for each copy of an analysis whether to destroy it, retain it until a stated date, or keep it because it identifies nobody
   - Find the copies an analysis leaves behind: extracts, notebook outputs, exports, attachments and backups
   - Write destruction log entries that a reviewer can check
-  - [Lab 1.4: Twelve copies, three verdicts (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_4_destroy_or_retain.ipynb)
+  - [Lab 1.4: Twelve copies, three verdicts](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_4_destroy_or_retain.ipynb)
 
 ### Day 2: Safe outputs and fair data
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ds-207/slides/day2.md
   - Explain how a small cell, a total or a rate of 0% or 100% singles out a student
   - Apply a threshold rule with complementary suppression and log each suppressed cell
   - Choose between suppression, coarser categories and rounding by what the reader loses
-  - [Lab 2.1: Suppress, then attack (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_1_small_cells.ipynb)
+  - [Lab 2.1: Suppress, then attack](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_1_small_cells.ipynb)
 - **Session 2: Where bias enters**
   - Trace a rule's data from the event to the decision and mark where bias can enter
   - Distinguish a recording problem, a coverage problem, a label problem and a use problem
   - Measure one entry point with data instead of arguing about it
-  - [Lab 2.2: Four entry points (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_2_bias_entry_points.ipynb)
+  - [Lab 2.2: Four entry points](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_2_bias_entry_points.ipynb)
 - **Session 3: Measuring bias in a dataset before training**
   - Compare each group's share of the training data with its share of the population the model will serve
   - Compute label rates and missing-value rates by group, and the rows each cleaning step drops by group
   - Find a selective row drop and choose a repair that keeps the group
-  - [Lab 2.3: A bias profile of the training data (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_3_bias_profile.ipynb)
+  - [Lab 2.3: A bias profile of the training data](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_3_bias_profile.ipynb)
 - **Session 4: Naming the bias**
   - Match an observed gap to candidate bias types in the AI Bias Reference Guide
   - Design the check that separates two candidate causes
   - Say what the check leaves open and who decides the rest
-  - [Lab 2.4: Two gaps, two names (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_4_name_the_bias.ipynb)
+  - [Lab 2.4: Two gaps, two names](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_4_name_the_bias.ipynb)
 
 ### Day 3: Bias in use and the impact assessment
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ds-207/slides/day3.md
   - Tell the decision's real target from the proxy that the data records
   - Measure how far the proxy and the target disagree, by group
   - Choose a better label or a correction, and state what it still misses
-  - [Lab 3.1: Visits are not need (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_1_proxy_target.ipynb)
+  - [Lab 3.1: Visits are not need](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_1_proxy_target.ipynb)
 - **Session 2: Feedback loops**
   - Recognise a feedback loop in which a system's choices produce its next labels
   - Simulate several terms of retraining on the outcomes the system itself selected
   - Keep a share of decisions drawn by lot, and measure what it reveals
-  - [Lab 3.2: Three terms of retraining (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_2_feedback_loop.ipynb)
+  - [Lab 3.2: Three terms of retraining](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_2_feedback_loop.ipynb)
 - **Session 3: Automation bias and human review**
   - Measure whether reviewers add information: agreement, overrides, time per case and results on seeded cases
   - Tell a reviewer who rubber-stamps from a system that is simply right
   - Design a review that can disagree: a first look without the score, seeded cases and recorded reasons
-  - [Lab 3.3: Is the review real? (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_3_review_log.ipynb)
+  - [Lab 3.3: Is the review real?](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_3_review_log.ipynb)
 - **Session 4: The impact assessment for sensitive data**
   - Recognise when an analysis needs an impact assessment under the PDPL Implementing Regulation
   - Write the assessment's elements for a planned analysis: purpose and basis, data and sources, necessity, impacts with severity and likelihood, and measures
   - Name the changes in scope or design that trigger a new assessment, and choose the capstone engagement
-  - [Lab 3.4: Assess the referral model (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_4_impact_assessment.ipynb)
+  - [Lab 3.4: Assess the referral model](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_4_impact_assessment.ipynb)
 
 ### Capstone: Capstone: the responsible-practice pack
 
@@ -191,4 +191,4 @@ A responsible-practice pack for one of three synthetic engagements (minimised ex
 
 SDAIA Academy · Data Science Track · Responsible Data Practice in Analytical Work
 
-Course version 2027.2.0 · engine 1.0.4 · built 2026-12-15 · commit 7ce8abb
+Course version 2027.2.0 · engine 1.0.5 · built 2026-12-15 · commit 7ce8abb

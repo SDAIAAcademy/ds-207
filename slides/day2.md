@@ -170,7 +170,7 @@ Lab 2.1 · 25 min
 
 Apply a threshold rule, recover a suppressed cell from the totals, and repair the table.
 
-[D2_1_small_cells.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_1_small_cells.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_1_small_cells.ipynb)
 
 - [ ] Count the cells under the threshold in three draft tables (4 min)
 - [ ] Suppress them and log each cell with its reason (6 min)
@@ -284,7 +284,7 @@ Lab 2.2 · 25 min
 
 Mark four points where bias can enter the referral data, and measure two of them.
 
-[D2_2_bias_entry_points.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_2_bias_entry_points.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_2_bias_entry_points.ipynb)
 
 - [ ] Trace the referral rule's data from the event to the referral (5 min)
 - [ ] Mark four points where bias can enter (8 min)
@@ -421,7 +421,7 @@ Lab 2.3 · 25 min
 
 Profile the planned training table by group, run the cleaning steps one at a time, and find the step that removes one group.
 
-[D2_3_bias_profile.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_3_bias_profile.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_3_bias_profile.ipynb)
 
 - [ ] Compare group shares in the training table with the population (5 min)
 - [ ] Compute label rates by group (4 min)
@@ -535,7 +535,7 @@ Lab 2.4 · 25 min
 
 Match two observed gaps to bias types in the national guide and run the check that separates them.
 
-[D2_4_name_the_bias.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_4_name_the_bias.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_4_name_the_bias.ipynb)
 
 - [ ] Read the two gaps and their intervals (3 min)
 - [ ] Pick two candidate bias types for each gap (6 min)
