@@ -190,4 +190,4 @@ A responsible-practice pack for one of three synthetic engagements (sharing deci
 
 SDAIA Academy · Data Science Track · Responsible Data Practice and Conduct in Analytical Work
 
-Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 88e9b2b
+Course version 2027.1.0 · engine 1.0.4 · built 2026-12-14 · commit 88e9b2b
