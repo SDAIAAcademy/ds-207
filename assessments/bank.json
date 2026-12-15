@@ -250,7 +250,7 @@
         "Because it tells you something about every student in the programme",
         "It cannot: 14 is above the threshold",
         "Because a percentage is always less safe to publish than the count it was computed from",
-        "Because 14 is an even number"
+        "Because 14 is close to the threshold, so it should be suppressed as a precaution"
       ],
       "correct": [
         0
@@ -260,7 +260,7 @@
         "",
         "Believes the threshold is the only test",
         "Over-generalises from one case",
-        "Guesses at a rule with no meaning"
+        "Moves the threshold up instead of seeing that a rate of 100% describes every member"
       ],
       "lo": [
         "LO3"
