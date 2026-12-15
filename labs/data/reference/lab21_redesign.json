@@ -1,0 +1,16 @@
+{
+ "by_college": {
+  "Arts and Humanities": 73,
+  "Business": 100,
+  "Computing": 55,
+  "Engineering": 93,
+  "Health Sciences": 54,
+  "Science": 54
+ },
+ "by_group": {
+  "Saudi": 393,
+  "non-Saudi": 36
+ },
+ "cells_shown": 8,
+ "cells_suppressed": 0
+}

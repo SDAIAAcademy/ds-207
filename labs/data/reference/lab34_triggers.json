@@ -1,0 +1,18 @@
+{
+ "a": {
+  "applies": true,
+  "why": "Registered disability and remote accommodation come from the disability office: health data, which is sensitive."
+ },
+ "b": {
+  "applies": true,
+  "why": "The model links the student registry, the bridging programme's system, the attendance card system, the learning platform and the disability office."
+ },
+ "c": {
+  "applies": true,
+  "why": "Large-scale and repetitive (18,000 students every term), a newly adopted technology, and a list produced by automated processing decides whom an advisor sees."
+ },
+ "d": {
+  "applies": "decided by the assessment",
+  "why": "Whether serious harm is likely is what element f rates."
+ }
+}

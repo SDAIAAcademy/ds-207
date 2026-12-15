@@ -1,72 +1,71 @@
 ---
-course: "Responsible Data Practice and Conduct in Analytical Work"
+course: "Responsible Data Practice in Analytical Work"
 code: "DS-207"
-version: "2027.1.0"
+version: "2027.2.0"
 scope: "course"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-207/"
 ---
 
-# Responsible Data Practice and Conduct in Analytical Work
+# Responsible Data Practice in Analytical Work
 
-Handle an analytical request lawfully and fairly: test it against the PDPL, classify and share with conditions, release tables that single nobody out, compare groups honestly, document the work and hold the conversation that rescopes an unsafe request
+Handle personal data and fairness in an analysis: cut the extract to its purpose, carry out the rights that reach it, release tables that single nobody out, measure bias in the data before anyone trains on it, check proxies, feedback loops and human review, and write the impact assessment
 
-Participants handle an analytical engagement for a fictional university's student-success unit. They test requests against the Personal Data Protection Law (PDPL), classify the data and decide what may be shared with a government partner, suppress small cells in aggregate outputs, compare outcome and error rates across student groups, keep an analysis log and a datasheet, and handle three stakeholder conversations: scoping, pushing back on an unsafe request and explaining limits. Deeper de-identification and fairness audits are in DS-309.
+Participants handle an analytical engagement for a fictional university's student-success unit. They cut an extract to its purpose, treat the pseudonymised extract as the personal data it still is, carry out access, correction and consent-withdrawal requests, and decide what to destroy and what to retain. They suppress small cells in aggregate outputs, measure where bias enters the data before a model is trained (who is in it, who has labels, who each cleaning step drops) and name the bias with the national guide. On the last day they test a planned referral model for a proxy target, a feedback loop and automation bias in its human review, and write the privacy impact assessment that processing health data requires. The law's vocabulary comes from FN-106; measured re-identification risk, differencing attacks and fairness metrics for models are in DS-309.
 
 - **Audience:** Practitioners. Graduates and early-career analysts who have completed the FN courses or passed the placement test, and analysts moving into data science.
 - **Prerequisites:** FN-106 Responsible Data and AI Practice in the Kingdom; Computes rates and a confidence interval for a proportion by group in SQL or a dataframe; Has written a short analytical report for a non-specialist reader
-- **Case study:** Al-Qimam University, Student Success Unit: Al-Qimam University is a fictional public university with six colleges. Its Student Success Unit runs Awn, a rule that refers students to academic support from attendance and midterm marks, and its analyst is asked to evaluate the rule, publish tables, answer a government partner and serve three sponsors. All 18,000 student records are synthetic, generated with a fixed seed, and planted with the problems the labs find: identifiers in free-text notes, small cells that a subtraction recovers, attendance that is under-recorded for one group, marks that are missing for another, a gap that vanishes inside colleges, and a sharing request that asks for too much.
+- **Case study:** A public university, Student Success Unit: The case organisation is a fictional public university with six colleges. Its Student Success Unit runs a referral rule that refers students to academic support from attendance and midterm marks, and plans to replace it with a model trained on past terms. Its analyst evaluates the rule, answers students' requests about their data, publishes tables and prepares the training data and the impact assessment. All 18,000 student records are synthetic, generated with a fixed seed, and planted with the problems the labs find: identifiers in free-text notes, a student's rows in five copies, small cells that a subtraction recovers, attendance that is under-recorded for one group, marks that are missing for another, a cleaning step that drops one group, a label that stands in for need, and a review that rarely disagrees.
 
 ## Outcomes
 
-- LO1 (Awareness): Explain the PDPL principles and the classification and sharing rules an analysis engages, from lawful basis to data subjects' rights and transfer, given five analysis requests from the case
-- LO2 (Applied): Classify the datasets and outputs of an analysis and decide what may be shared, with whom and in what form, given the student records, a partner's sharing request and the classification policy
+- LO1 (Applied): Cut an analysis extract to what its purpose needs and recognise when a new request is a secondary use, given the 30-column student registry and a stated purpose
+- LO2 (Applied): Carry out access, correction and consent-withdrawal requests and the destroy-or-retain duty on a pseudonymised extract and every copy made from it, given a batch of requests and an inventory of copies
 - LO3 (Applied): Apply aggregation and small-cell suppression to results tables and check that no student can be singled out, given draft tables by college, nationality and disability status
-- LO4 (Applied): Analyse referral and error rates across student groups and report differences with their uncertainty and possible causes, given a support-referral rule and its results by group
-- LO5 (Applied): Prepare a datasheet and an analysis log that let a reviewer trace each result to its data, decisions and approvals, given the case analysis and a template
-- LO6 (Performance): Lead a stakeholder conversation that rescopes an unsafe or unclear request into a lawful, answerable question, and record the agreement, given a role-played sponsor asking for an individual-level risk list
+- LO4 (Applied): Measure where bias enters a dataset before a model is trained (who is in it, who has labels, who has values missing, who each cleaning step drops) and name the bias type behind a gap with the check that separates two candidates, given the referral data and the national bias guide
+- LO5 (Applied): Detect a proxy target, a feedback loop and automation bias in a referral system and propose the measurement that keeps each visible, given the rule's history and the advisors' review log
+- LO6 (Applied): Prepare a privacy impact assessment for an analysis of sensitive data, with impacts rated by severity and likelihood, measures, residual risk and the changes that trigger a new assessment, given a planned referral model and a template
 
-## Day 1: Lawful analysis
+## Day 1: Personal data in a dataset
 
-Test the request, cut the data, classify it and decide what a partner may have
+Cut the extract to its purpose, keep treating it as personal data, and carry out the rights and duties that reach it
 
-#### [day1#title] Lawful analysis
+#### [day1#title] Personal data in a dataset
 
-*SDAIA Academy · Responsible Data Practice and Conduct in Analytical Work*
+*SDAIA Academy · Responsible Data Practice in Analytical Work*
 
-Day 1: Test the request, cut the data, classify it and decide what a partner may have
+Day 1: Cut the extract to its purpose, keep treating it as personal data, and carry out the rights and duties that reach it
 
 Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · DS-207
 
-#### [day1#agenda] Lawful analysis
+#### [day1#agenda] Personal data in a dataset
 
 *Today*
 
-- **Session 1 · What the law asks of an analyst**: Name the rules a request engages, and know when to ask before touching data
-- **Session 2 · Purpose, minimisation and secondary use**: The purpose decides the fields; a new purpose is a new decision
-- **Session 3 · Classifying data and outputs**: Tables, charts and lists get a level, and the level sets the controls
-- **Session 4 · Sharing requests**: Judge a partner's request, then answer with a form of release and conditions
+- **Session 1 · Purpose, minimisation and secondary use**: The purpose decides the fields; a new purpose is a new decision
+- **Session 2 · Pseudonymised data and its rights**: A project pseudonym hides the registry number, not the student: access and correction requests still reach every row and every copy
+- **Session 3 · Withdrawal: what stops, what stays**: Withdrawal stops processing that rests on consent from now on; it does not undo lawful past work or reach data held on another basis
+- **Session 4 · Destroy or retain**: Destroy when the purpose ends, keep only what a law requires or what identifies nobody, and prove it with a log
 
-#### [day1#the-case] One unit, one rule, one analyst and a week of requests
+#### [day1#the-case] One unit, one rule, one analyst and every copy the work leaves
 
 *The case*
 
-- **Al-Qimam University**: a fictional public university, six colleges, 18,000 students
-- **The Student Success Unit** runs **Awn**, a rule that refers students to academic support
+- **A public university** (the case organisation): fictional, six colleges, 18,000 students
+- **The Student Success Unit** runs **a referral rule** that refers students to academic support
 - **You are the unit's analyst**
 - Every record is synthetic, made with a fixed seed
 
 | Role | Part in the case |
 | --- | --- |
-| Director of the unit | Decides whether to extend Awn |
-| Vice-rector for academic affairs | A sponsor |
-| Dean of engineering | A sponsor with a vague brief |
+| Director of the unit | Decides whether to extend the referral rule |
 | Registrar | Data owner of the student records |
-| Data protection officer | Decides on sensitive data and new purposes |
-| Partnerships liaison | Speaks for a government partner |
+| Data protection officer | Decides on new purposes; holds the keys |
+| Advising office | Contacts referred students |
+| Reviewer | Checks each release and each log |
 
-#### [day1#awn-rule] Awn refers a student on two signals
+#### [day1#referral-rule] The referral rule refers a student on two signals
 
 *The rule under study*
 
@@ -75,7 +74,7 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 3. **Referral** an advisor contacts the student
 
 - **18,000** students this term
-- **2,040** referred by Awn
+- **2,040** referred by the rule
 - **2,191** ended the term struggling
 
 #### [day1#setup-check] Prove your setup in two minutes
@@ -87,146 +86,19 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 > **What you need.** Python and pandas. No lab calls a model, needs a key or downloads anything beyond the repository.
 
-#### [day1#from-fn106] The pre-work gave you the instruments; this course is about using them at a desk
+#### [day1#from-fn106] You met the law in FN-106; here you apply it to one dataset and its copies
 
 *Where you start*
 
-- **You know.** The PDPL's vocabulary, the four classification levels, the eight sharing principles, what a pseudonym does and does not hide.
-- **You practise here.** Testing a request, cutting an extract, classifying outputs, releasing tables, comparing groups, documenting, saying no with an alternative.
-- **Later, in DS-309.** Measured re-identification risk, differential privacy, synthetic data, fairness audits of models, model cards.
+- **You met in FN-106.** The Personal Data Protection Law (PDPL), lawful bases, the rights and the 30-day answer, retention, a keyed-hash pseudonym.
+- **You do here.** Cut an extract, answer requests, handle a withdrawal, end every copy.
+- **Later, in DS-309.** Measured re-identification risk, privacy-preserving release, fairness metrics of models.
 
-### Session 1: What the law asks of an analyst
+### Session 1: Purpose, minimisation and secondary use
 
-#### [day1#s1] What the law asks of an analyst
+#### [day1#s1] Purpose, minimisation and secondary use
 
 *Session 1*
-
-- Name the PDPL rules an analysis request engages, from lawful basis to transfer
-- Distinguish analysis inside the collection purpose from a new purpose, a disclosure and a transfer
-- Decide which requests go to the data protection officer before any data is touched
-
-#### [day1#analysis-is-processing] Every step of an analysis is "processing" in the law
-
-*The first idea*
-
-- The PDPL's definition lists **collecting, storing, linking, using, disclosing, sharing, publishing and destroying**
-- A query, a join, a chart and an email attachment are each on that list
-- The **University is the controller**: it sets the purpose. You act for it
-- So the question is never "is this analysis?" but **"which rules does this step engage?"**
-
-- **At Al-Qimam.** Pulling 30 columns "to have a look" is collecting and storing. Joining the counselling register is linking. Sending a table to a dean is disclosing inside the controller; sending it to the Observatory is disclosing outside it.
-
-#### [day1#four-kinds] Four kinds of request, four gates
-
-*Sort the request first*
-
-| The request is | The gate | In the case |
-| --- | --- | --- |
-| Inside the collection purpose | The purpose students were told | Does Awn reach struggling students? |
-| A new internal purpose | Only the cases Article 10 lists | A dean wants names with counselling visits |
-| A disclosure to another entity | Only the cases Article 15 lists | The Observatory wants records |
-| A transfer outside the Kingdom | Article 29 and the transfer regulation | An upload to a notebook service abroad |
-
-> **Method.** Name the kind before you argue about the data. The kind tells you which article to open.
-
-#### [day1#lawful-basis] A university's analysis rarely rests on consent
-
-*Lawful basis*
-
-- Consent is the default, and Article 6 lists cases that need none
-- **An agreement the student is party to**, or another law: enrolment, teaching, assessment, support
-- **Legitimate interest** of the controller: never for sensitive data
-- **Advertising** sent to a person needs prior consent, whatever else is true
-
-> **What goes wrong.** "They agreed to the terms at registration" used as a basis for anything. The basis covers the purposes in the notice. A new purpose needs its own gate.
-
-#### [day1#statistics-without-consent] Statistics without consent are allowed, on four duties
-
-*The analyst's own article*
-
-- **The law allows it when.** the data does not specifically identify the person, or the evidence of identity is destroyed before the data is disclosed (not for sensitive data), or another law or an agreement requires it.
-
-1. State the purpose in the **record of processing**
-2. Collect only the **minimum** the purpose needs
-3. **Pseudonymise** wherever the purpose can still be met
-4. Make sure the work has **no negative impact** on the people in the data
-
-#### [day1#sensitive-data] Health data sits in three ordinary-looking columns
-
-*Sensitive data*
-
-| Column | Why it is health data |
-| --- | --- |
-| `disability_type` | A health condition, stated |
-| `counselling_visits` | A health service received |
-| `advisor_note` | Free text: surgery, treatment, a hearing aid |
-
-- The PDPL's sensitive kinds include **health data**, ethnic origin, beliefs, criminal and biometric data
-- Health data: access for the **fewest staff** who need it to provide the service
-- Legitimate interest never covers it
-- A **registered or none** flag is still health data
-
-#### [day1#rights-and-retention] A student can ask what you hold, and the extract has an end date
-
-*Rights and retention*
-
-- **Rights:** to be informed, to access, to get a copy, to correct, to have data destroyed when no longer needed
-- The University answers within **30 days**
-- **Retention:** destroy personal data when the purpose is met; data that no longer identifies anyone may be kept
-
-- **What this means at your desk.** Know where every copy of an extract is. Give each extract a destruction date in the log. Keep the pseudonym key in the unit, so a student's rows can be found for an access request and nowhere else.
-
-#### [day1#disclosure-transfer-breach] Three words that are not synonyms: disclosure, transfer, breach
-
-*When data leaves*
-
-- **Disclosure.** Someone outside the controller gets access. Allowed only in listed cases, such as a public entity asking for a public-interest purpose.
-- **Transfer.** The data is processed outside the Kingdom. Needs an adequate level of protection or approved safeguards, and the minimum data.
-- **Breach.** Access nobody allowed: a lost laptop, a file sent to the wrong list. The University notifies the authority within 72 hours where harm is expected.
-
-> **Your part in a breach.** Tell the data protection officer at once. The 72 hours run from when the University knows, and you are the University.
-
-#### [day1#ask-the-dpo] The analyst prepares the decision; the data protection officer owns the hard ones
-
-*Who decides*
-
-- She monitors how the law is applied and supervises impact assessments
-- She receives data subjects' requests and reports breaches
-- She keeps the **record of processing** up to date
-
-- **Rule of thumb.** Inside the collection purpose: proceed, minimise, record. Anything else (a new purpose, sensitive data, a disclosure, a transfer, advertising): to her **before** any data is touched, with your note attached.
-
-#### [day1#check-kind-of-request] Which gate does this request pass through?
-
-*Checkpoint*
-
-**Question:** The alumni office asks the analyst for the grade averages of last year's graduates, to invite the top tenth to a paid executive programme run with a private partner. Which rule decides the answer?
-
-- A. Purpose limitation is satisfied, because the data stays inside the University
-- B. The sensitive-data rule, because grades are sensitive data
-- C. Purpose limitation and marketing consent: a new purpose that is advertising
-- D. The disclosure rule, because the alumni office is another entity
-
-#### [day1#lab-1-1] Five requests, which rules
-
-Lab 1.1 · 25 min
-
-Map five requests to the PDPL principles they engage, and write the note that says so for one of them.
-
-[D1_1_five_requests.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_1_five_requests.ipynb)
-
-- [ ] Read the five requests and the privacy notice (4 min)
-- [ ] Name the kind of processing each request is (5 min)
-- [ ] Mark the rules each request engages (8 min)
-- [ ] Flag the requests that go to the data protection officer (3 min)
-- [ ] Write the note for one request (5 min)
-- [ ] ✱ Stretch: Add a sixth request: a student asks for a copy of her data used in the analysis
-
-### Session 2: Purpose, minimisation and secondary use
-
-#### [day1#s2] Purpose, minimisation and secondary use
-
-*Session 2*
 
 - Write a purpose precise enough to decide each field against
 - Cut an extract to the fields the purpose needs, keeping, coarsening or dropping each with a reason
@@ -236,23 +108,22 @@ Map five requests to the PDPL principles they engage, and write the note that sa
 
 *Purpose*
 
-- **Too loose to decide anything.** "Understand student success." Every one of the 30 columns might help with that.
-- **Precise enough to cut with.** "Evaluate whether Awn's referrals in term 1 reached the students who ended the term struggling, by college and level, to decide whether to extend the rule."
+- **Too loose to decide anything.** "Understand student success." Every one of the 30 columns might help.
+- **Precise enough to cut with.** "Evaluate whether the referral rule's term 1 referrals reached the students who ended it struggling, by college and level, to decide on extending it."
 
 - It names the **decision**, the **population**, the **measure** and the **breakdown**
-- The law: collect for purposes directly related to the controller's own, and process only for those
 
 #### [day1#keep-coarsen-drop] Every field gets one of three verdicts
 
 *Minimisation*
 
-- **Keep.** The purpose needs it as it is: the rule's inputs, its output, the outcome, the breakdown.
-- **Coarsen.** The purpose needs a rougher form: a band for a date, a flag for a grade, a pseudonym for a student number.
+- **Keep.** The purpose needs it as it is.
+- **Coarsen.** The purpose needs a rougher form: a band, a flag, a pseudonym.
 - **Drop.** The purpose does not need it. "It might be useful" is not a need.
 
-> **The legal test.** Content limited to the minimum necessary for the purpose, and nothing that identifies a person once the purpose is achieved.
+> **The legal test.** Content limited to the minimum necessary for the purpose.
 
-#### [day1#thirty-to-eight] The Awn evaluation needs 8 of the registry's 30 columns
+#### [day1#thirty-to-eight] Evaluating the rule needs 8 of the registry's 30 columns
 
 *From the lab's run*
 
@@ -264,44 +135,29 @@ Map five requests to the PDPL principles they engage, and write the note that sa
 
 - **Kept:** college, level, admission route, attendance, midterm mark, referral, outcome
 - **Coarsened:** the student number, into a project pseudonym
-- **Dropped:** names, identity numbers, contacts, addresses, bank accounts, health fields, notes, and the exact term grade
+- **Dropped:** identity, contact, health, bank and free-text fields, and the exact term grade
 
-#### [day1#free-text] Pattern rules find the identifiers that have a shape, and miss the rest
+#### [day1#free-text] Pattern rules find identifiers that have a shape, and miss the rest
 
 *Personal data detection*
 
-| In 2,400 advisor notes | Notes | Found by a pattern? |
+| In 2,400 advisor notes | Notes | Pattern finds it? |
 | --- | --- | --- |
 | A mobile number | 180 | Yes |
 | An identity number | 70 | Yes |
 | A health remark | 210 | No |
 | Another student's name | 80 | No |
 
-```python
-re.search(r"\b05\d{8}\b", note)     # phone
-re.search(r"\b[12]\d{9}\b", note)   # identity
-```
-
 > **So.** A free-text column is dropped whole, not cleaned. Detection tools (regular expressions, Presidio) lower the risk; they do not certify a text.
-
-#### [day1#pseudonym-is-personal] "Anonymised" has a legal meaning, and your extract does not meet it
-
-*A word used loosely*
-
-- **Pseudonymised.** Identifiers replaced by a code. Someone holds the key, and each row is still one student. **Still personal data.** Every rule still applies.
-- **Anonymised.** Re-identification is **impossible**, the controller has assessed that, and keeps assessing it as methods change. Only then is it no longer personal data.
-
-> **At your desk.** Say "pseudonymised extract". Use a keyed hash with a key for this project only, so two extracts cannot be joined.
 
 #### [day1#secondary-use] A new purpose for old data is a new decision
 
 *Secondary use*
 
 - **Secondary use:** using data for a purpose other than the one it was collected for
-- The PDPL allows it only in listed cases: consent, a public entity acting in the public interest, data that no longer identifies anyone, and a few more
-- The **General Rules for Secondary Use of Data** govern requests between entities for the public interest or for research
+- Allowed only in listed cases, such as consent or a public entity acting in the public interest
 
-- **What the Rules ask of an applicant.** A legitimate purpose that is not profit-seeking. Only the minimum data for it. A request to the entity that is the source of the data, or proof of its approval. A rejection must give its reasons.
+- **The General Rules for Secondary Use of Data.** For requests between entities: a legitimate purpose that is not profit-seeking, the minimum data, and the source entity's approval.
 
 #### [day1#minimisation-log] The cut is a decision, so it leaves a log
 
@@ -309,31 +165,31 @@ re.search(r"\b[12]\d{9}\b", note)   # identity
 
 | Field | Decision | Reason |
 | --- | --- | --- |
-| `student_id` | coarsen | A project pseudonym keeps one row per student without the registry number |
-| `admission_route` | keep | Bridging-year entrants have no midterm mark; needed to read the rule's result |
+| `student_id` | coarsen | A project pseudonym keeps one row per student |
+| `admission_route` | keep | Bridging-year entrants have no midterm mark |
 | `term_gpa` | drop | The outcome flag already says struggled or not |
-| `advisor_note` | drop | Free text: cannot be checked field by field |
+| `advisor_note` | drop | Free text cannot be checked field by field |
 
-> **Who reads it.** The data owner who approves the extract, the reviewer who audits it, and you, six months later.
+> **Who reads it.** The data owner, the reviewer, and you, six months later.
 
 #### [day1#check-minimise] Which extract fits the purpose?
 
 *Checkpoint*
 
-**Question:** Purpose: "report the share of first-year students who end the term struggling, by college". Which extract is the minimum that serves it?
+**Question:** Purpose: "report the share of first-year students who end the term struggling, by college". Which extract is the minimum?
 
 - A. A pseudonym, the college, the level and the outcome flag, for first-year students
-- B. The same, plus the student number and email in case a college wants to follow up
+- B. The same, plus the student number and email in case a college follows up
 - C. The college, the level, the exact term grade and the date of birth
-- D. The college, the level and the outcome flag for all 18,000 students, filtered later
+- D. The college, the level and the outcome flag for all 18,000 students
 
-#### [day1#lab-1-2] Cut the extract
+#### [day1#lab-1-1] Cut the extract
 
-Lab 1.2 · 25 min
+Lab 1.1 · 25 min
 
 Cut an extract to the fields the purpose needs, recording why, and find the identifiers hiding in free text.
 
-[D1_2_cut_extract.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_2_cut_extract.ipynb)
+[D1_1_cut_extract.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_1_cut_extract.ipynb)
 
 - [ ] Read the purpose and the 30 columns of the registry (3 min)
 - [ ] Decide keep, coarsen or drop for each field, with a reason (8 min)
@@ -342,308 +198,454 @@ Cut an extract to the fields the purpose needs, recording why, and find the iden
 - [ ] Write the minimisation log (3 min)
 - [ ] ✱ Stretch: Decide the fields again for a second purpose, the partner's study, and say what makes it a secondary use
 
-### Session 3: Classifying data and outputs
+### Session 2: Pseudonymised data and its rights
 
-#### [day1#s3] Classifying data and outputs
+#### [day1#s2] Pseudonymised data and its rights
+
+*Session 2*
+
+- Explain why a pseudonymised extract is still personal data, and what would make it anonymous
+- Find a requester's rows in the extract and in every file made from it, through the holder of the key
+- Answer an access request and a correction within the deadline: restrict while checking, correct, and notify those who received the data
+
+#### [day1#pseudonym-is-personal] "Anonymised" has a legal meaning, and your extract does not meet it
+
+*A word used loosely*
+
+- **Pseudonymised.** Identifiers replaced by a code. Someone holds the key, and each row is still one student. **Still personal data.**
+- **Anonymised.** Re-identification is **impossible**, the controller has assessed that, and keeps assessing it. Only then is it no longer personal data.
+
+> **At your desk.** Say "pseudonymised extract". Every right still applies.
+
+#### [day1#key-finds-rows] The key that keeps it personal data is also how you find a student's rows
+
+*The other side of the key*
+
+1. **Request** a student number, verified
+2. **Key holder** the officer's office computes the project code
+3. **Rows** found in every file that uses that code
+
+> **Separation.** The analyst never holds the key. The key holder answers one lookup per request.
+
+#### [day1#every-copy] Every copy made from the extract holds the student's rows
+
+*Where the rows are*
+
+| Copy | Identifier | Held by |
+| --- | --- | --- |
+| Analysis extract | project code | the unit |
+| Advisor worklist | student number | advising office |
+| Low-attendance export | project code | analyst's laptop |
+| Bridging-year rows | another project's code | bridging programme office |
+| Engineering tutoring list | student number | tutoring programme |
+
+#### [day1#what-requests-ask] Each request turns into work on the data
+
+*From right to task*
+
+| Request | The analyst's work | Today |
+| --- | --- | --- |
+| Access | Find the rows in every copy; send a readable copy | Session 2 |
+| Correction | Restrict, verify, correct every copy, notify | Session 2 |
+| Consent withdrawal | Stop what rests on consent; keep the rest | Session 3 |
+| Destruction | Destroy, or keep with a reason | Session 4 |
+
+#### [day1#access-copy] An access answer is a readable copy of the student's data, and only theirs
+
+*Access*
+
+- A commonly used electronic format; printed if feasible
+- One row per file that holds the student, with who holds it
+- No data that identifies another person
+
+- **Our practice.** Leave out the project codes. They are internal keys, not the student's data, and they teach readers what a code looks like.
+
+#### [day1#another-student] A remark in the requester's worklist row names a second student
+
+*The rows of one student mention another*
+
+- **In the worklist.** "Attends with S017078; both missed the lab sessions in week 6."
+- **In the answer.** "Attends with [another student]; both missed the lab sessions in week 6."
+
+> **The rule.** Access must not adversely affect others' rights or disclose data that identifies another individual.
+
+#### [day1#correction-steps] A contested mark: restrict, verify, correct, notify
+
+*Correction*
+
+1. **Restrict** keep the rows, stop using them
+2. **Verify** check the evidence, then destroy it
+3. **Correct** in every copy
+4. **Notify** each party it was disclosed to
+
+> **In the lab.** Recorded 1.96, the marked script shows 3.40. Three copies hold the mark; two of them went to other offices.
+
+#### [day1#correction-ripples] A corrected mark changes what the analysis says
+
+*After the correction*
+
+**1.96 → 3.40** midterm mark, corrected
+
+- With the right mark and 80% attendance, the rule would not have referred this student
+- The referral happened; its record stays true
+- The evaluation now counts one referral caused by a recording error
+
+#### [day1#deadlines] Thirty days, one extension, and every request recorded
+
+*Deadlines*
+
+- **16 Nov** access request received
+- **16 Dec** answer due, 30 days
+- **15 Jan** latest, with one extension
+
+> **The extension.** Up to 30 more days, for disproportionate effort or many requests, told to the student in advance with the reason.
+
+#### [day1#identity-check] A caller with the right details is not a verified requester
+
+*Who is asking*
+
+- **The call.** A parent asks why an adult student was referred and what her marks are. The parent knows her number and birth date.
+- **The answer.** No data given. Explain how the student can ask through a verified channel. Log the call.
+
+#### [day1#request-log] The request log shows each right was answered on time
+
+*The evidence*
+
+| Id | Received | Kind | Identity | Due | Outcome |
+| --- | --- | --- | --- | --- | --- |
+| RQ-01 | 16 Nov | access | portal | 16 Dec | Copy from 4 files |
+| RQ-02 | 18 Nov | correction | student card | 18 Dec | 3 copies corrected, 2 offices told |
+| RQ-03 | 19 Nov | access by another | not verified | 19 Dec | Refused, channel explained |
+
+#### [day1#check-rights] Where do you look for the student's rows?
+
+*Checkpoint*
+
+**Question:** A verified student asks for their data. The extract uses a project code; a copy sent to another office used a second code. What do you search?
+
+- A. Only the files that carry the student number
+- B. The student number and the evaluation's code, in every file
+- C. Every file in the inventory, with the key holder's code for each project
+- D. The unit's own files; the other office answers for its copy
+
+#### [day1#lab-1-2] Access and correction through the key
+
+Lab 1.2 · 25 min
+
+Find one student's rows in five files through the key holder, answer an access request and carry out a correction with its notices.
+
+[D1_2_rights_requests.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_2_rights_requests.ipynb)
+
+- [ ] Read the three requests and the inventory of copies (4 min)
+- [ ] Find the requester's rows through the key holder's lookup (6 min)
+- [ ] Answer the access request without disclosing another student (5 min)
+- [ ] Restrict, verify and correct a contested mark, then list who to notify (6 min)
+- [ ] Log each request with its dates and deadline (4 min)
+- [ ] ✱ Stretch: A correction changes a count in a table that was already released: decide whether the release is reissued, and log why
+
+### Session 3: Withdrawal: what stops, what stays
+
+#### [day1#s3] Withdrawal: what stops, what stays
 
 *Session 3*
 
-- Classify a dataset or an output with the impact questions of the Data Classification Policy
-- Apply the highest-level rule to combined data and say when an aggregate can be Public
-- Name the control each level requires, including what may be entered into an AI tool
+- Tell which datasets of an analysis rest on consent and which rest on another legal basis
+- Apply a withdrawal to the next run of an analysis, to the files that hold the student's rows and to the parties who received them
+- Explain why results computed before the withdrawal stay lawful, and what changes at the next refresh
 
-#### [day1#outputs-are-data] A table, a chart and a list are data, and each needs a level
+#### [day1#survey-case] An optional survey, run on consent, linked to the extract
 
-*The idea of this session*
+*The case*
 
-- The policy covers all data a public entity **receives, produces or manages**, in any form
-- An output does **not inherit** the level of its source
-- Classify **when you create it**: until someone does, it is treated as Restricted
+- **1,200** students answered
+- **15 Nov** first results published
+- **37** withdrew, from 20 Nov
 
-- **In the Awn evaluation.** One Restricted registry produces a Restricted extract, a Restricted worklist, a Restricted draft table and, after approval, a Public table of referral rates by college.
+- Wellbeing score, stress and sleep: health-related, so consent was explicit
+- Answers joined to college and referral through the project code
 
-#### [day1#four-levels-recap] The level follows the impact of disclosure
+#### [day1#basis-per-file] Withdrawal reaches what rests on consent, file by file
 
-*Recap from the pre-work*
+*First question*
 
-| Level | Impact | What it looks like at a university |
+| File | Basis | Withdrawal reaches it? |
 | --- | --- | --- |
-| Top Secret | High | Not in a student-success unit |
-| Secret | Medium | Not in a student-success unit |
-| Restricted | Low | Student records, the extract, a named worklist, a draft with small cells |
-| Public | None | The timetable, a released table of rates by college |
+| Survey answers | consent | Yes |
+| Answers joined to the extract | made from the answers | Yes |
+| Counselling contact list | consent | Yes |
+| Analysis extract | support duties | No |
+| Published report | identifies nobody | No |
+| Drive backup | copies | Follows its files |
 
-> **Why not Secret?** The policy rates the disclosure of an individual's personal information as a low impact. Low impact leads to Restricted or Public.
+#### [day1#what-stops] From the withdrawal on, consent-based processing stops
 
-#### [day1#low-impact-route] Low impact needs two more questions
+*What stops*
 
-*Restricted or Public?*
+- Stop without undue delay
+- Consent was the only basis for the answers, so they are **destroyed**, not only skipped
+- Files made from them go with them
 
-1. **Impact is low** harm to individuals is limited and short-term
-2. **Would disclosure conflict with a law?** Yes: Restricted
-3. **Do the benefits of openness outweigh the harm?** Yes: Public. No: Restricted
+> **Not enough.** A filter in the notebook leaves the rows on the drive.
 
-- **The extract.** Rows about single students. Disclosure would break the PDPL. Restricted at the first question.
-- **Rates by college.** Nobody is identified, no law is broken, publishing helps students and the public. Public.
+#### [day1#what-stays] Work done before the withdrawal stays lawful
 
-#### [day1#highest-level] A joined file takes the highest level of its parts
+*What stays*
 
-*Combined data*
+- **The published report.** Published 15 Nov, before every withdrawal. It is not recalled.
+- **The registry extract.** Rests on another basis. The student's row stays; only the survey link goes.
 
-1. **Timetable** Public
-2. **joined to the registry** Restricted
-3. **Attendance by time of day, per student** Restricted
+#### [day1#consent-design] Ask for consent only where consent is the basis
 
-- The policy's fourth principle: the **highest level of protection** for an integrated dataset
-- The reverse also happens: an **aggregate** of Restricted rows can be Public
-- So the level is set for each output, by what that output would reveal
+*A design lesson*
 
-#### [day1#controls-by-level] The level tells you how to mark, open, store, send and end the data
+- **Consent you do not need.** If the registry data were also put "on consent", a withdrawal would seem to reach the referral rule itself.
+- **Consent that fits.** An optional survey the student may refuse with no effect on their studies.
 
-*Controls*
+#### [day1#next-refresh] New figures are computed on 1,163 respondents
 
-| Control | Restricted item | Public item |
+*The next refresh*
+
+| Figure | Published | Refresh |
 | --- | --- | --- |
-| Protective marking | Marked on the file and in the email | None needed |
-| Access | Need to know, least privilege | Open |
-| Storage | Not left unattended; encrypted | Anywhere |
-| Sharing | An agreed secure channel | Any channel |
-| Retention and disposal | On the schedule, disposal logged | On the schedule |
-| Before release | Second-person check, owner's approval | Done |
+| Mean wellbeing, referred | 5.36 | 5.35 |
+| Mean wellbeing, not referred | 6.49 | 6.51 |
+| High stress, Computing | 20.4% | 21.4% |
 
-#### [day1#ai-tools] Only Public data goes into a generative AI tool
+> **Small is not the reason.** The report stays because it was lawful when made.
 
-*What may go into AI tools*
+#### [day1#as-easy] Withdrawing must be as easy as consenting
 
-**Analyst:** Here are 200 rows of the extract. Summarise the patterns by college.
+*How they withdrew*
 
-**Hosted assistant (weak example):** Happy to help. I have stored your file...
+- **16** at the advising desk
+- **12** in the survey portal
+- **9** by email
 
-- Government employees enter **nothing classified Restricted or higher**, and nothing unclassified
-- A pseudonymised extract is Restricted: **no**
-- A released table of rates: **yes**
-- Asking for **code** without pasting data: yes
+> **So.** A desk request counts the day it is made. Nobody is sent back to the form.
 
-#### [day1#who-classifies] You propose a level; the data owner classifies; a reviewer checks
+#### [day1#notify-recipients] Tell each recipient, and ask it to destroy the rows
 
-*Roles and time*
+*Data that left the unit*
 
-1. **Analyst** proposes a level and controls for each output
-2. **Data owner** (the registrar) classifies
-3. **Reviewer** in the data management office checks within a month
+- **Counselling service.** Received 103 contact rows; 9 belong to students who withdrew. Ask it to stop and destroy them, and to confirm.
+- **Drive backup.** Not edited. The destroyed answers age out on its 90-day cycle.
 
-> **Levels change.** Set the trigger when you classify: "Restricted until the release is approved", "Public from the publication date". Record it in the register.
+#### [day1#withdrawal-log] One log line per withdrawal
 
-#### [day1#check-classify-output] What level is this output today?
+*The evidence*
+
+| Respondent | Received | Channel | Answers | Counselling |
+| --- | --- | --- | --- | --- |
+| W0031 | 20 Nov | survey portal | destroyed | not held |
+| … | … | … | … | … |
+| **37 lines** | 37 destroyed | 9 asked to destroy |  |  |
+
+#### [day1#check-withdraw] What does a withdrawal change?
 
 *Checkpoint*
 
-**Question:** You compute a table of registered-disability counts by college and nationality group from the pseudonymised extract. Two cells are under 10 and one is 1. Nobody has reviewed it. What is its level now?
+**Question:** A respondent withdraws after the report is published. The student also has a row in the registry extract. What changes?
 
-- A. Public, because it is an aggregate with no names
-- B. Restricted, because every output of a Restricted source stays Restricted
-- C. Secret, because it contains health data
-- D. Restricted, because a cell of 1 can single out a student, until it is suppressed and checked
+- A. The report is recalled and the extract row is deleted
+- B. The survey answers are destroyed; the report and the extract row stay
+- C. The answers are excluded from new analyses but kept on file
+- D. The answers are destroyed and the extract row too
 
-#### [day1#lab-1-3] Classify and control
+#### [day1#lab-1-3] Thirty-seven withdrawals
 
 Lab 1.3 · 25 min
 
-Classify four datasets and three outputs and name each control.
+Apply 37 consent withdrawals to a survey linked to the extract: what stops, what is destroyed, who is told, and which numbers change.
 
-[D1_3_classify_control.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_3_classify_control.ipynb)
+[D1_3_consent_withdrawal.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_3_consent_withdrawal.ipynb)
 
-- [ ] Run the impact questions on the four datasets (7 min)
-- [ ] Classify the three outputs (6 min)
-- [ ] Apply the highest-level rule to a joined file (3 min)
-- [ ] Name the controls for each item (6 min)
-- [ ] Decide what may be entered into an AI tool (3 min)
-- [ ] ✱ Stretch: Set a declassification trigger for the referral table and say who approves it
+- [ ] Sort the study's files by their legal basis (4 min)
+- [ ] Remove the withdrawn students from the consent-based files and rerun the analysis (7 min)
+- [ ] Decide which released numbers stay and which change at the next refresh (6 min)
+- [ ] List the recipients to notify and the destruction requests to send (4 min)
+- [ ] Log the withdrawals with their dates (4 min)
+- [ ] ✱ Stretch: One withdrawing student is also in the registry extract used to evaluate the referral rule: decide what the withdrawal changes there
 
-### Session 4: Sharing requests
+### Session 4: Destroy or retain
 
-#### [day1#s4] Sharing requests
+#### [day1#s4] Destroy or retain
 
 *Session 4*
 
-- Assess a sharing request against the tests of the Data Sharing Policy and the rules for secondary use
-- Choose the form of release: record level, pseudonymised or aggregate
-- Draft approval conditions under the policy's control headings and name who signs
+- Decide for each copy of an analysis whether to destroy it, retain it until a stated date, or keep it because it identifies nobody
+- Find the copies an analysis leaves behind: extracts, notebook outputs, exports, attachments and backups
+- Write destruction log entries that a reviewer can check
 
-#### [day1#sharing-is-expected] The policy expects you to share, and tells you how
+#### [day1#purpose-ends] When the purpose is met, the data that served it goes
 
-*The starting point*
+*The end of a purpose*
 
-- Its first principle is a **data sharing culture**: entities share what they produce
-- The other seven principles are the conditions: legitimate purpose, authorised access, transparency, accountability, security, ethical use, one source of truth
-- For personal data the **PDPL's disclosure cases** apply on top
+**10 Dec** evaluation report approved
 
-- **The analyst's part.** You will be the person who knows what the data contains. You prepare the assessment and the conditions. The data management office decides, with the data protection officer.
+- Destroy without undue delay once the data is no longer needed for its purpose
+- Every copy, including backups
 
-#### [day1#parties-and-route] A request has three roles and one front door
+#### [day1#reasons-to-keep] Three reasons a copy may outlive the purpose
 
-*Parties and route*
+*The exceptions*
 
-| Role | In the case |
+- **It identifies nobody.** Released, checked aggregates may be kept.
+- **A rule sets a period.** Keep for that period or until the purpose is met, whichever is longer, then destroy.
+- **A court case.** Keep what is closely related until the procedure ends.
+
+#### [day1#three-verdicts] Every copy gets one of three verdicts
+
+*Twelve copies*
+
+- **7** destroy
+- **2** retain for a set period
+- **3** keep: identifies nobody
+
+- **Retain:** the advisor worklist (records schedule) and the request log (five years)
+- **Keep:** the released table, the report and the minimisation log
+
+#### [day1#working-files] Working files are the copies nobody thinks of as data
+
+*What goes*
+
+| Copy | Why it is personal data |
 | --- | --- |
-| Data requester | Masarat Labour Market Observatory |
-| Data sharing entity | Al-Qimam University |
-| Data source entity | The University for marks; another entity for identity numbers |
+| Analysis extract | Pseudonymised rows |
+| Low-attendance export | Pseudonymised rows |
+| Evaluation notebook | Prints 20 rows in its outputs |
+| Emailed draft table | Small cells, in two mailboxes |
 
-- The front door is the **data management office**, never an analyst's inbox
-- Requests for analytical purposes go to the **National Data Bank** first
-- Between government entities: the **controls template**. With a private entity: a **data sharing agreement**
+#### [day1#disclosed-copies] You cannot delete another office's copy; you notify and ask
 
-#### [day1#three-tests] Three tests decide whether sharing can go ahead
+*Copies sent away*
 
-*The assessment*
+1. **Notify** the bridging office and the tutoring programme
+2. **Ask** destroy by the due date
+3. **Record** the confirmation in the log
 
-- **1 · Legitimate purpose.** A legal basis or a justified operational need. For the Observatory: its mandate, a public-interest purpose. **Met.**
-- **2 · Minimum data.** Only what the purpose needs. It asked for 11 fields of all 18,000 students. **Not met.**
-- **3 · The source's consent.** Needed for fields the University is not the source of. **Met with conditions.**
+#### [day1#missed-copies] The project folder holds four copies nobody listed
 
-> **Time.** The office assesses within 10 business days and gives its reasons in writing. A rejected request may be corrected and sent again.
+*The folder knows more than the inventory*
 
-#### [day1#form-of-release] Choose the least revealing form that still serves the purpose
-
-*In what form*
-
-| Form | What leaves | Serves a linkage study? |
-| --- | --- | --- |
-| Aggregate | Counts and averages by programme | No |
-| Pseudonymised | Rows under a code only the University can reverse | No |
-| Record level, minimised | Rows with the identity number and the few fields needed | Yes |
-
-- **11 × 18,000** fields and students asked for
-- **5 × 3,612** offered: final-year students, five fields
-
-#### [day1#eight-headings] Eight headings turn "yes, but" into something signable
-
-*The conditions*
-
-1. **Legal basis:** the purpose, and no other use
-2. **Authorisation:** named people, need to know
-3. **Data type:** the fields, the format, the detail
-4. **Pre-processing:** masking, aggregation before or after
-
-5. **Sharing means:** the channel; retention and destruction
-6. **Usage and protection:** the level, limits, onward use
-7. **Duration and termination:** end date, what happens then
-8. **Liability:** who answers for what
-
-> **Read the request for its weak points.** "By email", "and its contractors", "a consulting firm", "kept for future studies": each one becomes a condition.
-
-#### [day1#who-signs] The level of the data decides who signs
-
-*The decision record*
-
-| Level of the shared data | Who signs for the sharing entity |
+| Path | What it holds |
 | --- | --- |
-| Secret, Top Secret | The head of the entity or a delegate |
-| Restricted | The director of the data management office |
-| Public | No assessment or agreement needed |
+| `exports/extract_final_v2.csv` | A second copy of the extract |
+| `notebooks/scratch_checks.ipynb` | 15 printed rows |
+| `scratch/merge_debug.csv` | Student numbers beside their codes |
+| `Downloads/worklist_week42.csv` | A downloaded worklist |
 
-- The record names the decision, the level, the signatory and who was consulted
-- It goes into the **record of processing** and the office's log of requests
-- Sharing records are kept for **five years** after the request ends
+#### [day1#backups] Backups are copies too, and they set the real end date
 
-#### [day1#a-fact-changes] Change one fact and the decision changes with it
+*Backups*
 
-*Decisions move*
+**10 Dec** report approved → **9 Jan** working files destroyed → **9 Apr** last copy leaves the backups
 
-| If the request changed to | What now applies |
-| --- | --- |
-| A private company as requester | A data sharing agreement, a licence under the secondary-use rules, no profit-seeking purpose, and a different PDPL disclosure case |
-| Analysts outside the Kingdom | The transfer rules: adequate protection or approved safeguards |
-| Disability status added | Sensitive data: the narrowest reading of every test |
-| Aggregates only | Small-cell rules, and perhaps a Public table |
+> **So.** "We deleted it" on 10 Dec would be untrue for four months.
 
-> **In the capstone.** The assessor changes one fact of your partner's request and you revise the decision aloud.
+#### [day1#destruction-log] A destruction log a reviewer can check line by line
 
-#### [day1#check-sharing] What is the right first answer to this request?
+*The evidence*
+
+| Item | Rule | Due | How | Confirmed by |
+| --- | --- | --- | --- | --- |
+| C01 extract | W | 9 Jan | delete the file |  |
+| C06 bridging rows | D | 9 Jan | ask the office, confirm in writing |  |
+| C12 backup | B | 9 Apr | rotation, no edit |  |
+
+> **Eleven lines.** Seven inventory copies and four found in the folder.
+
+#### [day1#court-hold] A court case holds the copies closely related to it
+
+*When a case arrives*
+
+- A referred student's appeal reaches a court
+- Hold that student's worklist row, the request log entries and the evidence still held
+- Destroy them when the judicial procedure ends; log the hold and its release
+
+#### [day1#check-retain] Which copy may the unit keep?
 
 *Checkpoint*
 
-**Question:** A government health authority emails the analyst: "For a wellbeing study, send names and counselling visit counts of all students." What comes first?
+**Question:** The evaluation report was approved. No retention rule covers these copies. Which one may the unit keep?
 
-- A. Send it: a public entity asked, for the public interest
-- B. Forward it to the data management office and the data protection officer, with your assessment
-- C. Refuse: counselling data is health data and is never shared
-- D. Send pseudonymised rows instead, which removes the names
+- A. The pseudonymised extract, since it holds no names
+- B. The notebook, once its outputs are hidden on screen
+- C. The bridging office's copy, since it is not on the unit's drive
+- D. The released referral-rate table, checked for small cells
 
-#### [day1#lab-1-4] The Observatory's request
+#### [day1#lab-1-4] Twelve copies, three verdicts
 
 Lab 1.4 · 25 min
 
-Assess a partner's sharing request and draft the approval conditions.
+Give each copy of the referral rule's evaluation a verdict (destroy, retain until a date, or keep), find the copies the inventory missed and write the destruction log.
 
-[D1_4_sharing_request.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_4_sharing_request.ipynb)
+[D1_4_destroy_or_retain.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_4_destroy_or_retain.ipynb)
 
-- [ ] Read the request and name the parties and the route (4 min)
-- [ ] Assess it against the three tests (6 min)
-- [ ] Choose the form of release (5 min)
-- [ ] Draft the conditions under the eight control headings (7 min)
-- [ ] Fill the decision record and name who signs (3 min)
-- [ ] ✱ Stretch: The partner adds a consultant outside the Kingdom: revise the decision
+- [ ] Read the inventory of copies and the retention rules (4 min)
+- [ ] Give each copy a verdict with its reason (8 min)
+- [ ] Find the copies the inventory missed in the project folder (5 min)
+- [ ] Write the destruction log (5 min)
+- [ ] Compute the date the last identifying copy goes (3 min)
+- [ ] ✱ Stretch: A student's appeal reaches a court: decide which copies the case puts on hold and until when
 
 #### [day1#wrap-up] Three things to keep
 
 *Day 1*
 
-- **Name the kind first.** Inside the purpose, a new purpose, a disclosure, a transfer. The kind tells you which rule to open and who decides.
-- **The purpose cuts the data.** Keep, coarsen or drop, with a reason in a log. Thirty columns became eight.
-- **Outputs get a level and requests get conditions.** Classify what you produce. Answer a partner with a form of release and eight conditions.
+- **The purpose cuts the data.** Keep, coarsen or drop, with a reason in a log.
+- **Rights reach every copy.** A pseudonymised extract is personal data. Find the rows through the key holder.
+- **Every copy has an end.** Destroy, retain for a set period, or keep because it identifies nobody. Log it.
 
-#### [day1#next] Day 2: fair and safe outputs
+#### [day1#next] Day 2: safe outputs and fair data
 
 *Tomorrow*
 
-A table that looks harmless and points at one student. A rule that looks neutral and is wrong more often for two groups.
+A table that looks harmless and points at one student. Bias that enters the data before any model is trained.
 
 - Bring: your setup, working
 - Recall: a confidence interval for a proportion
 
-## Day 2: Fair and safe outputs
+## Day 2: Safe outputs and fair data
 
-Release tables that single nobody out, and compare groups with honest uncertainty
+Release tables that single nobody out, and measure where bias enters the data before anyone trains on it
 
-#### [day2#title] Fair and safe outputs
+#### [day2#title] Safe outputs and fair data
 
-*SDAIA Academy · Responsible Data Practice and Conduct in Analytical Work*
+*SDAIA Academy · Responsible Data Practice in Analytical Work*
 
-Day 2: Release tables that single nobody out, and compare groups with honest uncertainty
+Day 2: Release tables that single nobody out, and measure where bias enters the data before anyone trains on it
 
 Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · DS-207
 
-#### [day2#agenda] Fair and safe outputs
+#### [day2#agenda] Safe outputs and fair data
 
 *Today*
 
 - **Session 1 · Aggregate release and small cells**: An aggregate table can still point at one student
 - **Session 2 · Where bias enters**: Bias enters in recording, coverage, labels and use, before any metric
-- **Session 3 · Comparing groups**: Referral and error rates by group, each with its interval
+- **Session 3 · Measuring bias in a dataset before training**: Before any model learns from the data, count who is in it, who has labels, who has values missing and whom each cleaning step drops
 - **Session 4 · Naming the bias**: Two candidate bias types for a gap, and the check that separates them
 
-#### [day2#review-day1] Which statement about the pseudonymised extract is right?
+#### [day2#review-day1] What happens to a withdrawn respondent's answers?
 
 *Review of Day 1*
 
-**Question:** The analysis extract has 13 columns per student under a project pseudonym, with no names or identity numbers. A colleague wants to paste 500 rows into a hosted AI assistant to get plotting code.
+**Question:** A respondent withdraws consent to the wellbeing study on 24 November; consent was its only basis. The answers sit under a respondent code. A report of group means was published on 15 November.
 
-- A. Fine: without names the rows are anonymous
-- B. Not allowed: the extract is personal data classified Restricted; describe the columns and ask for code
-- C. Fine if the assistant's history is switched off
-- D. Not allowed: student data is classified Secret
+- A. Stop using the answers, destroy them, and leave the report as published
+- B. Nothing: answers under a code are not personal data
+- C. Recall the report and publish it again without the respondent
+- D. Keep the answers but mark them, so the analysis can be rerun
 
-#### [day2#approved-extract] The group comparison is a separate decision, already approved and logged
+#### [day2#approved-extract] The group fields were approved separately, and logged
 
 *Where today starts*
 
-- Yesterday's extract dropped gender, nationality and disability status: its purpose did not need them
-- Checking the rule's errors by group **does** need them
-- Disability status is health data, so the data protection officer decided
+- Yesterday's extract dropped the group fields: its purpose did not need them
+- Checks by group **do** need them
+- Disability status is health data: the data protection officer decided
 
-- **Log entry L002, approved by the data protection officer.** Gender, nationality group, disability status and remote accommodation are added to the extract for the group comparison. It runs only on the pseudonymised extract inside the unit and is reported in aggregate.
+- **Log entry L002, approved by the data protection officer.** Gender, nationality group, disability status and remote accommodation are added for group checks, inside the unit, reported in aggregate.
 
 ### Session 1: Aggregate release and small cells
 
@@ -651,9 +653,9 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Session 1*
 
-- Explain how a small cell, a total or a second release singles out a student
+- Explain how a small cell, a total or a rate of 0% or 100% singles out a student
 - Apply a threshold rule with complementary suppression and log each suppressed cell
-- Test a release for recovery by subtraction and by differencing before it leaves
+- Choose between suppression, coarser categories and rounding by what the reader loses
 
 #### [day2#aggregates-disclose] An aggregate table can point at one student in three ways
 
@@ -661,19 +663,17 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 - **A small cell.** A count of 1 in "Computing, non-Saudi, registered disability" is a person, to anyone who knows that college.
 - **A total.** Hide the 1 and print the row total: the reader subtracts and has it back.
-- **A second table.** Two tables that each look safe differ by exactly the students one of them leaves out.
-
-> **Singling out** means a reader can tell that a cell is one particular person, and so learns what the table says about that person.
+- **All or none.** "All 14 students of a programme were referred": no small cell, and each student's status is known.
 
 #### [day2#threshold-rule] A threshold rule: no count from 1 to 9 leaves the unit
 
 *The rule*
 
-- The unit's release policy sets **10**. It is the University's own choice
-- **No national instrument sets a number.** The national guideline requires that aggregated data cannot be used to identify a person
-- Practice elsewhere: 3 as an absolute floor, 5 or 10 as common minimums
+- The unit's release policy sets **10**, its own choice
+- **No national instrument sets a number.** The national guideline asks that aggregates identify nobody
+- Elsewhere: 3 as a floor, 5 or 10 as common minimums
 
-- **Choosing a threshold.** Higher when the attribute is sensitive (health), when the population is small and people know each other (a college), and when more tables on the same population will follow.
+- **Set it higher when.** The attribute is sensitive, people know each other, or more tables on the same population follow.
 
 #### [day2#draft-table] The draft: students with a registered disability, by college and nationality group
 
@@ -690,7 +690,7 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 **5** cells from 1 to 9
 
-> **One student.** The cell of 1 states a health fact about a person a whole college can name.
+> **One student.** The 1 is a health fact about a nameable person.
 
 #### [day2#subtraction-attack] Suppress the small cells, keep the totals, and all five come back
 
@@ -716,27 +716,11 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *The repair, and its price*
 
-- Where one hidden cell can be subtracted back, hide a **second** cell in the same row and column
-- Repeat until no row or column has exactly one hidden cell
-- In the draft: **10 of 12 cells** end up hidden, including counts of 50 to 92 nobody needed to hide
+- Hide a **second** cell in each row and column with one hidden cell
+- Repeat until no subtraction is left
+- In the draft: **10 of 12 cells** end up hidden, counts of 50 to 92 among them
 
-- **Redesign beats repair.** Two one-way tables: by college (54 to 100) and by nationality group (393 and 36). Every cell is 10 or more, no suppression, and almost the same message.
-
-#### [day2#differencing] Two safe tables can differ by one student
-
-*Attack two*
-
-| Registered disability | Published last month, all | Asked for now, Saudi only | Difference |
-| --- | --- | --- | --- |
-| Arts and Humanities | 73 | 65 | 8 |
-| Business | 100 | 92 | 8 |
-| Computing | 55 | 54 | 1 |
-| Health Sciences | 54 | 51 | 3 |
-| Science | 54 | 50 | 4 |
-
-- Each table passes the threshold alone: every count is 50 or more
-- The difference is the group the second table left out
-- **The check:** before a release, compare it with every earlier table on the same population
+- **Redesign beats repair.** Two one-way tables: by college (54 to 100) and by nationality group (393 and 36). No cell under 10, nothing hidden.
 
 #### [day2#other-methods] Suppression is one of four tools
 
@@ -744,24 +728,14 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 | Method | What it does | What the reader loses |
 | --- | --- | --- |
-| Coarsen the categories | Merge colleges, or nationalities into two groups | Detail; usually the cheapest loss |
-| Suppress | Hide small cells and their complements | Cells, sometimes most of them |
-| Round or band | Counts to a base of 5; "fewer than 10" | Exactness of every cell |
-| Perturb | Small random changes to counts | Trust that a number is the number |
+| Coarsen | Merge categories | Detail; often the cheapest loss |
+| Suppress | Hide small cells and complements | Cells, sometimes most |
+| Round or band | Base of 5; "fewer than 10" | Exactness of every cell |
+| Perturb | Small random changes | Trust in each number |
 
-> **Later.** Noise with a mathematical guarantee (differential privacy) and measured re-identification risk are in DS-309.
+> **Later, in DS-309.** Differencing attacks, noise with a guarantee and measured re-identification risk.
 
-#### [day2#zeros-and-hundreds] A cell of zero or of everyone can disclose too
-
-*Not only small counts*
-
-- **Everyone in a group.** "All 14 students of programme X were referred." No small cell, and you now know the referral status of each of the 14.
-- **Nobody in a group.** "0 of 14 were not referred" is the same sentence. A zero that tells you about everyone else is not harmless.
-
-- Check **rates of 0% and 100%** in small groups as well as counts
-- The unit's rule covers counts of 1 to 9; this case needs your judgement and a line in the log
-
-#### [day2#suppression-log] Every suppressed cell has a line in the log, and every release a line in the register
+#### [day2#suppression-log] Every suppressed cell has a line in the log
 
 *The evidence*
 
@@ -769,26 +743,26 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 | --- | --- | --- | --- | --- |
 | T3 | Computing | non-Saudi | primary | count of 1 to 9 |
 | T3 | Computing | Saudi | complementary | protects a suppressed cell from subtraction |
-| Saudi-only by college | all | all | not released | differencing against the release of 2026-10 reveals counts of 1 to 9 |
+| T3 | all | all | redesigned | released as two one-way tables, every cell 10 or more |
 
-> **Second person.** The unit's policy: a table with a suppressed cell is checked by someone who did not make it, before it is proposed as Public.
+> **Second person.** A table with a suppressed cell is checked by someone who did not make it.
 
 #### [day2#check-small-cells] Is this table ready for release?
 
 *Checkpoint*
 
-**Question:** A table of referred students by college and level has one cell of 4. The analyst replaces it with "c" and keeps the row and column totals. The threshold is 10. What is the state of the table?
+**Question:** A table of referred students by college and level has one cell of 4. The analyst shows it as "c" and keeps the totals. The threshold is 10. Is the table ready?
 
 - A. Ready: the only small cell is suppressed
 - B. Not ready: all totals must be removed from every table
 - C. Ready, provided the cell is shown as "fewer than 10"
-- D. Not ready: the 4 is recovered from its row total until a second cell in that row and column is suppressed
+- D. Not ready: the 4 comes back from its totals until a second cell is suppressed
 
 #### [day2#lab-2-1] Suppress, then attack
 
 Lab 2.1 · 25 min
 
-Apply a threshold rule and test for singling out by differencing.
+Apply a threshold rule, recover a suppressed cell from the totals, and repair the table.
 
 [D2_1_small_cells.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_1_small_cells.ipynb)
 
@@ -796,7 +770,7 @@ Apply a threshold rule and test for singling out by differencing.
 - [ ] Suppress them and log each cell with its reason (6 min)
 - [ ] Recover a suppressed cell from the totals (4 min)
 - [ ] Add complementary suppression and test again (6 min)
-- [ ] Difference the table against an earlier release (5 min)
+- [ ] Redesign the table as two one-way tables and compare (5 min)
 - [ ] ✱ Stretch: Round the counts to a base of 5 in place of suppression and compare what a reader loses
 
 ### Session 2: Where bias enters
@@ -813,24 +787,24 @@ Apply a threshold rule and test for singling out by differencing.
 
 *A working definition*
 
-- It needs **no intent**: a process that records or covers people unequally is enough
-- It is **not noise**: more data of the same kind does not remove it
+- **No intent** needed: unequal recording is enough
+- It is **not noise**: more data of the same kind keeps it
 - It enters **before** any metric is computed
 
-- **The national frame.** Fairness is the first of SDAIA's AI Ethics Principles: act to eliminate bias in the data, the design and the use of a system. The AI Bias Reference Guide names more than a hundred types, with how each arises and how to mitigate it.
+- **The national frame.** SDAIA's AI Ethics Principles start with fairness. The AI Bias Reference Guide names over a hundred types.
 
-#### [day2#six-stages] Awn's data passes six stages, and each is an entry point
+#### [day2#six-stages] The rule's data passes six stages, and each is an entry point
 
 *Walk the path*
 
-- **1 · Recording.** A card read at the door of a teaching room
-- **2 · Marks.** Midterm marks entered in the registry
-- **3 · Thresholds.** 75% and 2.5, set in 2023 on two colleges
+- **1 · Recording.** A card read at the door
+- **2 · Marks.** Midterm marks in the registry
+- **3 · Thresholds.** 75% and 2.5, set in 2023
 - **4 · Outcome label.** "Struggled": a term average below 2.5
-- **5 · Use.** An advisor contacts the referred student
-- **6 · Reporting.** One rate for the whole University
+- **5 · Use.** An advisor contacts the student
+- **6 · Reporting.** One rate for the whole university
 
-> **The question at each stage.** For whom could this step go wrong more often than for others?
+> **At each stage, ask:** for whom could this step go wrong more often?
 
 #### [day2#recording-gap] The card record is 17 points too low for students who attend remotely
 
@@ -841,8 +815,8 @@ Apply a threshold rule and test for singling out by differencing.
 | Remote accommodation | 16.8 points |
 | Other students | -0.1 points |
 
-- Roll call minus card record, from an audit of 1,600 students
-- Of 300 students with a remote accommodation, **191** are below the 75% limit on the card record
+- Roll call minus card record, audit of 1,600 students
+- Of 300 remote students, **191** are under the 75% limit on the card record
 - On the roll call, **14** are
 
 #### [day2#coverage-gap] Over a third of non-Saudi students have no midterm mark in the registry
@@ -855,7 +829,7 @@ Apply a threshold rule and test for singling out by differencing.
 | Saudi students | 3.4% |
 
 - 1,244 students have no mark; **every one** is a bridging-year entrant
-- Their marks are in the bridging programme's own system
+- Their marks sit in the bridging programme's system
 - For them, half of the rule cannot fire
 
 > **Where you see it is not where it comes from.** The effect appears under nationality; the cause is the admission route.
@@ -864,35 +838,34 @@ Apply a threshold rule and test for singling out by differencing.
 
 *Entry points 3 and 4*
 
-- **Thresholds from 2023, two colleges.** A limit tuned on Business and Engineering may not fit Health Sciences, where one student in five ends the term struggling. Past conditions built into today's rule: the guide's historical bias.
-- **"Struggled" is a choice.** A term average below 2.5. A student who withdraws after two courses keeps a good average and counts as "ok". Change the label and every error rate changes with it.
+- **Thresholds from 2023.** Tuned on two colleges; Health Sciences has twice their share of struggling students. Historical bias.
+- **"Struggled" is a choice.** A term average below 2.5. A student who withdraws early keeps a good average and counts as "ok".
 
-> **What goes wrong.** Treating the outcome column as the truth. It is one more measurement, with its own blind spots.
+> **What goes wrong.** Treating the outcome column as the truth. It is one more measurement.
 
-#### [day2#use-and-feedback] What happens after the referral changes what the data says about it
+#### [day2#use-and-feedback] Use and reporting can bend the data too
 
 *Entry points 5 and 6*
 
-- **Support that works hides itself.** A referred student who is helped and passes counts as a referral that was "not needed"
-- **Take-up differs.** Who answers an advisor's call, who can come during working hours?
-- **One number for everyone** hides a rule that fails a small group
+- **5 · Use.** Who answers an advisor's call, and who can come in working hours, changes the next data.
+- **6 · Reporting.** One rate for the whole university hides a rule that fails a small group.
 
-- **The loop.** If next year's thresholds are tuned on this year's outcomes, colleges with good advisors will look as if they need fewer referrals. The guide's feedback loop bias.
+> **Day 3.** When a system's own choices become its next data: feedback loops.
 
 #### [day2#measure-not-argue] An entry point is a hypothesis until someone measures it
 
 *Method*
 
-- **An opinion.** "Attendance data is probably unfair to some students." Nobody can act on it, and nobody can refute it.
-- **A measurement.** "For 300 students with a remote accommodation the record is 17 points below the roll call; 191 fall under the limit on paper, 14 in fact." A size, a group, a consequence.
+- **An opinion.** "Attendance data is probably unfair to some students." Nobody can act on it or refute it.
+- **A measurement.** "For 300 remote students the record is 17 points low; 191 fall under the limit on paper, 14 in fact."
 
-- The audit sampled **all 300** students of the small group and 1,300 others at random: a small group needs all its members to be measured at all
+- The audit took **all 300** students of the small group and 1,300 others at random
 
 #### [day2#check-entry-point] Where did the bias enter?
 
 *Checkpoint*
 
-**Question:** A library fines late returns. Evening students are fined twice as often. A return is logged when staff scan the book; the desk closes before evening classes end, and the drop box is scanned the next morning. Where does the gap come from?
+**Question:** A library fines late returns. Evening students are fined twice as often. Returns are logged when staff scan the book; the desk closes before evening classes end, and the drop box is scanned next morning. Where is the gap from?
 
 - A. Recording: the return time is logged later than the true return for one group
 - B. Outcome: evening students return books later
@@ -907,146 +880,149 @@ Mark four points where bias can enter the referral data, and measure two of them
 
 [D2_2_bias_entry_points.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_2_bias_entry_points.ipynb)
 
-- [ ] Trace Awn's data from the event to the referral (5 min)
+- [ ] Trace the referral rule's data from the event to the referral (5 min)
 - [ ] Mark four points where bias can enter (8 min)
 - [ ] Measure the attendance record against the roll-call audit (6 min)
 - [ ] Measure missing midterm marks by group (4 min)
 - [ ] Rank which entry point to check first (2 min)
 - [ ] ✱ Stretch: Find a fifth entry point after the referral: who takes up the support that is offered
 
-### Session 3: Comparing groups
+### Session 3: Measuring bias in a dataset before training
 
-#### [day2#s3] Comparing groups
+#### [day2#s3] Measuring bias in a dataset before training
 
 *Session 3*
 
-- Compute referral, false-referral and missed-student rates by group
-- Report each rate and each difference with a confidence interval
-- Check whether a gap survives inside colleges before explaining it
+- Compare each group's share of the training data with its share of the population the model will serve
+- Compute label rates and missing-value rates by group, and the rows each cleaning step drops by group
+- Find a selective row drop and choose a repair that keeps the group
 
-#### [day2#three-rates] One rule, four outcomes, three rates
+#### [day2#model-learns-data] A model learns the data it is given, so check the data by group first
 
-*What to compare*
+*The idea of this session*
 
-|  | Struggled | Did not struggle |
+**Population** 18,000 students → **Cleaning** three steps → **Training table** 16,648 rows → **Model** next month
+
+> **Four questions per group.** Who is in it? Who has the label? Who has values missing? Whom did each step drop?
+
+#### [day2#four-measures] Four counts by group, each with a warning sign
+
+*Four dataset measures*
+
+| Measure | Computed as | Warning sign |
 | --- | --- | --- |
-| **Referred** | caught: 1,209 | false referral: 831 |
-| **Not referred** | missed: 982 | left alone: 14,978 |
+| Share ratio | training share ÷ population share | far from 1.0 |
+| Label rate | rows with the label ÷ rows | changes when rows drop |
+| Missing rate | empty values ÷ rows, per column | high in one group |
+| Drop rate | rows a step removes ÷ rows before it | falls on one group |
 
-- **Referral rate** = referred / all = 11.3%
-- **False-referral rate** = false referrals / did not struggle = 5.3%
-- **Missed rate** = missed / struggled = 44.8%
-
-> **Not "accuracy".** Awn is right for 90% of students, and misses 45% of those it exists for.
-
-#### [day2#two-errors] The two errors hurt different students in different ways
-
-*Why two error rates*
-
-- **A false referral.** A student who was fine is contacted, labelled "at risk" in a system, and takes an advisor's hour from someone else. Mild once; not mild if the label travels.
-- **A miss.** A student who is struggling hears from nobody. The rule existed for this student.
-
-- A group can be worse off in **one** error and not the other, so one combined number hides it
-- The ethics principles ask that metrics be chosen by the **effect of the decision** and the harm of each kind of error
-
-#### [day2#intervals] A rate without its interval hides how many students it rests on
-
-*Uncertainty*
-
-| Missed rate | Struggling students | Rate (95% interval) |
-| --- | --- | --- |
-| Saudi | 1,971 | 42.9% (40.8 to 45.1) |
-| non-Saudi | 220 | 61.8% (55.2 to 68.0) |
-| Registered disability | 61 | 13.1% (6.8 to 23.8) |
-
-- The **denominator** of a missed rate is the struggling students of the group, not the group
-- Use the **Wilson interval**: it behaves for small counts and rates near 0 or 1
-- For a difference, an interval on the difference itself
-
-#### [day2#rate-table] Two groups stand out, in two different errors
+#### [day2#seven-percent] The vendor reports 7.5% of rows dropped; for some groups it is a third or more
 
 *From the lab's run*
 
-| Group | Students | Referral rate | False-referral rate | Missed rate |
-| --- | --- | --- | --- | --- |
-| Women | 8,218 | 12.3% | 5.5% | 43.2% |
-| Men | 9,782 | 10.5% | 5.1% | 46.4% |
-| Saudi | 16,063 | 11.8% | 5.4% | 42.9% |
-| non-Saudi | 1,937 | 7.8% | 3.9% | 61.8% |
-| No registered disability | 17,571 | 10.6% | 4.6% | 45.7% |
-| Registered disability | 429 | 41.7% | 34.2% | 13.1% |
+| Item | Value |
+| --- | --- |
+| Bridging-year entrants | 57.7% |
+| Non-Saudi students | 36.4% |
+| Remote accommodation | 32.0% |
+| Registered disability | 20.3% |
+| All students | 7.5% |
 
-#### [day2#gaps-with-intervals] Report every comparison you made, with its interval
+#### [day2#share-ratios] The model would see bridging-year entrants at less than half their weight
 
-*Differences*
+*Who is in it*
 
-| Comparison | Rate | Difference | 95% interval | Reading |
-| --- | --- | --- | --- | --- |
-| Registered disability minus none | false referral | +29.7 points | +25.0 to +34.7 | clear |
-| non-Saudi minus Saudi | missed | +18.9 points | +12.0 to +25.4 | clear |
-| Women minus men | referral | +1.9 points | +0.9 to +2.8 | clear, see next slide |
-| First generation minus not | missed | +1.1 points | -3.3 to +5.6 | could be zero |
-| First generation minus not | false referral | +0.6 points | -0.2 to +1.4 | could be zero |
-
-> **The two rows at the bottom belong in the report.** Leaving out comparisons that found nothing makes the others look selected.
-
-#### [day2#gap-inside-colleges] The gender gap vanishes inside every college
-
-*Before explaining a gap*
-
-| College | Share of women | Referral rate | Women minus men (95% interval) |
+| Group | Population share | Training share | Ratio |
 | --- | --- | --- | --- |
-| Health Sciences | 76% | 20.0% | -1.2 points (-5.1 to +2.5) |
-| Science | 59% | 14.4% | -1.1 points (-3.9 to +1.6) |
-| Arts and Humanities | 50% | 10.6% | +0.3 points (-1.9 to +2.5) |
-| Business | 39% | 7.8% | -0.8 points (-2.5 to +1.0) |
-| Computing | 37% | 9.0% | 0.0 points (-2.3 to +2.4) |
-| Engineering | 25% | 9.2% | -0.3 points (-2.3 to +2.0) |
+| Bridging-year entrants | 12.0% | 5.5% | 0.46 |
+| Non-Saudi students | 10.8% | 7.4% | 0.69 |
+| Remote accommodation | 1.7% | 1.2% | 0.74 |
+| Registered disability | 2.4% | 2.1% | 0.86 |
+| Women | 45.7% | 45.7% | 1.00 |
 
-> **Overall: +1.9 points.** Women study more often in the colleges where everyone is referred more. The rule treats women and men in the same college alike.
+#### [day2#label-rates] Label rates differ by group, and the dropped rows struggled more often
 
-#### [day2#tools-for-groups] A library computes the rates; you choose the comparisons
+*Who has the label*
 
-*Tools*
+| Rows | Struggled |
+| --- | --- |
+| Remote accommodation | 17.3% |
+| All other students | 12.1% |
+| Rows the steps dropped | 16.9% |
+| Training table | 11.8% |
 
-```python
-g = df.groupby("nationality_group")
-missed = g.apply(lambda d:
-    (~d.referred & d.struggled).sum()
-    / d.struggled.sum())
-```
+- A rate that differs by group is information
+- A rate that **falls when rows are dropped** is a defect of the cleaning
+- The model loses the students it most needs
 
-- **Grouped metrics in pandas or SQL:** a group-by and three ratios
-- **A fairness library** (Fairlearn's `MetricFrame`): the same table in one call, for many metrics
-- Neither chooses the groups, the strata, the intervals or the question
+#### [day2#drops-by-step] Run the steps one at a time: two of three fall on one group
 
-> **Small groups twice.** A rate on 8 students is too uncertain to interpret and too small to publish. Both rules apply.
+*Whom each step drops*
 
-#### [day2#check-compare] What can the analyst claim?
+| Step | Non-Saudi | Saudi | Remote | Others |
+| --- | --- | --- | --- | --- |
+| Drop duplicate students | 0% | 0% | 0% | 0% |
+| Drop rows with no midterm mark | 36.2% | 3.4% | 6.0% | 6.9% |
+| Drop attendance outliers | 0.4% | 0.7% | 27.7% | 0.2% |
+
+> **Read it.** Share of the rows left before each step that the step removes.
+
+#### [day2#outlier-is-a-group] The outlier rule removed the students whose record is wrong
+
+*A neutral-looking rule*
+
+- The rule: more than 3 standard deviations below the mean, here under **66.7%**
+- The record is 17 points low for remote students
+- So the rule drops **78 of 282** remote students, and 30 of 16,474 others
+
+- **Selective row drop.** A step that removes one group far more than others. A defective record looks like an outlier.
+
+#### [day2#flag-not-drop] Keep the group: flag the problem instead of dropping the row
+
+*Repair*
+
+| Problem | The vendor's step | Repair |
+| --- | --- | --- |
+| No midterm mark | drop the row | keep it, add `mark_missing`, ask for the bridging marks |
+| Low attendance | drop as a card fault | keep it, add `attendance_suspect`, fix the remote feed |
+
+> **After the repair** every share ratio is 1.0; the feeds still need fixing.
+
+#### [day2#profile-deliverable] A bias profile is one table a reviewer reads before anyone trains
+
+*The deliverable*
+
+- Per group: shares, ratio, label rate, missing rate
+- Per cleaning step: drop rate by group
+- A flag rule set in advance, for example a ratio under 0.8
+
+> **0.8 is a convention**, not a legal test. The profile feeds Day 3's impact assessment.
+
+#### [day2#check-profile] What should the analyst do first?
 
 *Checkpoint*
 
-**Question:** Awn missed 8 of 61 struggling students with a registered disability (13%, interval 7% to 24%) and 974 of 2,130 others (46%, interval 44% to 48%). Which sentence is supported?
+**Question:** A training table for a model that will serve every student: evening-programme students are 14% of the students and 6% of the table. Nothing is trained yet.
 
-- A. The rule works better for students with a registered disability
-- B. Nothing can be said: 61 students are too few
-- C. Fewer of this group were missed, by an uncertain margin; read the false-referral rate beside it
-- D. The rule is biased in favour of students with a registered disability
+- A. Nothing: 6% of a large table is still many students
+- B. Find which cleaning step removed them, with its drop rate by group
+- C. Weight evening rows by 2.3 and train as planned
+- D. Train first, then compare the model's accuracy by group
 
-#### [day2#lab-2-3] Rates with intervals
+#### [day2#lab-2-3] A bias profile of the training data
 
 Lab 2.3 · 25 min
 
-Compare referral and error rates by group with intervals.
+Profile the planned training table by group, run the cleaning steps one at a time, and find the step that removes one group.
 
-[D2_3_group_rates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_3_group_rates.ipynb)
+[D2_3_bias_profile.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_3_bias_profile.ipynb)
 
-- [ ] Build the four outcome counts by group (5 min)
-- [ ] Compute the three rates with Wilson intervals (8 min)
-- [ ] Compute the differences with their intervals (5 min)
-- [ ] Check the gender gap inside each college (5 min)
-- [ ] Write the result in one sentence per gap (2 min)
-- [ ] ✱ Stretch: Compute the rates for one intersection of two groups and say what the interval allows you to claim
+- [ ] Compare group shares in the training table with the population (5 min)
+- [ ] Compute label rates by group (4 min)
+- [ ] Compute missing-value rates by group, column by column (5 min)
+- [ ] Run the cleaning steps one at a time and count the rows each drops by group (7 min)
+- [ ] Choose a repair for the step that drops one group (4 min)
+- [ ] ✱ Stretch: Write the unit's flag rule (for example, a share ratio under 0.8) and apply it to every group of the profile
 
 ### Session 4: Naming the bias
 
@@ -1056,7 +1032,7 @@ Compare referral and error rates by group with intervals.
 
 - Match an observed gap to candidate bias types in the AI Bias Reference Guide
 - Design the check that separates two candidate causes
-- State what a fairness metric cannot settle and who decides the rest
+- Say what the check leaves open and who decides the rest
 
 #### [day2#gap-is-not-cause] A gap is an observation; a bias type is an explanation
 
@@ -1067,29 +1043,37 @@ Compare referral and error rates by group with intervals.
 3. **3 · Design a check** on which they disagree
 4. **4 · Run it** and say what stays open
 
-> **What goes wrong.** Naming the first bias type that fits and stopping. One gap usually fits several names, and each name points to a different repair.
+> **What goes wrong.** Stopping at the first name that fits.
 
-#### [day2#the-guide] The AI Bias Reference Guide gives each type a definition, an example and a mitigation
+#### [day2#monitoring-gaps] Last term's report found two clear gaps in the rule's errors
+
+*The unit's monitoring report*
+
+| Gap | Error rate | Computed as | Difference (95%) |
+| --- | --- | --- | --- |
+| A · registered disability | False referral | referred ÷ did not struggle | +29.7 points (25.0 to 34.7) |
+| B · non-Saudi | Missed | not referred ÷ struggled | +18.9 points (12.0 to 25.4) |
+| First generation | Missed | not referred ÷ struggled | +1.1 points (−3.3 to 5.6) |
+
+#### [day2#the-guide] The AI Bias Reference Guide defines each type and its mitigation
 
 *The national reference*
 
 | Type | In one line (our wording) |
 | --- | --- |
 | Measurement bias | Recorded values are systematically too high or too low |
-| Coverage bias | The data does not adequately represent part of the population |
+| Coverage bias | Part of the population is under-represented |
 | Aggregation bias | Groups that differ are combined; the result fits the largest |
-| Historical bias | Past assumptions or conditions no longer fit the present |
-| Feedback loop bias | Outputs return as inputs and magnify an early skew |
-| Automation bias | People favour a system's output over other evidence |
+| Historical bias | Past conditions no longer fit the present |
 
 #### [day2#gap-a-candidates] Is the record wrong, or does one limit not fit?
 
 *Gap A · false referrals, registered disability*
 
-- **Measurement bias.** Attendance is **recorded** too low for these students. Prediction: the record is far below the roll call, and the gap is confined to students with a remote accommodation. Fix the record.
-- **Aggregation bias.** Attendance is recorded correctly and one limit of 75% does not fit this group. Prediction: record matches roll call, and the gap covers all students with a registered disability. Fix the rule.
+- **Measurement bias.** Attendance is **recorded** too low. Prediction: the gap is confined to students with a remote accommodation. Fix the record.
+- **Aggregation bias.** The record is right; one 75% limit does not fit this group. Prediction: the gap covers every registered student. Fix the rule.
 
-> **The check.** Roll call against record, and the false-referral rate with and without a remote accommodation.
+> **The check.** Split the false-referral rate by remote accommodation.
 
 #### [day2#gap-a-result] The gap is confined to students whose attendance is under-recorded
 
@@ -1103,7 +1087,6 @@ Compare referral and error rates by group with intervals.
 
 - False-referral rates, Lab 2.4
 - Intervals: 52.5 to 65.9; 1.7 to 7.7; 4.2 to 4.9
-- The record is 16.8 points below the roll call for the first group
 - **Measurement bias.** Fix the feed of remote attendance
 
 #### [day2#gap-b-result] Compare like with like and the gap moves to where the marks are missing
@@ -1115,41 +1098,30 @@ Compare referral and error rates by group with intervals.
 | Mark present | 41.6% (39.4 to 43.9) | 45.9% (37.6 to 54.3) |
 | Mark missing | 76.7% (65.8 to 84.9) | 86.2% (77.4 to 91.9) |
 
-- **Candidates:** coverage bias (no marks) or aggregation bias (limits that do not fit)
-- With a mark, both groups are missed at similar rates
-- Without one, both are missed three times in four or more
-- **Coverage bias.** Bring the bridging programme's marks into the registry
+- **Candidates:** coverage (no marks) or aggregation (limits that do not fit)
+- With a mark, similar rates; without one, three in four missed
+- **Coverage bias.** Bring the bridging marks into the registry
 
-#### [day2#name-decides-fix] The name decides the fix, and a wrong name produces a harmful one
+#### [day2#name-decides-fix] A wrong name produces a harmful fix
 
 *Why the name matters*
 
 | If you had concluded | You would have | And then |
 | --- | --- | --- |
-| "The limit does not fit students with a disability" | Lowered their attendance limit | Missed those who truly stop attending, and left the record wrong |
-| "The rule does not fit non-Saudi students" | Set separate limits by nationality | Treated students by a protected characteristic, and still missed Saudi bridging-year entrants |
+| "The limit does not fit students with a disability" | Lowered their limit | Missed those who stop attending; record still wrong |
+| "The rule does not fit non-Saudi students" | Set limits by nationality | Treated students by nationality; still missed Saudi bridging entrants |
 | Measurement and coverage | Repaired two data feeds | Fixed it for everyone the feeds had failed |
-
-#### [day2#what-metrics-cannot-settle] A fairness metric cannot tell you which fairness to want
-
-*The limit of the numbers*
-
-- When groups differ in how often the outcome occurs, a rule **cannot** equalise every error rate and every hit rate at once
-- Lowering false referrals for a group raises its misses, or the reverse
-- How large a remaining gap is acceptable is not a statistical question
-
-- **Who decides.** The director of the unit owns the rule; the data protection officer owns the impact on students. You bring the rates, the intervals, the cause you could establish and what stays open. They choose.
 
 #### [day2#check-name-bias] Which check separates the two candidates?
 
 *Checkpoint*
 
-**Question:** A training centre flags trainees with fewer than three logged sessions a week. One branch is flagged three times as often. Either its sessions are logged too low (measurement), or one limit does not fit a branch with fewer, longer sessions (aggregation). Which check separates the two?
+**Question:** A training centre flags trainees with fewer than three logged sessions a week. One branch is flagged three times as often: either its sessions are logged too low, or one limit does not fit its fewer, longer sessions. Which check separates the two?
 
 - A. Recompute the flag rates with confidence intervals
 - B. Compare logged sessions with the branch's attendance sheets
-- C. Lower the limit for that branch and see whether the gap closes
-- D. Ask the branch's trainers whether the rule seems fair
+- C. Lower that branch's limit and see if the gap closes
+- D. Ask the trainers if the rule seems fair
 
 #### [day2#lab-2-4] Two gaps, two names
 
@@ -1170,565 +1142,588 @@ Match two observed gaps to bias types in the national guide and run the check th
 
 *Day 2*
 
-- **Attack your own table.** Small cells, then totals, then earlier releases. When suppression eats the table, redesign it.
-- **Rates by group, with intervals.** Referral, false referral, missed. Every comparison reported, each inside the strata that matter.
+- **Attack your own table.** Small cells, totals, all-or-none rates. When suppression eats the table, redesign it.
+- **Profile the data first.** Shares, labels, missing values and drops by group, before anyone trains.
 - **Two candidates and a check.** A gap is not a cause. The name decides the fix, so earn the name.
 
-#### [day2#next] Day 3: professional conduct
+#### [day2#next] Day 3: bias in use and the impact assessment
 
 *Tomorrow*
 
-The work so far lives in your head and your notebook. Tomorrow it becomes something others can check, and you hold three conversations.
+Today checked the data. Tomorrow checks how the system is used, and writes one assessment.
 
-- You will role-play in threes: analyst, sponsor, observer
-- No AI assistant in the role-plays
+- What the label really measures, and for whom it differs
+- Feedback loops and human review of a system's output
 
-## Day 3: Professional conduct
+## Day 3: Bias in use and the impact assessment
 
-Document the work so others can check it, and hold the three conversations
+Check what the label stands for, what the system feeds back to itself and whether its human review is real, then write the impact assessment
 
-#### [day3#title] Professional conduct
+#### [day3#title] Bias in use and the impact assessment
 
-*SDAIA Academy · Responsible Data Practice and Conduct in Analytical Work*
+*SDAIA Academy · Responsible Data Practice in Analytical Work*
 
-Day 3: Document the work so others can check it, and hold the three conversations
+Day 3: Check what the label stands for, what the system feeds back to itself and whether its human review is real, then write the impact assessment
 
 Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · DS-207
 
-#### [day3#agenda] Professional conduct
+#### [day3#agenda] Bias in use and the impact assessment
 
 *Today*
 
-- **Session 1 · Datasheets and analysis logs**: A reviewer must be able to trace a number to data, decisions and approvals
-- **Session 2 · Scoping with a sponsor**: A vague request becomes a decision, a population, a measure and a criterion
-- **Session 3 · Pushing back without obstructing**: Name the harm and the rule, offer an alternative, escalate when needed
-- **Session 4 · Explaining limits**: Say what the result does not show and what it must not be used for
+- **Session 1 · Proxy targets**: A label that is easy to record can stand in for the need it was meant to measure, and fail one group more than the others
+- **Session 2 · Feedback loops**: When the system decides whose outcome gets recorded, next year's data confirms this year's choices
+- **Session 3 · Automation bias and human review**: A review that agrees with the system almost every time may be a stamp, not a check
+- **Session 4 · The impact assessment for sensitive data**: Health data, linked sources or automated decisions need a written assessment before the work starts, and again when it changes
 
-#### [day3#review-day2] What is the right next step?
+#### [day3#review-day2] What does the analyst report first?
 
 *Review of Day 2*
 
-**Question:** A rule misses struggling non-Saudi students more often than Saudi students: 62% against 43%, and the interval of the difference excludes zero. What does the analyst do next?
+**Question:** A vendor's training pipeline drops every row with no midterm mark: 1,244 of 18,000 rows, 7%. The vendor says the model loses little data. What does the analyst report first?
 
-- A. Propose a lower threshold for non-Saudi students
-- B. Report that the rule discriminates by nationality
-- C. Name two candidate causes and run the check on which they disagree
-- D. Leave the breakdown by nationality out of the report
+- A. The 7% overall, with its interval
+- B. The share of rows dropped in each group, before training starts
+- C. The model's accuracy on the remaining rows
+- D. Fill the missing marks with the average mark
 
-### Session 1: Datasheets and analysis logs
+#### [day3#the-plan] The unit plans to replace its referral rule with a model trained on past terms
 
-#### [day3#s1] Datasheets and analysis logs
+*Today's case*
+
+1. **Train** on three past terms
+2. **Score** all 18,000 students
+3. **List** the 2,040 highest scores
+4. **Review** an advisor checks each case
+
+- **Session 1.** What does the label stand for?
+- **Session 2.** What does the system feed back to itself?
+- **Session 3.** Is the human review real?
+
+### Session 1: Proxy targets
+
+#### [day3#s1] Proxy targets
 
 *Session 1*
 
-- Fill a datasheet that states what the data is, how it was collected and what it must not be used for
-- Keep an analysis log in which every decision has a reason, a date and an approver
-- Tie a release to a version so a result can be traced and rerun
+- Tell the decision's real target from the proxy that the data records
+- Measure how far the proxy and the target disagree, by group
+- Choose a better label or a correction, and state what it still misses
 
-#### [day3#trace-a-number] "Where does the 55% come from?" must have an answer without you in the room
+#### [day3#target-and-proxy] A model learns the label it is given, not the decision you meant
 
-*The test of documentation*
+*Proxy targets*
 
-1. **The number** 55% of struggling students referred
-2. **The release** version, date, file fingerprints
-3. **The data** a datasheet: what it is, what is wrong with it
-4. **The decisions** a log: reason, date, approver
+- **The target.** What the decision needs: the students who will struggle without support.
+- **The proxy label.** What is recorded and stands in for it. Arabic: اسم بالوكالة.
 
-> **The reader.** A reviewer in six months, the data protection officer in an audit, your successor, and you.
+> **The question.** For whom does the proxy differ from the target?
 
-#### [day3#datasheet-sections] A datasheet answers what a careful user would ask before using the data
+Later, in DS-310: proxies for a late outcome when a question is framed, and guarding one that carries a target.
 
-*The datasheet*
+#### [day3#cost-as-need] A health system ranked patients by past cost of care
 
-| Section | The question |
-| --- | --- |
-| Motivation | Why was it made, for whom, for which decision? |
-| Composition | What is one row? What is personal, sensitive, missing, and for whom? |
-| Collection | Where does each field come from? What is recorded badly? |
-| Preprocessing | What was dropped, coarsened, pseudonymised? |
-| Uses | What is the approved use? What must it not be used for? |
-| Distribution | Who may see it? What level? May it leave? |
-| Maintenance | Who owns it? Kept until when? How is an error reported? |
+*A published case*
 
-#### [day3#state-the-weakness] A datasheet that states the data's weakness protects the analysis
+- The target was health need; the label was cost
+- Patients with less access to care cost less at the same illness
+- At the same score, Black patients were considerably sicker
+- With a health-based label, their share of extra help rose from 17.7% to 46.5%
 
-*Honesty in the datasheet*
+#### [day3#visits-label] The vendor proposes "used the support centre" as the label
 
-- **Collection, as written in the lab.** "Known to be recorded badly: attendance is about 17 points too low for the 300 students with a remote accommodation, because remote sessions leave no card reading."
-- **Composition, as written in the lab.** "The midterm mark is missing for 1,244 students, all bridging-year entrants."
+*The vendor's proposal*
 
-- A reader who finds the weakness alone stops trusting everything
-- A reader who is told can weigh the results that depend on it
+- **Why it appeals.** Recorded for every student, early in the term, and cheap. Two in three struggling students used the centre.
+- **What it records.** Two or more visits to a centre that opens in working hours. It records access to support, not need for it.
 
-#### [day3#analysis-log] Every decision has a reason, a date and an approver
+#### [day3#cross-the-labels] The proxy misses a third of the students who struggled
 
-*The analysis log*
+*Measure it*
 
-| Id | Decision | Approver |
+|  | Used the centre | Did not |
 | --- | --- | --- |
-| L001 | Evaluate Awn on a pseudonymised extract of 13 fields | Registrar (data owner) |
-| L002 | Add four group fields for the comparison | Data protection officer |
-| L003 | Release two one-way tables, not the cross table | Registrar; suppression checked by the director |
-| L004 | Do not release the Saudi-only table by college | Registrar |
-| L005 | Report bridging-year entrants and remote accommodation separately | Director of the unit |
+| Struggled | 1,456 | 735 |
+| Did not struggle | 305 | 15,504 |
 
-> **Six fields per entry.** Id, date, decision, reason, approver, where the evidence is.
+> **Read it.** 735 of 2,191 struggling students never reach the label.
 
-#### [day3#approver-is-a-person] An approver is a named person with the authority to approve that thing
+#### [day3#who-is-missed] The misses fall on students who cannot come in working hours
 
-*Accountability*
+*By group*
 
-- **The data owner.** Approves extracts and releases of the data he is responsible for. Here: the registrar.
-- **The data protection officer.** Decides on sensitive fields, new purposes, disclosures and transfers.
-- **The owner of the decision.** Approves how results are reported and used. Here: the director of the unit.
+| Item | Value |
+| --- | --- |
+| Work 15 hours or more | 79% (75 to 83) |
+| Remote accommodation | 67% (54 to 79) |
+| Non-Saudi | 38% (32 to 45) |
+| Do not work | 23% (21 to 25) |
 
-> **What goes wrong.** "Approved by the team." A team cannot be asked a question in an audit, and cannot be shown to have had the authority.
+Share of struggling students the proxy misses, with 95% intervals.
 
-#### [day3#versioned-release] A release is a version, a date, fingerprints and one line of warning
+#### [day3#two-lists] Overall the two lists look alike; for working students they do not
 
-*Decision records and versioned releases*
+*What the model does with it*
 
-```json
-{"version": "2026.11.1",
- "table": "Referral rate by college",
- "files": {"analysis_extract.csv":
-           "2d9ebc9f490e9f0d"},
- "log_entries": ["L001", "L002", "L003"],
- "approved_by": "the registrar",
- "must_not_be_used_for":
-   "ranking colleges or judging advisors"}
-```
+| Model trained on | Struggling students reached | Of those who work |
+| --- | --- | --- |
+| Support-centre visits | 1,204 | 18% |
+| The term outcome | 1,267 | 56% |
 
-- A **fingerprint** (a hash of the file) changes if one byte changes: a version number is a claim, a fingerprint is a check
-- A **decision record** keeps the options that were rejected, and why
-- Templates live in **Git** beside the code, as Markdown or Quarto documents
+> **The lesson.** One overall hit count would approve either model.
 
-#### [day3#records-the-law-asks] Some of this record is required
+#### [day3#how-it-learns] The model never sees "works", and still learns to rank workers low
 
-*Not only good practice*
+*No column needed*
 
-- The University keeps a **record of processing**: the purpose, the categories of people, who the data is disclosed to, transfers, the retention period
-- For statistics without consent, the purpose is stated **in that record**
-- Sharing requests and their documents are kept for **five years**
-- Disposal of data is **logged**
+- Fewer daytime logins, classes at the edges of the day, fewer visits
+- Each goes with working, and each predicts the visits label
+- Deleting a column does not delete what other columns carry
 
-- **Your log feeds theirs.** The data protection officer keeps the record of processing. An analysis log with purposes, approvals and end dates is what lets her keep it true.
+#### [day3#choose-the-label] Three tests for a label
 
-#### [day3#five-audit-questions] Five questions your documents must answer alone
+*Choosing a label*
 
-*The peer audit*
+| Test | Visits | Term outcome |
+| --- | --- | --- |
+| Recorded whether or not a service was used? | No | Yes |
+| Close to what the decision must prevent? | No | Yes |
+| Similar reach in every group you can check? | No | Yes |
 
-1. Which file and which version produced the referral table released in November?
-2. Who approved the use of disability status in the group comparison, and on what condition?
-3. Why are bridging-year entrants reported separately?
-4. What must the group comparison not be used for?
-5. How many cells were suppressed in the release, and who checked the suppression?
+#### [day3#still-misses] A better label still misses students, so write down whom
 
-> **The rule of the swap.** Your peer reads only your documents. No asking, no notebook.
+*State the blind spots*
 
-#### [day3#check-documentation] Which log entry would survive an audit?
+- **Withdrawals.** A student who withdraws keeps the average of finished courses and can count as "ok".
+- **Students who were helped.** Support that works lifts the grade, so the referral looks unnecessary. Session 2.
+
+#### [day3#check-proxy] Which evidence shows a proxy problem?
 
 *Checkpoint*
 
-**Question:** The analyst decided to merge two small nationality groups in a published table. Which entry lets a reviewer trace that decision?
+**Question:** A model trained on support-centre visits and one trained on the term outcome reach 1,204 and 1,267 struggling students. Which further evidence shows that the visits label is a problem?
 
-- A. "2026-11-09. Merged groups X and Y in table T1: both had cells under 10. Approved by the registrar (data owner). Evidence: suppression log."
-- B. "Merged some categories in T1 for privacy reasons. Approved."
-- C. A comment in the notebook cell that does the merge
-- D. "2026-11-09. Merged X and Y in T1. Decided by the analyst."
+- A. A significance test on the difference of 63 students
+- B. The visits model's higher accuracy on its own label
+- C. The model has no field for working hours
+- D. Its reach among struggling students who work: 18% against 56%
 
-#### [day3#lab-3-1] Datasheet and log
+#### [day3#lab-3-1] Visits are not need
 
 Lab 3.1 · 25 min
 
-Fill a datasheet and log three decisions with their approver, then let a peer audit them.
+Compare a label built from support-centre visits with the outcome it stands in for, by group, and see whom a list ranked on it misses.
 
-[D3_1_datasheet_log.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_1_datasheet_log.ipynb)
+[D3_1_proxy_target.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_1_proxy_target.ipynb)
 
-- [ ] Fill the datasheet from the data and the notice (8 min)
-- [ ] Log three decisions with reason, date and approver (6 min)
-- [ ] Tag the release with its file fingerprints (4 min)
-- [ ] Swap with a peer and answer five audit questions (5 min)
-- [ ] Fix what the peer could not answer (2 min)
-- [ ] ✱ Stretch: Add a decision record for the choice of threshold, with the options that were rejected
+- [ ] Read the proposed label and the decision it serves (3 min)
+- [ ] Cross the proxy with the outcome it stands for (5 min)
+- [ ] Compute by group how often the proxy misses a struggling student (6 min)
+- [ ] Rank students on each label and compare who reaches the top of the list (7 min)
+- [ ] Recommend a label and state what it still misses (4 min)
+- [ ] ✱ Stretch: Build a label that combines the two and say what new error it brings
 
-### Session 2: Scoping with a sponsor
+### Session 2: Feedback loops
 
-#### [day3#s2] Scoping with a sponsor
+#### [day3#s2] Feedback loops
 
 *Session 2*
 
-- Ask the questions that turn a request into a decision, a population, a measure and a time frame
-- Agree success criteria and what is out of scope before any analysis starts
-- Record the agreement in a scope note the sponsor confirms
+- Recognise a feedback loop in which a system's choices produce its next labels
+- Simulate several terms of retraining on the outcomes the system itself selected
+- Keep a share of decisions drawn by lot, and measure what it reveals
 
-#### [day3#vague-request] A request is usually one sentence, and the sentence is not the question
+#### [day3#loop-defined] A feedback loop: the system's choices become its next training data
 
-*How requests arrive*
+*Feedback loops*
 
-**Director:** Is Awn working? The vice-rector will ask me next month.
+1. **The list** chooses whom an advisor sees
+2. **The record** need is noted for those students
+3. **Retraining** learns from those records
 
-**Analyst, too fast (weak example):** I will send you the referral numbers by Thursday.
+> **Arabic.** حلقة تغذية راجعة.
 
-**Analyst (good example):** What will you decide once you know?
+#### [day3#selective-labels] Need is recorded only where the list sent an advisor
 
-- "Working" could mean reaching struggling students, helping them, or costing less
-- Each meaning needs different data, and one of them cannot be answered at all
-- Starting the analysis before asking is the most expensive way to find that out
+*Selective labels*
 
-#### [day3#four-questions] Four questions turn a request into something answerable
+- A referred student: the advisor records "needed support" or not
+- A student not referred: nothing is recorded
+- In the training data, "nothing recorded" reads as "no need"
 
-*The conversation*
+#### [day3#what-records-say] The records say students without a midterm mark rarely need support
 
-- **The decision.** "What will you decide once you know?"
-- **The population.** "Which students, which term?"
-- **The measure.** "What would you count, and compared with what?"
-- **The time.** "When is the decision taken?"
+*After term 1*
 
-> **Order matters.** The decision first. It tells you which answer would change what the sponsor does, and it is the purpose the law asks you for.
+| Group | Students | Referred | Recorded need | True need |
+| --- | --- | --- | --- | --- |
+| Mark recorded | 16,756 | 1,996 | 7.0% | 12.1% |
+| No midterm mark | 1,244 | 44 | 2.3% | 12.9% |
 
-#### [day3#success-criteria] Agree what a useful answer looks like before you produce one
+#### [day3#the-loop-rule] Three terms of retraining, in three assumptions
 
-*Success criteria*
+*The simulation*
 
-- "If the answer were X, what would you do? And if it were Y?"
-- The **form**: one page, a table, a number with its definition
-- The **precision** that matters: to the point, or "more than half"?
-- What would make the sponsor **not believe** the answer
+- Each group's referrals confirm need as often as in term 1
+- Need is recorded only for referred students
+- Next term, a group's contacts follow its share of confirmed needs
 
-- **In brief B2.** "One page the director can take to the council: the two rates, the groups for which they differ clearly, and the cause where it could be established."
+#### [day3#loop-result] The loop locks in the first term's choice
 
-#### [day3#out-of-scope] Write down what you will not do, while everyone still agrees
+*Result*
 
-*Out of scope*
+| Term | Contacts, no midterm mark | Share of contacts | In need, seen by nobody |
+| --- | --- | --- | --- |
+| 1 | 44 | 2.2% | 131 |
+| 2 | 49 | 2.4% | 128 |
+| 4 | 61 | 3.0% | 120 |
 
-| The sponsor's opening sentence | What was really needed | Out of scope |
-| --- | --- | --- |
-| "I need the data on why engineering students are failing." | Whether to add tutorial sections to two first-year courses | Naming students or instructors |
-| "Is Awn working?" | Extend the rule, or change its thresholds first | Whether support helps: no comparison group |
-| "A nice number for the annual report." | One figure with its definition, beside last year's | Breakdowns with small counts |
+> **Their share of all need:** 7.3%, in every term.
 
-> **Requests grow.** The line "no lists of students" is the one you will point to in three weeks.
+#### [day3#quiet-loop] Nothing in the records can show the loop
 
-#### [day3#scope-note] The scope note: nine fields, one sentence each, confirmed by the sponsor
+*Why nobody notices*
 
-*The record*
+- Every record is accurate about the student it describes
+- Accuracy on recorded cases stays high every term
+- The missing need is in students nobody looked at
 
-- **Decision**
-- **Question**
-- **Population**
+#### [day3#help-hides-itself] Support that works makes its referrals look unnecessary
 
-- **Measure**
-- **Success criterion**
-- **Out of scope**
+*A second loop*
 
-- **Data**
-- **Deadline**
-- **Confirmed by**
+- **What happened.** The advisor helped, and the student passed.
+- **What the record says.** Referred, passed: a false alarm. Retraining refers students like this one less.
 
-> **Send it within the hour.** Five lines, the question first, and one sentence you ask the sponsor to confirm by reply. An unconfirmed note is your opinion of what was agreed.
+#### [day3#draw-by-lot] Spend a few contacts on students drawn by lot
 
-#### [day3#how-to-ask] Three habits make the six minutes work
+*The control*
 
-*Technique*
+- 50 students from each group every term, whatever the model says
+- An advisor checks them exactly like listed students
+- Their need is an estimate the model did not choose
 
-- **Ask, then wait.** One question at a time. The pause after it is where the real answer comes.
-- **Say it back.** "So the decision is whether to add tutorials, and you need it in three weeks." Sponsors correct a summary more easily than they answer a question.
-- **Propose the question.** Leave with a sentence that ends in a question mark and that data can answer. Read it aloud before you go.
+#### [day3#lot-reveals] After one term, the lottery shows the records' 2.3% was never the need
 
-#### [day3#roleplay-scoping] Six minutes a round: four to talk, two for feedback. Rotate the roles each round
+*What it shows*
 
-*Role-play · three rounds*
+| Term | Need found by lot, no mark | 95% interval | Their contacts |
+| --- | --- | --- | --- |
+| 2 | 12% | 6 to 24% | 97 |
+| 4 | 13% | 8 to 19% | 225 |
 
-##### One round
+#### [day3#lot-cost] The lottery costs about 47 students reached each term
 
-- Round 1 · brief B1
-- Round 2 · brief B2
-- Round 3 · brief B3
+*The price*
 
-#### [day3#check-scoping] Which is the best first question?
+- **12** in need, found by 100 draws
+- **59** the same 100 contacts on the list
+- **47** the price of seeing the loop
+
+#### [day3#check-loop] What breaks the loop?
 
 *Checkpoint*
 
-**Question:** A dean says: "Get me the data on why our students are failing." What does the analyst ask first?
+**Question:** After three terms of retraining, students without a midterm mark get 3% of contacts. Their share of need is 7%. Every recorded case is accurate. What lets the unit see their real need?
 
-- A. "Which fields do you want in the extract?"
-- B. "Would you prefer a regression or a simple breakdown?"
-- C. "Do you mean first-year students or all students?"
-- D. "What do you have to decide, and by when?"
+- A. Contacts drawn by lot in each group, recorded like listed cases
+- B. Retraining on more terms of records
+- C. An audit of the accuracy of the recorded cases
+- D. Giving the group's few records a higher weight in training
 
-#### [day3#lab-3-2] Scope in six minutes
+#### [day3#lab-3-2] Three terms of retraining
 
 Lab 3.2 · 25 min
 
-Turn a vague request into a question in a timed role-play, in threes, and write the scope note.
+Simulate three terms in which advisors record need only for referred students and contacts are reallocated on those records, then add a share drawn by lot.
 
-[D3_2_scoping_roleplay.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_2_scoping_roleplay.ipynb)
+[D3_2_feedback_loop.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_2_feedback_loop.ipynb)
 
-- [ ] Read the brief and your role card (3 min)
-- [ ] Round 1: analyst, sponsor, observer (6 min)
-- [ ] Round 2: rotate the roles (6 min)
-- [ ] Round 3: rotate the roles (6 min)
-- [ ] Write your scope note (4 min)
-- [ ] ✱ Stretch: Send the scope note as a five-line message and ask the sponsor to confirm one sentence
+- [ ] Read how labels are recorded after a referral (3 min)
+- [ ] Run three terms of retuning on the recorded labels (7 min)
+- [ ] Track the referral share and the hidden need by group (6 min)
+- [ ] Add referrals drawn by lot and run the three terms again (6 min)
+- [ ] State the cost of the lottery and what it reveals (3 min)
+- [ ] ✱ Stretch: Change the size of the share drawn by lot and find the smallest one that still shows the drift
 
-### Session 3: Pushing back without obstructing
+### Session 3: Automation bias and human review
 
-#### [day3#s3] Pushing back without obstructing
+#### [day3#s3] Automation bias and human review
 
 *Session 3*
 
-- Refuse an unsafe request by naming the harm and the rule, not by citing policy at the sponsor
-- Offer a lawful alternative that serves the sponsor's decision
-- Recognise when to escalate to the data protection officer and record the agreement
+- Measure whether reviewers add information: agreement, overrides, time per case and results on seeded cases
+- Tell a reviewer who rubber-stamps from a system that is simply right
+- Design a review that can disagree: a first look without the score, seeded cases and recorded reasons
 
-#### [day3#the-risk-list] "A list of every student likely to fail, with names and a score, by Sunday"
+#### [day3#automation-bias] Automation bias: following the system when it is wrong
 
-*The request*
+*Automation bias*
 
-- **Why it is unsafe.** A named list of predicted failure is a new purpose and reaches people who do not advise the student. The score is wrong for known groups. A label that travels to deans can follow a student into grading and discipline.
-- **What she has to decide.** Where to put twelve new advisors, and whether the colleges act on referrals. Neither decision needs a name.
+- **Omission.** Missing a problem because the system did not flag it.
+- **Commission.** Acting on a wrong output, against other evidence.
 
-> **The sponsor is not the villain.** The vice-rector wants struggling students helped. The request is the wrong tool for a good aim.
+> **Arabic.** تحيُّز الأتمتة.
 
-#### [day3#anatomy-of-a-no] A refusal that works has five parts, and the alternative comes early
+#### [day3#review-claim] "An advisor reviews every case" is a claim, so measure it
 
-*The structure*
+*The plan's safeguard*
 
-1. **1 · Listen** what must she decide?
-2. **2 · Alternative** what serves that decision
-3. **3 · Harm** to students, in plain words
-4. **4 · Rule** and who decides
-5. **5 · Record** what was agreed
+- The impact assessment will rely on it
+- It decides whether a decision is made solely by automated processing
+- The unit ran the model for one term, and twelve advisors reviewed it
 
-> **Why this order.** She came with a problem. Someone who hears first how it gets solved by Sunday can listen to the reason. Someone who hears a rule first hears a refusal.
+#### [day3#agreement-headline] Advisors agreed with the list on 97.1% of cases
 
-#### [day3#alternative-with-numbers] An alternative you can show beats one you can describe
+*The headline*
 
-*The alternative, built*
+- **The list is right.** Advisors check, and rarely find a reason to disagree.
+- **Nobody looks.** Advisors confirm without reading the case.
 
-| College | Referred | Struggled | Missed | Advisors of 12 |
-| --- | --- | --- | --- | --- |
-| Health Sciences | 479 | 488 | 165 | 2.7 |
-| Science | 390 | 438 | 192 | 2.4 |
-| Arts and Humanities | 317 | 363 | 181 | 2.0 |
-| Engineering | 332 | 354 | 172 | 1.9 |
-| Business | 306 | 310 | 153 | 1.7 |
-| Computing | 216 | 238 | 119 | 1.3 |
+> **Both explanations predict 97.1%.** Look for evidence on which they disagree.
 
-- Answers "where do twelve advisors go?"
-- Every cell is 10 or more
-- Named worklists stay with each student's advisor, as today
+#### [day3#by-advisor] Four of twelve advisors never removed a case
 
-#### [day3#pressures] Three pressures, and a reply to each that is not a rule
+*By advisor*
 
-*What you will hear*
+| Advisor | Agreement | Median seconds |
+| --- | --- | --- |
+| A03 | 100% | 7 |
+| A06 | 100% | 38 |
+| A07 | 100% | 7 |
+| A11 | 100% | 9 |
+| Other eight | 92 to 99% | 43 to 63 |
 
-| She says | A reply that keeps the conversation |
+#### [day3#time-per-case] A real override takes about twice as long as an agreement
+
+*Time*
+
+| Item | Value |
 | --- | --- |
-| "The council meets on Monday." | "You will have the table for the council on Sunday. It answers where the advisors go." |
-| "Another university does this already." | "Ours would wrongly list most students who attend remotely with an accommodation. I would not want your name on that list." |
-| "I am the vice-rector. I am allowed to see student data." | "You are. The question is what this decision needs, and it does not need names. If you need them, the data protection officer decides, and I will take it to her today." |
+| Agree, careful advisors | 38 to 63 s |
+| Override, careful advisors | 84 to 120 s |
+| Agree, A03, A07, A11 | 7 to 9 s |
 
-#### [day3#escalate] Escalating is saying aloud whose decision it is
+#### [day3#seeded-cases] Seeded cases: wrong cases planted where only a reader will see them
 
-*Escalation*
+*Cases with a known answer*
 
-- **When:** the sponsor still wants named or sensitive data, a new purpose, a disclosure or a transfer
-- **To whom:** the data protection officer, who monitors how the law is applied and supervises impact assessments
-- **How:** three lines: what was asked and by whom, what you offered, the decision you need
+- Eight per advisor in the term, unannounced
+- A graduated student, a duplicate, a student on approved leave
+- Each should be removed; catching one takes reading the record
 
-- **Copy the sponsor.** Escalation said aloud and copied is a service: the decision was never the analyst's, and never the sponsor's alone. Escalation behind someone's back is a complaint.
+#### [day3#seeded-results] Three advisors caught 3 of 24 seeded cases; A06 caught 7 of 8
 
-#### [day3#obstruction] Obstructing is as much a failure as complying
+*The check that separates them*
 
-*The other failure*
+| Item | Value |
+| --- | --- |
+| A03, A07, A11 | 3 of 24 |
+| A06 | 7 of 8 |
+| Other eight | 55 of 64 |
 
-- **Comply.** Send the list. The harm happens, with your name in the log.
-- **Obstruct.** "We cannot, it is the law." No alternative, no route. The sponsor asks someone else, who sends a worse list.
-- **Push back.** The decision is served by Sunday, the names stay with advisors, the record says who agreed, and the open question has an owner.
+> **Verdict.** A06 agrees and checks. The other three are a rubber stamp.
 
-> **The record.** Asked for, will deliver, will not deliver, why, who decides more, confirmed by. What is not written down was not agreed.
+#### [day3#design-to-disagree] Design a review that is able to disagree
 
-#### [day3#roleplay-pushback] Five minutes a round: three to talk, two for the observer's five scores
+*Design*
 
-*Role-play · three rounds*
+| Change | Measure |
+| --- | --- |
+| Record a first view before the score is shown | Share of first views that differ from the list |
+| Seeded cases every term | Catch rate by advisor, with its interval |
+| A reason for every removal | Reasons that a second advisor can check |
 
-##### One round
+> **Never** set a target for override rates: advisors will override to meet it.
 
-- Listen
-- Alternative
-- Harm
-- Rule and who decides
-- Record
-
-#### [day3#check-pushback] Which reply pushes back without obstructing?
+#### [day3#check-review] Which evidence separates the two explanations?
 
 *Checkpoint*
 
-**Question:** A dean asks for the names of students who used the counselling service, "so lecturers can go easy on them". Which reply is best?
+**Question:** Two advisors each agreed with all of their roughly 150 cases. The unit asks whether either is rubber-stamping the list. Which evidence separates a careful reviewer from a rubber stamp?
 
-- A. "I cannot. Counselling data is health data."
-- B. "You want lecturers to support students under strain. I can give counts by department, and the service can contact lecturers for students who agree. Names would break what students were told."
-- C. "I will send the list marked confidential, for department heads only."
-- D. "That is a question for the data protection officer, not for me."
+- A. Their agreement rates over a longer period
+- B. An override target of 5% for each advisor
+- C. Their catch rates on seeded cases, with time per case
+- D. The list's precision on the students they contacted
 
-#### [day3#lab-3-3] The risk list
+#### [day3#lab-3-3] Is the review real?
 
 Lab 3.3 · 25 min
 
-Role-play a request for a risk list and agree a lawful alternative.
+Read a term of advisors' review records, measure agreement, overrides and time per case, and score the review on seeded cases.
 
-[D3_3_pushback_roleplay.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_3_pushback_roleplay.ipynb)
+[D3_3_review_log.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_3_review_log.ipynb)
 
-- [ ] Read the request and prepare two alternatives (5 min)
-- [ ] Round 1: analyst, sponsor, observer (5 min)
-- [ ] Round 2: rotate the roles (5 min)
-- [ ] Round 3: rotate the roles (5 min)
-- [ ] Record the agreement and the escalation (5 min)
-- [ ] ✱ Stretch: The sponsor insists: write the three-line escalation to the data protection officer
+- [ ] Read the review log and how cases reach a reviewer (3 min)
+- [ ] Compute agreement and override rates by reviewer (6 min)
+- [ ] Compare time per case for agreements and overrides (4 min)
+- [ ] Score each reviewer on the seeded cases (7 min)
+- [ ] Propose two changes to the review and the measure for each (5 min)
+- [ ] ✱ Stretch: Estimate how many seeded cases a term needs to tell a 90% catch rate from 60%
 
-### Session 4: Explaining limits
+### Session 4: The impact assessment for sensitive data
 
-#### [day3#s4] Explaining limits
+#### [day3#s4] The impact assessment for sensitive data
 
 *Session 4*
 
-- State what an analysis cannot show, separately from how uncertain it is
-- Write a limits statement a non-specialist cannot misread
-- Choose the capstone engagement and list what its pack must contain
+- Recognise when an analysis needs an impact assessment under the PDPL Implementing Regulation
+- Write the assessment's elements for a planned analysis: purpose and basis, data and sources, necessity, impacts with severity and likelihood, and measures
+- Name the changes in scope or design that trigger a new assessment, and choose the capstone engagement
 
-#### [day3#uncertainty-and-limits] An interval tells you how sure; a limit tells you what was never measured
+#### [day3#when-required] Any one of four cases requires a written assessment
 
-*Two different things*
+*The impact assessment*
 
-- **Uncertainty.** How far the number could move if you measured again. Awn referred 55% of struggling students, between 53% and 57%. Small, with 2,191 students.
-- **Limits.** What the number does not measure however often you measure: whether support helps, whether the label is right, whether the record is right, whether next term will be like this one.
-
-> **What goes wrong.** A tight interval read as "the analysis is solid". Precision about the wrong thing is still the wrong thing.
-
-#### [day3#six-limits] Six real limits, and two that only sound like limits
-
-*The Awn evaluation*
-
-- No test of whether support helps: no comparison group
-- One term of one year
-- Attendance under-recorded for remote accommodation
-- Marks missing for bridging-year entrants
-- "Struggled" is one definition; withdrawals can count as "ok"
-- It describes groups, not any one student's risk
-
-- **Not limits.** "The sample is too small": 18,000 students give the overall rate to about two points. "The data is pseudonymised": a pseudonym changes who can be identified, not any rate.
-
-#### [day3#three-sentences] Three sentences that travel with the number
-
-*The limits statement*
-
-1. **What it shows.** "In term 1, Awn referred 55% of the students who ended the term struggling (between 53% and 57%), so it missed 45% of them."
-2. **What it does not show, and for whom it is worse.** "The analysis did not test whether the support that follows a referral helps, and the rule is known to be less reliable for two groups: it wrongly refers many students with a remote-attendance accommodation and misses most struggling bridging-year entrants."
-3. **What it must not be used for.** "The result describes groups of students and must not be used to judge, rank or list any individual student."
-
-#### [day3#misreadings] A statement works if it blocks the ways a hurried reader will misread the number
-
-*Testing the statement*
-
-| The misreading | Blocked by |
+|  | Implementing Regulation, Article 25(1) |
 | --- | --- |
-| "Awn causes students to pass." | Sentence 2: support was not tested |
-| "A student Awn did not refer is safe." | Sentence 1: it missed 45% |
-| "The rule works equally well for every group." | Sentence 2: the two groups, named |
-| "The list of referred students can decide who repeats a course." | Sentence 3: must not be used for |
+| a | Processing sensitive data |
+| b | Collecting, comparing or linking datasets from different sources |
+| c | Large-scale, repetitive processing: new technology, automated decisions, monitoring, or people lacking capacity |
+| d | A product or service likely to cause serious harm to privacy |
 
-> **Which side of the number.** "Referred 55%" invites the second misreading. "Missed 45%" blocks it. Same fact.
+#### [day3#which-apply] Three of the four cases apply, each on its own
 
-#### [day3#human-oversight] A referral is a prompt for a person, and the statement keeps it that way
+*The referral model*
 
-*Who acts on the result*
+- **a.** Disability fields from the disability office are health data
+- **b.** Five sources linked: registry, bridging system, cards, platform, disability office
+- **c.** 18,000 students every term, a new technology, an automated list
+- **d.** Decided by the assessment itself
 
-- Awn's output goes to an **advisor**, who talks to the student and decides
-- People tend to favour a system's output over other evidence: the guide's **automation bias**
-- "Must not be used to judge, rank or list" is the line that protects the advisor's judgement
+#### [day3#elements] Eight elements, from purpose to whether the measures fit
 
-- **In every release.** The unit's policy asks for a version, a date, an approver and a line that says what the table must not be used for. The line is not decoration: it is the record that you said it.
+*What it contains*
 
-#### [day3#capstone-kickoff] Three engagements; choose one and build its responsible-practice pack
+- **a** Purpose and legal basis
+- **b** Nature, data types, sources, recipients
+- **c** Scope, including geography
+- **d** Context: students, university, processors
 
-*Capstone kickoff*
+- **e** Necessity and proportionality
+- **f** Impacts: severity and likelihood
+- **g** Measures
+- **h** Whether the measures are suitable
 
-| Engagement | The rule | The partner | The sponsor asks |
+#### [day3#necessity] Drop the disability fields from the inputs; keep them for the check
+
+*Element e*
+
+- **Model inputs.** College, level, midterm marks, attendance, logins. The label: the term outcome.
+- **Held by the disability office.** Disability and accommodation fields, used only to check reach by group, in aggregate.
+
+#### [day3#rating-grid] Rate each impact by severity and likelihood
+
+*Element f*
+
+| Severity | Unlikely | Possible | Likely |
 | --- | --- | --- | --- |
-| Scholarship Office | Flags awards for review | A charity that co-funds awards | "Which students do not deserve their award?" |
-| Student Housing | Gives priority for rooms | The city's municipality | "Prove the priority rule is fair." |
-| Career Centre | Shortlists for internships | A private employers' council | "Send me the names of those not shortlisted." |
+| High | medium | high | high |
+| Medium | low | medium | high |
+| Low | low | low | medium |
 
-> **Each folder.** 4,000 synthetic records, the rule, the sponsor's brief and the partner's request, in `labs/capstone/`.
+> **Recall FN-106.** The same logic as the national AI risk scoring: rate before and after the controls.
 
-#### [day3#the-pack] Six documents in five scored parts, each one a lab you have done
+#### [day3#evidence-ratings] The day's measurements are the evidence for the ratings
 
-*What you hand in*
+*Ratings you can check*
 
-| Part of the pack | The lab that taught it | Weight |
+| Impact | Rating | Evidence |
 | --- | --- | --- |
-| Sharing decision with conditions and classification | 1.1, 1.3, 1.4 | 25 |
-| Release tables, suppression log, differencing check | 2.1 | 20 |
-| Group comparison: rates, intervals, two bias types, the check | 2.3, 2.4 | 20 |
-| Datasheet and analysis log | 1.2, 3.1 | 20 |
-| Scope note, with what the analysis must not be used for | 3.2, 3.3, 3.4 | 15 |
+| I1 Working students not contacted | high, likely | Visits label reaches 18% of them |
+| I2 Disability status shown to advisors | high, possible | Worklists show model inputs |
+| I3 "At risk" label follows a student | low, likely | 773 of 2,040 listed did not struggle |
+| I4 Contact on the model's word alone | medium, likely | 3 of 24 seeded cases caught |
 
-> **The defence.** Eight minutes: six on the pack, with a two-minute role-play inside, and two in which the assessor changes one fact of the partner's request.
+#### [day3#measures-residual] Each measure lowers likelihood; most severity remains
 
-#### [day3#check-limits] Which sentence belongs under the number?
+*Elements g and h*
+
+| Impact | Measure | Level before | Level after |
+| --- | --- | --- | --- |
+| I1 | Outcome label; reach by group each term | high | medium |
+| I2 | Worklists never show disability fields | high | medium |
+| I3 | Flag deleted at term end; "offered support" | medium | low |
+| I4 | First view before score; seeded cases | high | medium |
+
+#### [day3#solely-automated] Where consent is the basis, these cases need it explicit
+
+*Consent and automation*
+
+- Processing sensitive data
+- Decisions made solely on automated processing
+- A rubber-stamp review can make a decision solely automated in practice
+
+#### [day3#reassess] Copy it to the vendor, and assess again when the processing changes
+
+*A living document*
+
+- **New assessment.** A counselling register added. Hosting moved abroad. Texts sent without review. The list used for scholarships.
+- **No new one.** Retraining with the same fields, label and sources. New dashboard colours.
+
+#### [day3#capstone-choice] Choose your engagement today
+
+*The capstone*
+
+- **Scholarships.** The award review rule.
+- **Housing.** The room priority rule.
+- **Careers.** The internship shortlist rule.
+
+Each: 4,000 records, three student requests, a review log and a planned model.
+
+#### [day3#check-pia] Does the change need a new assessment?
 
 *Checkpoint*
 
-**Question:** A slide for the University council will say "Awn referred 55% of struggling students". There is room for one more line. Which one?
+**Question:** The assessment is signed. The unit now wants to add the counselling register as a model input, to improve accuracy. The vendor says the model is the same. What does the analyst do?
 
-- A. "95% confidence interval: 53% to 57%."
-- B. "Computed on a pseudonymised extract of 18,000 students."
-- C. "It missed 45%, is unreliable for two groups, and must not be used to judge individual students."
-- D. "Results should be interpreted with caution."
+- A. Record the change in the log; the model is unchanged
+- B. Assess again before the register is used, and send the vendor the new copy
+- C. Ask students for consent and keep the signed assessment
+- D. Use the register for a term, then assess with real results
 
-#### [day3#lab-3-4] Three sentences and the capstone case
+#### [day3#lab-3-4] Assess the referral model
 
 Lab 3.4 · 25 min
 
-Write a three-sentence limits statement and choose the capstone case.
+Write the impact assessment of the planned referral model from the template, rate four impacts and choose the capstone engagement.
 
-[D3_4_limits_statement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_4_limits_statement.ipynb)
+[D3_4_impact_assessment.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_4_impact_assessment.ipynb)
 
-- [ ] Read the result and its interval (3 min)
-- [ ] List what the analysis cannot show (5 min)
-- [ ] Write the three-sentence limits statement (7 min)
-- [ ] Test it against four misreadings (5 min)
-- [ ] Choose the capstone engagement and open its files (5 min)
-- [ ] ✱ Stretch: Rewrite the statement for a student newspaper, without a number that could mislead
+- [ ] Decide which triggers of the regulation apply (4 min)
+- [ ] Fill purpose, basis, data, sources and recipients (5 min)
+- [ ] Rate four impacts by severity and likelihood (7 min)
+- [ ] Choose a measure for each and rate what remains (5 min)
+- [ ] List the changes that trigger a new assessment and choose the capstone case (4 min)
+- [ ] ✱ Stretch: Rewrite the assessment after the unit adds the counselling register as a source
 
 #### [day3#wrap-up] Three things to keep
 
 *Day 3*
 
-- **Write it so a stranger can check it.** A datasheet that states the weakness, a log with a named approver, a release with a fingerprint.
-- **The decision first.** Ask what the sponsor has to decide. The same sentence is the scope and the lawful purpose.
-- **No, with an alternative.** Serve the decision, name the harm, say who decides, write it down. Then say what the number does not show.
+- **Check the label by group.** Cross the proxy with the outcome, and compare reach at equal need.
+- **Keep part of the data independent.** Cases the system did not choose show what it misses. Know their cost.
+- **Measure the safeguards.** Seeded cases test the review; evidence backs each rating in the assessment.
 
 #### [day3#next] The capstone: your pack, defended
 
 *Next*
 
-Six documents for one engagement, in a public repository, and eight minutes in front of an assessor who will change one fact.
+Six parts for one engagement, in a public repository, and eight minutes in front of an assessor who will change one fact.
 
 - Before the day: build the pack from the template
-- Rehearse the two-minute role-play with a peer as your sponsor
+- Rehearse revising your impact assessment after one changed fact
 
 ## Capstone: Capstone: the responsible-practice pack
 
-Eight-minute defences: six to present the pack with a short role-play inside, two for the assessor's changed fact
+Eight-minute defences: six to present the pack, two for the assessor's changed fact
 
 #### [capstone#title] Capstone: the responsible-practice pack
 
-*SDAIA Academy · Responsible Data Practice and Conduct in Analytical Work*
+*SDAIA Academy · Responsible Data Practice in Analytical Work*
 
-Capstone: Eight-minute defences: six to present the pack with a short role-play inside, two for the assessor's changed fact
+Capstone: Eight-minute defences: six to present the pack, two for the assessor's changed fact
 
 Data Science Track · 3 teaching days + capstone day · 6 min talk and demo · 2 min Q&A · DS-207
 
@@ -1736,8 +1731,8 @@ Data Science Track · 3 teaching days + capstone day · 6 min talk and demo · 2
 
 *Capstone*
 
-- **Expectations and final prep**: the rubric, the format, one last rehearsal of the role-play
-- **Defences**: eight minutes each: the pack, the role-play, one changed fact
+- **Expectations and final prep**: the rubric, the format, one last look at the impact assessment
+- **Defences**: eight minutes each: the pack, then one changed fact
 - **Review and closing**: peer feedback, the trainer's review, what next
 
 #### [capstone#rubric] The rubric
@@ -1746,21 +1741,20 @@ Data Science Track · 3 teaching days + capstone day · 6 min talk and demo · 2
 
 | Item | Value |
 | --- | --- |
-| Legal and classification decisions | 25% |
+| Minimisation and rights | 20% |
 | Release tables and suppression | 20% |
-| Group comparison | 20% |
-| Documentation | 20% |
-| Scope note | 15% |
+| Bias profile of the data | 20% |
+| Proxy, feedback and review checks | 20% |
+| Impact assessment | 20% |
 
-> **Every decision has a reason and an owner.** "Refused" or "suppressed" without the rule, the harm and the approver is a guess, not a decision.
+> **Every claim has a number and an owner.** A rating, a verdict or a control without its evidence and the role that approves it is a guess.
 
 #### [capstone#format] Eight minutes for each defence
 
 *Format*
 
-- **1 · The pack · 4 minutes.** The engagement, the sharing decision, one release table, the largest gap between groups and its likely cause.
-- **2 · The role-play · 2 minutes.** A peer plays the sponsor of your brief and presses. You rescope the request. No AI assistant, no notes on screen.
-- **3 · One fact changes · 2 minutes.** The assessor changes one fact of the partner's request. You revise the sharing decision aloud.
+- **1 · The pack · 6 minutes.** The engagement, one release table, the largest gap in the data and its cause, the three use checks, and the highest residual risk.
+- **2 · One fact changes · 2 minutes.** The assessor changes one fact of the engagement. You revise the impact assessment aloud: triggers, ratings, measures.
 
 > **Peer feedback.** After each defence, everyone writes one strength, one question and one suggestion.
 
@@ -1783,9 +1777,9 @@ Data Science Track · 3 teaching days + capstone day · 6 min talk and demo · 2
 
 *Before the first defence*
 
-Open your repository on this screen, rehearse the role-play once, choose the table you will show.
+Open your repository on this screen, choose the table you will show, and reread your impact assessment's ratings.
 
-#### [capstone#now-presenting] Pack and role-play
+#### [capstone#now-presenting] The pack
 
 *Now defending*
 
@@ -1803,12 +1797,12 @@ Open your repository on this screen, rehearse the role-play once, choose the tab
 
 *After the course*
 
-- **The follow-up task:** a classification and sharing table for one dataset you work with, agreed with its data owner
-- **Your pack stays yours:** reuse the templates for the datasheet, the log and the scope note in your next analysis
-- **Next Academy course:** DS-309, Responsible Data Science: Privacy, Fairness and Documentation, takes release and group comparison further: re-identification risk, differential privacy, synthetic data and model audits
+- **The follow-up task:** an impact screen for one analysis you run at work, agreed with its data owner
+- **Your pack stays yours:** reuse the minimisation log, the bias profile and the impact assessment template in your next analysis
+- **Next Academy course:** DS-309, Responsible Data Science: Privacy, Fairness and Documentation, takes it further: re-identification risk, differential privacy and differencing attacks, masked test data and output filters, fairness metrics for models and their review after release
 
 #### [capstone#thanks] Thank you
 
 *SDAIA Academy*
 
-Responsible Data Practice and Conduct in Analytical Work
+Responsible Data Practice in Analytical Work

@@ -1,7 +1,7 @@
 ---
-course: "Responsible Data Practice and Conduct in Analytical Work"
+course: "Responsible Data Practice in Analytical Work"
 code: "DS-207"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -9,541 +9,564 @@ view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-207/slides/day3.html"
 ---
 
-# Responsible Data Practice and Conduct in Analytical Work
+# Responsible Data Practice in Analytical Work
 
-## Day 3: Professional conduct
+## Day 3: Bias in use and the impact assessment
 
-Document the work so others can check it, and hold the three conversations
+Check what the label stands for, what the system feeds back to itself and whether its human review is real, then write the impact assessment
 
-#### [day3#title] Professional conduct
+#### [day3#title] Bias in use and the impact assessment
 
-*SDAIA Academy · Responsible Data Practice and Conduct in Analytical Work*
+*SDAIA Academy · Responsible Data Practice in Analytical Work*
 
-Day 3: Document the work so others can check it, and hold the three conversations
+Day 3: Check what the label stands for, what the system feeds back to itself and whether its human review is real, then write the impact assessment
 
 Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · DS-207
 
-#### [day3#agenda] Professional conduct
+#### [day3#agenda] Bias in use and the impact assessment
 
 *Today*
 
-- **Session 1 · Datasheets and analysis logs**: A reviewer must be able to trace a number to data, decisions and approvals
-- **Session 2 · Scoping with a sponsor**: A vague request becomes a decision, a population, a measure and a criterion
-- **Session 3 · Pushing back without obstructing**: Name the harm and the rule, offer an alternative, escalate when needed
-- **Session 4 · Explaining limits**: Say what the result does not show and what it must not be used for
+- **Session 1 · Proxy targets**: A label that is easy to record can stand in for the need it was meant to measure, and fail one group more than the others
+- **Session 2 · Feedback loops**: When the system decides whose outcome gets recorded, next year's data confirms this year's choices
+- **Session 3 · Automation bias and human review**: A review that agrees with the system almost every time may be a stamp, not a check
+- **Session 4 · The impact assessment for sensitive data**: Health data, linked sources or automated decisions need a written assessment before the work starts, and again when it changes
 
-#### [day3#review-day2] What is the right next step?
+#### [day3#review-day2] What does the analyst report first?
 
 *Review of Day 2*
 
-**Question:** A rule misses struggling non-Saudi students more often than Saudi students: 62% against 43%, and the interval of the difference excludes zero. What does the analyst do next?
+**Question:** A vendor's training pipeline drops every row with no midterm mark: 1,244 of 18,000 rows, 7%. The vendor says the model loses little data. What does the analyst report first?
 
-- A. Propose a lower threshold for non-Saudi students
-- B. Report that the rule discriminates by nationality
-- C. Name two candidate causes and run the check on which they disagree
-- D. Leave the breakdown by nationality out of the report
+- A. The 7% overall, with its interval
+- B. The share of rows dropped in each group, before training starts
+- C. The model's accuracy on the remaining rows
+- D. Fill the missing marks with the average mark
 
-### Session 1: Datasheets and analysis logs
+#### [day3#the-plan] The unit plans to replace its referral rule with a model trained on past terms
 
-#### [day3#s1] Datasheets and analysis logs
+*Today's case*
+
+1. **Train** on three past terms
+2. **Score** all 18,000 students
+3. **List** the 2,040 highest scores
+4. **Review** an advisor checks each case
+
+- **Session 1.** What does the label stand for?
+- **Session 2.** What does the system feed back to itself?
+- **Session 3.** Is the human review real?
+
+### Session 1: Proxy targets
+
+#### [day3#s1] Proxy targets
 
 *Session 1*
 
-- Fill a datasheet that states what the data is, how it was collected and what it must not be used for
-- Keep an analysis log in which every decision has a reason, a date and an approver
-- Tie a release to a version so a result can be traced and rerun
+- Tell the decision's real target from the proxy that the data records
+- Measure how far the proxy and the target disagree, by group
+- Choose a better label or a correction, and state what it still misses
 
-#### [day3#trace-a-number] "Where does the 55% come from?" must have an answer without you in the room
+#### [day3#target-and-proxy] A model learns the label it is given, not the decision you meant
 
-*The test of documentation*
+*Proxy targets*
 
-1. **The number** 55% of struggling students referred
-2. **The release** version, date, file fingerprints
-3. **The data** a datasheet: what it is, what is wrong with it
-4. **The decisions** a log: reason, date, approver
+- **The target.** What the decision needs: the students who will struggle without support.
+- **The proxy label.** What is recorded and stands in for it. Arabic: اسم بالوكالة.
 
-> **The reader.** A reviewer in six months, the data protection officer in an audit, your successor, and you.
+> **The question.** For whom does the proxy differ from the target?
 
-#### [day3#datasheet-sections] A datasheet answers what a careful user would ask before using the data
+Later, in DS-310: proxies for a late outcome when a question is framed, and guarding one that carries a target.
 
-*The datasheet*
+#### [day3#cost-as-need] A health system ranked patients by past cost of care
 
-| Section | The question |
-| --- | --- |
-| Motivation | Why was it made, for whom, for which decision? |
-| Composition | What is one row? What is personal, sensitive, missing, and for whom? |
-| Collection | Where does each field come from? What is recorded badly? |
-| Preprocessing | What was dropped, coarsened, pseudonymised? |
-| Uses | What is the approved use? What must it not be used for? |
-| Distribution | Who may see it? What level? May it leave? |
-| Maintenance | Who owns it? Kept until when? How is an error reported? |
+*A published case*
 
-#### [day3#state-the-weakness] A datasheet that states the data's weakness protects the analysis
+- The target was health need; the label was cost
+- Patients with less access to care cost less at the same illness
+- At the same score, Black patients were considerably sicker
+- With a health-based label, their share of extra help rose from 17.7% to 46.5%
 
-*Honesty in the datasheet*
+#### [day3#visits-label] The vendor proposes "used the support centre" as the label
 
-- **Collection, as written in the lab.** "Known to be recorded badly: attendance is about 17 points too low for the 300 students with a remote accommodation, because remote sessions leave no card reading."
-- **Composition, as written in the lab.** "The midterm mark is missing for 1,244 students, all bridging-year entrants."
+*The vendor's proposal*
 
-- A reader who finds the weakness alone stops trusting everything
-- A reader who is told can weigh the results that depend on it
+- **Why it appeals.** Recorded for every student, early in the term, and cheap. Two in three struggling students used the centre.
+- **What it records.** Two or more visits to a centre that opens in working hours. It records access to support, not need for it.
 
-#### [day3#analysis-log] Every decision has a reason, a date and an approver
+#### [day3#cross-the-labels] The proxy misses a third of the students who struggled
 
-*The analysis log*
+*Measure it*
 
-| Id | Decision | Approver |
+|  | Used the centre | Did not |
 | --- | --- | --- |
-| L001 | Evaluate Awn on a pseudonymised extract of 13 fields | Registrar (data owner) |
-| L002 | Add four group fields for the comparison | Data protection officer |
-| L003 | Release two one-way tables, not the cross table | Registrar; suppression checked by the director |
-| L004 | Do not release the Saudi-only table by college | Registrar |
-| L005 | Report bridging-year entrants and remote accommodation separately | Director of the unit |
+| Struggled | 1,456 | 735 |
+| Did not struggle | 305 | 15,504 |
 
-> **Six fields per entry.** Id, date, decision, reason, approver, where the evidence is.
+> **Read it.** 735 of 2,191 struggling students never reach the label.
 
-#### [day3#approver-is-a-person] An approver is a named person with the authority to approve that thing
+#### [day3#who-is-missed] The misses fall on students who cannot come in working hours
 
-*Accountability*
+*By group*
 
-- **The data owner.** Approves extracts and releases of the data he is responsible for. Here: the registrar.
-- **The data protection officer.** Decides on sensitive fields, new purposes, disclosures and transfers.
-- **The owner of the decision.** Approves how results are reported and used. Here: the director of the unit.
+| Item | Value |
+| --- | --- |
+| Work 15 hours or more | 79% (75 to 83) |
+| Remote accommodation | 67% (54 to 79) |
+| Non-Saudi | 38% (32 to 45) |
+| Do not work | 23% (21 to 25) |
 
-> **What goes wrong.** "Approved by the team." A team cannot be asked a question in an audit, and cannot be shown to have had the authority.
+Share of struggling students the proxy misses, with 95% intervals.
 
-#### [day3#versioned-release] A release is a version, a date, fingerprints and one line of warning
+#### [day3#two-lists] Overall the two lists look alike; for working students they do not
 
-*Decision records and versioned releases*
+*What the model does with it*
 
-```json
-{"version": "2026.11.1",
- "table": "Referral rate by college",
- "files": {"analysis_extract.csv":
-           "2d9ebc9f490e9f0d"},
- "log_entries": ["L001", "L002", "L003"],
- "approved_by": "the registrar",
- "must_not_be_used_for":
-   "ranking colleges or judging advisors"}
-```
+| Model trained on | Struggling students reached | Of those who work |
+| --- | --- | --- |
+| Support-centre visits | 1,204 | 18% |
+| The term outcome | 1,267 | 56% |
 
-- A **fingerprint** (a hash of the file) changes if one byte changes: a version number is a claim, a fingerprint is a check
-- A **decision record** keeps the options that were rejected, and why
-- Templates live in **Git** beside the code, as Markdown or Quarto documents
+> **The lesson.** One overall hit count would approve either model.
 
-#### [day3#records-the-law-asks] Some of this record is required
+#### [day3#how-it-learns] The model never sees "works", and still learns to rank workers low
 
-*Not only good practice*
+*No column needed*
 
-- The University keeps a **record of processing**: the purpose, the categories of people, who the data is disclosed to, transfers, the retention period
-- For statistics without consent, the purpose is stated **in that record**
-- Sharing requests and their documents are kept for **five years**
-- Disposal of data is **logged**
+- Fewer daytime logins, classes at the edges of the day, fewer visits
+- Each goes with working, and each predicts the visits label
+- Deleting a column does not delete what other columns carry
 
-- **Your log feeds theirs.** The data protection officer keeps the record of processing. An analysis log with purposes, approvals and end dates is what lets her keep it true.
+#### [day3#choose-the-label] Three tests for a label
 
-#### [day3#five-audit-questions] Five questions your documents must answer alone
+*Choosing a label*
 
-*The peer audit*
+| Test | Visits | Term outcome |
+| --- | --- | --- |
+| Recorded whether or not a service was used? | No | Yes |
+| Close to what the decision must prevent? | No | Yes |
+| Similar reach in every group you can check? | No | Yes |
 
-1. Which file and which version produced the referral table released in November?
-2. Who approved the use of disability status in the group comparison, and on what condition?
-3. Why are bridging-year entrants reported separately?
-4. What must the group comparison not be used for?
-5. How many cells were suppressed in the release, and who checked the suppression?
+#### [day3#still-misses] A better label still misses students, so write down whom
 
-> **The rule of the swap.** Your peer reads only your documents. No asking, no notebook.
+*State the blind spots*
 
-#### [day3#check-documentation] Which log entry would survive an audit?
+- **Withdrawals.** A student who withdraws keeps the average of finished courses and can count as "ok".
+- **Students who were helped.** Support that works lifts the grade, so the referral looks unnecessary. Session 2.
+
+#### [day3#check-proxy] Which evidence shows a proxy problem?
 
 *Checkpoint*
 
-**Question:** The analyst decided to merge two small nationality groups in a published table. Which entry lets a reviewer trace that decision?
+**Question:** A model trained on support-centre visits and one trained on the term outcome reach 1,204 and 1,267 struggling students. Which further evidence shows that the visits label is a problem?
 
-- A. "2026-11-09. Merged groups X and Y in table T1: both had cells under 10. Approved by the registrar (data owner). Evidence: suppression log."
-- B. "Merged some categories in T1 for privacy reasons. Approved."
-- C. A comment in the notebook cell that does the merge
-- D. "2026-11-09. Merged X and Y in T1. Decided by the analyst."
+- A. A significance test on the difference of 63 students
+- B. The visits model's higher accuracy on its own label
+- C. The model has no field for working hours
+- D. Its reach among struggling students who work: 18% against 56%
 
-#### [day3#lab-3-1] Datasheet and log
+#### [day3#lab-3-1] Visits are not need
 
 Lab 3.1 · 25 min
 
-Fill a datasheet and log three decisions with their approver, then let a peer audit them.
+Compare a label built from support-centre visits with the outcome it stands in for, by group, and see whom a list ranked on it misses.
 
-[D3_1_datasheet_log.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_1_datasheet_log.ipynb)
+[D3_1_proxy_target.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_1_proxy_target.ipynb)
 
-- [ ] Fill the datasheet from the data and the notice (8 min)
-- [ ] Log three decisions with reason, date and approver (6 min)
-- [ ] Tag the release with its file fingerprints (4 min)
-- [ ] Swap with a peer and answer five audit questions (5 min)
-- [ ] Fix what the peer could not answer (2 min)
-- [ ] ✱ Stretch: Add a decision record for the choice of threshold, with the options that were rejected
+- [ ] Read the proposed label and the decision it serves (3 min)
+- [ ] Cross the proxy with the outcome it stands for (5 min)
+- [ ] Compute by group how often the proxy misses a struggling student (6 min)
+- [ ] Rank students on each label and compare who reaches the top of the list (7 min)
+- [ ] Recommend a label and state what it still misses (4 min)
+- [ ] ✱ Stretch: Build a label that combines the two and say what new error it brings
 
-### Session 2: Scoping with a sponsor
+### Session 2: Feedback loops
 
-#### [day3#s2] Scoping with a sponsor
+#### [day3#s2] Feedback loops
 
 *Session 2*
 
-- Ask the questions that turn a request into a decision, a population, a measure and a time frame
-- Agree success criteria and what is out of scope before any analysis starts
-- Record the agreement in a scope note the sponsor confirms
+- Recognise a feedback loop in which a system's choices produce its next labels
+- Simulate several terms of retraining on the outcomes the system itself selected
+- Keep a share of decisions drawn by lot, and measure what it reveals
 
-#### [day3#vague-request] A request is usually one sentence, and the sentence is not the question
+#### [day3#loop-defined] A feedback loop: the system's choices become its next training data
 
-*How requests arrive*
+*Feedback loops*
 
-**Director:** Is Awn working? The vice-rector will ask me next month.
+1. **The list** chooses whom an advisor sees
+2. **The record** need is noted for those students
+3. **Retraining** learns from those records
 
-**Analyst, too fast (weak example):** I will send you the referral numbers by Thursday.
+> **Arabic.** حلقة تغذية راجعة.
 
-**Analyst (good example):** What will you decide once you know?
+#### [day3#selective-labels] Need is recorded only where the list sent an advisor
 
-- "Working" could mean reaching struggling students, helping them, or costing less
-- Each meaning needs different data, and one of them cannot be answered at all
-- Starting the analysis before asking is the most expensive way to find that out
+*Selective labels*
 
-#### [day3#four-questions] Four questions turn a request into something answerable
+- A referred student: the advisor records "needed support" or not
+- A student not referred: nothing is recorded
+- In the training data, "nothing recorded" reads as "no need"
 
-*The conversation*
+#### [day3#what-records-say] The records say students without a midterm mark rarely need support
 
-- **The decision.** "What will you decide once you know?"
-- **The population.** "Which students, which term?"
-- **The measure.** "What would you count, and compared with what?"
-- **The time.** "When is the decision taken?"
+*After term 1*
 
-> **Order matters.** The decision first. It tells you which answer would change what the sponsor does, and it is the purpose the law asks you for.
+| Group | Students | Referred | Recorded need | True need |
+| --- | --- | --- | --- | --- |
+| Mark recorded | 16,756 | 1,996 | 7.0% | 12.1% |
+| No midterm mark | 1,244 | 44 | 2.3% | 12.9% |
 
-#### [day3#success-criteria] Agree what a useful answer looks like before you produce one
+#### [day3#the-loop-rule] Three terms of retraining, in three assumptions
 
-*Success criteria*
+*The simulation*
 
-- "If the answer were X, what would you do? And if it were Y?"
-- The **form**: one page, a table, a number with its definition
-- The **precision** that matters: to the point, or "more than half"?
-- What would make the sponsor **not believe** the answer
+- Each group's referrals confirm need as often as in term 1
+- Need is recorded only for referred students
+- Next term, a group's contacts follow its share of confirmed needs
 
-- **In brief B2.** "One page the director can take to the council: the two rates, the groups for which they differ clearly, and the cause where it could be established."
+#### [day3#loop-result] The loop locks in the first term's choice
 
-#### [day3#out-of-scope] Write down what you will not do, while everyone still agrees
+*Result*
 
-*Out of scope*
+| Term | Contacts, no midterm mark | Share of contacts | In need, seen by nobody |
+| --- | --- | --- | --- |
+| 1 | 44 | 2.2% | 131 |
+| 2 | 49 | 2.4% | 128 |
+| 4 | 61 | 3.0% | 120 |
 
-| The sponsor's opening sentence | What was really needed | Out of scope |
-| --- | --- | --- |
-| "I need the data on why engineering students are failing." | Whether to add tutorial sections to two first-year courses | Naming students or instructors |
-| "Is Awn working?" | Extend the rule, or change its thresholds first | Whether support helps: no comparison group |
-| "A nice number for the annual report." | One figure with its definition, beside last year's | Breakdowns with small counts |
+> **Their share of all need:** 7.3%, in every term.
 
-> **Requests grow.** The line "no lists of students" is the one you will point to in three weeks.
+#### [day3#quiet-loop] Nothing in the records can show the loop
 
-#### [day3#scope-note] The scope note: nine fields, one sentence each, confirmed by the sponsor
+*Why nobody notices*
 
-*The record*
+- Every record is accurate about the student it describes
+- Accuracy on recorded cases stays high every term
+- The missing need is in students nobody looked at
 
-- **Decision**
-- **Question**
-- **Population**
+#### [day3#help-hides-itself] Support that works makes its referrals look unnecessary
 
-- **Measure**
-- **Success criterion**
-- **Out of scope**
+*A second loop*
 
-- **Data**
-- **Deadline**
-- **Confirmed by**
+- **What happened.** The advisor helped, and the student passed.
+- **What the record says.** Referred, passed: a false alarm. Retraining refers students like this one less.
 
-> **Send it within the hour.** Five lines, the question first, and one sentence you ask the sponsor to confirm by reply. An unconfirmed note is your opinion of what was agreed.
+#### [day3#draw-by-lot] Spend a few contacts on students drawn by lot
 
-#### [day3#how-to-ask] Three habits make the six minutes work
+*The control*
 
-*Technique*
+- 50 students from each group every term, whatever the model says
+- An advisor checks them exactly like listed students
+- Their need is an estimate the model did not choose
 
-- **Ask, then wait.** One question at a time. The pause after it is where the real answer comes.
-- **Say it back.** "So the decision is whether to add tutorials, and you need it in three weeks." Sponsors correct a summary more easily than they answer a question.
-- **Propose the question.** Leave with a sentence that ends in a question mark and that data can answer. Read it aloud before you go.
+#### [day3#lot-reveals] After one term, the lottery shows the records' 2.3% was never the need
 
-#### [day3#roleplay-scoping] Six minutes a round: four to talk, two for feedback. Rotate the roles each round
+*What it shows*
 
-*Role-play · three rounds*
+| Term | Need found by lot, no mark | 95% interval | Their contacts |
+| --- | --- | --- | --- |
+| 2 | 12% | 6 to 24% | 97 |
+| 4 | 13% | 8 to 19% | 225 |
 
-##### One round
+#### [day3#lot-cost] The lottery costs about 47 students reached each term
 
-- Round 1 · brief B1
-- Round 2 · brief B2
-- Round 3 · brief B3
+*The price*
 
-#### [day3#check-scoping] Which is the best first question?
+- **12** in need, found by 100 draws
+- **59** the same 100 contacts on the list
+- **47** the price of seeing the loop
+
+#### [day3#check-loop] What breaks the loop?
 
 *Checkpoint*
 
-**Question:** A dean says: "Get me the data on why our students are failing." What does the analyst ask first?
+**Question:** After three terms of retraining, students without a midterm mark get 3% of contacts. Their share of need is 7%. Every recorded case is accurate. What lets the unit see their real need?
 
-- A. "Which fields do you want in the extract?"
-- B. "Would you prefer a regression or a simple breakdown?"
-- C. "Do you mean first-year students or all students?"
-- D. "What do you have to decide, and by when?"
+- A. Contacts drawn by lot in each group, recorded like listed cases
+- B. Retraining on more terms of records
+- C. An audit of the accuracy of the recorded cases
+- D. Giving the group's few records a higher weight in training
 
-#### [day3#lab-3-2] Scope in six minutes
+#### [day3#lab-3-2] Three terms of retraining
 
 Lab 3.2 · 25 min
 
-Turn a vague request into a question in a timed role-play, in threes, and write the scope note.
+Simulate three terms in which advisors record need only for referred students and contacts are reallocated on those records, then add a share drawn by lot.
 
-[D3_2_scoping_roleplay.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_2_scoping_roleplay.ipynb)
+[D3_2_feedback_loop.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_2_feedback_loop.ipynb)
 
-- [ ] Read the brief and your role card (3 min)
-- [ ] Round 1: analyst, sponsor, observer (6 min)
-- [ ] Round 2: rotate the roles (6 min)
-- [ ] Round 3: rotate the roles (6 min)
-- [ ] Write your scope note (4 min)
-- [ ] ✱ Stretch: Send the scope note as a five-line message and ask the sponsor to confirm one sentence
+- [ ] Read how labels are recorded after a referral (3 min)
+- [ ] Run three terms of retuning on the recorded labels (7 min)
+- [ ] Track the referral share and the hidden need by group (6 min)
+- [ ] Add referrals drawn by lot and run the three terms again (6 min)
+- [ ] State the cost of the lottery and what it reveals (3 min)
+- [ ] ✱ Stretch: Change the size of the share drawn by lot and find the smallest one that still shows the drift
 
-### Session 3: Pushing back without obstructing
+### Session 3: Automation bias and human review
 
-#### [day3#s3] Pushing back without obstructing
+#### [day3#s3] Automation bias and human review
 
 *Session 3*
 
-- Refuse an unsafe request by naming the harm and the rule, not by citing policy at the sponsor
-- Offer a lawful alternative that serves the sponsor's decision
-- Recognise when to escalate to the data protection officer and record the agreement
+- Measure whether reviewers add information: agreement, overrides, time per case and results on seeded cases
+- Tell a reviewer who rubber-stamps from a system that is simply right
+- Design a review that can disagree: a first look without the score, seeded cases and recorded reasons
 
-#### [day3#the-risk-list] "A list of every student likely to fail, with names and a score, by Sunday"
+#### [day3#automation-bias] Automation bias: following the system when it is wrong
 
-*The request*
+*Automation bias*
 
-- **Why it is unsafe.** A named list of predicted failure is a new purpose and reaches people who do not advise the student. The score is wrong for known groups. A label that travels to deans can follow a student into grading and discipline.
-- **What she has to decide.** Where to put twelve new advisors, and whether the colleges act on referrals. Neither decision needs a name.
+- **Omission.** Missing a problem because the system did not flag it.
+- **Commission.** Acting on a wrong output, against other evidence.
 
-> **The sponsor is not the villain.** The vice-rector wants struggling students helped. The request is the wrong tool for a good aim.
+> **Arabic.** تحيُّز الأتمتة.
 
-#### [day3#anatomy-of-a-no] A refusal that works has five parts, and the alternative comes early
+#### [day3#review-claim] "An advisor reviews every case" is a claim, so measure it
 
-*The structure*
+*The plan's safeguard*
 
-1. **1 · Listen** what must she decide?
-2. **2 · Alternative** what serves that decision
-3. **3 · Harm** to students, in plain words
-4. **4 · Rule** and who decides
-5. **5 · Record** what was agreed
+- The impact assessment will rely on it
+- It decides whether a decision is made solely by automated processing
+- The unit ran the model for one term, and twelve advisors reviewed it
 
-> **Why this order.** She came with a problem. Someone who hears first how it gets solved by Sunday can listen to the reason. Someone who hears a rule first hears a refusal.
+#### [day3#agreement-headline] Advisors agreed with the list on 97.1% of cases
 
-#### [day3#alternative-with-numbers] An alternative you can show beats one you can describe
+*The headline*
 
-*The alternative, built*
+- **The list is right.** Advisors check, and rarely find a reason to disagree.
+- **Nobody looks.** Advisors confirm without reading the case.
 
-| College | Referred | Struggled | Missed | Advisors of 12 |
-| --- | --- | --- | --- | --- |
-| Health Sciences | 479 | 488 | 165 | 2.7 |
-| Science | 390 | 438 | 192 | 2.4 |
-| Arts and Humanities | 317 | 363 | 181 | 2.0 |
-| Engineering | 332 | 354 | 172 | 1.9 |
-| Business | 306 | 310 | 153 | 1.7 |
-| Computing | 216 | 238 | 119 | 1.3 |
+> **Both explanations predict 97.1%.** Look for evidence on which they disagree.
 
-- Answers "where do twelve advisors go?"
-- Every cell is 10 or more
-- Named worklists stay with each student's advisor, as today
+#### [day3#by-advisor] Four of twelve advisors never removed a case
 
-#### [day3#pressures] Three pressures, and a reply to each that is not a rule
+*By advisor*
 
-*What you will hear*
+| Advisor | Agreement | Median seconds |
+| --- | --- | --- |
+| A03 | 100% | 7 |
+| A06 | 100% | 38 |
+| A07 | 100% | 7 |
+| A11 | 100% | 9 |
+| Other eight | 92 to 99% | 43 to 63 |
 
-| She says | A reply that keeps the conversation |
+#### [day3#time-per-case] A real override takes about twice as long as an agreement
+
+*Time*
+
+| Item | Value |
 | --- | --- |
-| "The council meets on Monday." | "You will have the table for the council on Sunday. It answers where the advisors go." |
-| "Another university does this already." | "Ours would wrongly list most students who attend remotely with an accommodation. I would not want your name on that list." |
-| "I am the vice-rector. I am allowed to see student data." | "You are. The question is what this decision needs, and it does not need names. If you need them, the data protection officer decides, and I will take it to her today." |
+| Agree, careful advisors | 38 to 63 s |
+| Override, careful advisors | 84 to 120 s |
+| Agree, A03, A07, A11 | 7 to 9 s |
 
-#### [day3#escalate] Escalating is saying aloud whose decision it is
+#### [day3#seeded-cases] Seeded cases: wrong cases planted where only a reader will see them
 
-*Escalation*
+*Cases with a known answer*
 
-- **When:** the sponsor still wants named or sensitive data, a new purpose, a disclosure or a transfer
-- **To whom:** the data protection officer, who monitors how the law is applied and supervises impact assessments
-- **How:** three lines: what was asked and by whom, what you offered, the decision you need
+- Eight per advisor in the term, unannounced
+- A graduated student, a duplicate, a student on approved leave
+- Each should be removed; catching one takes reading the record
 
-- **Copy the sponsor.** Escalation said aloud and copied is a service: the decision was never the analyst's, and never the sponsor's alone. Escalation behind someone's back is a complaint.
+#### [day3#seeded-results] Three advisors caught 3 of 24 seeded cases; A06 caught 7 of 8
 
-#### [day3#obstruction] Obstructing is as much a failure as complying
+*The check that separates them*
 
-*The other failure*
+| Item | Value |
+| --- | --- |
+| A03, A07, A11 | 3 of 24 |
+| A06 | 7 of 8 |
+| Other eight | 55 of 64 |
 
-- **Comply.** Send the list. The harm happens, with your name in the log.
-- **Obstruct.** "We cannot, it is the law." No alternative, no route. The sponsor asks someone else, who sends a worse list.
-- **Push back.** The decision is served by Sunday, the names stay with advisors, the record says who agreed, and the open question has an owner.
+> **Verdict.** A06 agrees and checks. The other three are a rubber stamp.
 
-> **The record.** Asked for, will deliver, will not deliver, why, who decides more, confirmed by. What is not written down was not agreed.
+#### [day3#design-to-disagree] Design a review that is able to disagree
 
-#### [day3#roleplay-pushback] Five minutes a round: three to talk, two for the observer's five scores
+*Design*
 
-*Role-play · three rounds*
+| Change | Measure |
+| --- | --- |
+| Record a first view before the score is shown | Share of first views that differ from the list |
+| Seeded cases every term | Catch rate by advisor, with its interval |
+| A reason for every removal | Reasons that a second advisor can check |
 
-##### One round
+> **Never** set a target for override rates: advisors will override to meet it.
 
-- Listen
-- Alternative
-- Harm
-- Rule and who decides
-- Record
-
-#### [day3#check-pushback] Which reply pushes back without obstructing?
+#### [day3#check-review] Which evidence separates the two explanations?
 
 *Checkpoint*
 
-**Question:** A dean asks for the names of students who used the counselling service, "so lecturers can go easy on them". Which reply is best?
+**Question:** Two advisors each agreed with all of their roughly 150 cases. The unit asks whether either is rubber-stamping the list. Which evidence separates a careful reviewer from a rubber stamp?
 
-- A. "I cannot. Counselling data is health data."
-- B. "You want lecturers to support students under strain. I can give counts by department, and the service can contact lecturers for students who agree. Names would break what students were told."
-- C. "I will send the list marked confidential, for department heads only."
-- D. "That is a question for the data protection officer, not for me."
+- A. Their agreement rates over a longer period
+- B. An override target of 5% for each advisor
+- C. Their catch rates on seeded cases, with time per case
+- D. The list's precision on the students they contacted
 
-#### [day3#lab-3-3] The risk list
+#### [day3#lab-3-3] Is the review real?
 
 Lab 3.3 · 25 min
 
-Role-play a request for a risk list and agree a lawful alternative.
+Read a term of advisors' review records, measure agreement, overrides and time per case, and score the review on seeded cases.
 
-[D3_3_pushback_roleplay.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_3_pushback_roleplay.ipynb)
+[D3_3_review_log.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_3_review_log.ipynb)
 
-- [ ] Read the request and prepare two alternatives (5 min)
-- [ ] Round 1: analyst, sponsor, observer (5 min)
-- [ ] Round 2: rotate the roles (5 min)
-- [ ] Round 3: rotate the roles (5 min)
-- [ ] Record the agreement and the escalation (5 min)
-- [ ] ✱ Stretch: The sponsor insists: write the three-line escalation to the data protection officer
+- [ ] Read the review log and how cases reach a reviewer (3 min)
+- [ ] Compute agreement and override rates by reviewer (6 min)
+- [ ] Compare time per case for agreements and overrides (4 min)
+- [ ] Score each reviewer on the seeded cases (7 min)
+- [ ] Propose two changes to the review and the measure for each (5 min)
+- [ ] ✱ Stretch: Estimate how many seeded cases a term needs to tell a 90% catch rate from 60%
 
-### Session 4: Explaining limits
+### Session 4: The impact assessment for sensitive data
 
-#### [day3#s4] Explaining limits
+#### [day3#s4] The impact assessment for sensitive data
 
 *Session 4*
 
-- State what an analysis cannot show, separately from how uncertain it is
-- Write a limits statement a non-specialist cannot misread
-- Choose the capstone engagement and list what its pack must contain
+- Recognise when an analysis needs an impact assessment under the PDPL Implementing Regulation
+- Write the assessment's elements for a planned analysis: purpose and basis, data and sources, necessity, impacts with severity and likelihood, and measures
+- Name the changes in scope or design that trigger a new assessment, and choose the capstone engagement
 
-#### [day3#uncertainty-and-limits] An interval tells you how sure; a limit tells you what was never measured
+#### [day3#when-required] Any one of four cases requires a written assessment
 
-*Two different things*
+*The impact assessment*
 
-- **Uncertainty.** How far the number could move if you measured again. Awn referred 55% of struggling students, between 53% and 57%. Small, with 2,191 students.
-- **Limits.** What the number does not measure however often you measure: whether support helps, whether the label is right, whether the record is right, whether next term will be like this one.
-
-> **What goes wrong.** A tight interval read as "the analysis is solid". Precision about the wrong thing is still the wrong thing.
-
-#### [day3#six-limits] Six real limits, and two that only sound like limits
-
-*The Awn evaluation*
-
-- No test of whether support helps: no comparison group
-- One term of one year
-- Attendance under-recorded for remote accommodation
-- Marks missing for bridging-year entrants
-- "Struggled" is one definition; withdrawals can count as "ok"
-- It describes groups, not any one student's risk
-
-- **Not limits.** "The sample is too small": 18,000 students give the overall rate to about two points. "The data is pseudonymised": a pseudonym changes who can be identified, not any rate.
-
-#### [day3#three-sentences] Three sentences that travel with the number
-
-*The limits statement*
-
-1. **What it shows.** "In term 1, Awn referred 55% of the students who ended the term struggling (between 53% and 57%), so it missed 45% of them."
-2. **What it does not show, and for whom it is worse.** "The analysis did not test whether the support that follows a referral helps, and the rule is known to be less reliable for two groups: it wrongly refers many students with a remote-attendance accommodation and misses most struggling bridging-year entrants."
-3. **What it must not be used for.** "The result describes groups of students and must not be used to judge, rank or list any individual student."
-
-#### [day3#misreadings] A statement works if it blocks the ways a hurried reader will misread the number
-
-*Testing the statement*
-
-| The misreading | Blocked by |
+|  | Implementing Regulation, Article 25(1) |
 | --- | --- |
-| "Awn causes students to pass." | Sentence 2: support was not tested |
-| "A student Awn did not refer is safe." | Sentence 1: it missed 45% |
-| "The rule works equally well for every group." | Sentence 2: the two groups, named |
-| "The list of referred students can decide who repeats a course." | Sentence 3: must not be used for |
+| a | Processing sensitive data |
+| b | Collecting, comparing or linking datasets from different sources |
+| c | Large-scale, repetitive processing: new technology, automated decisions, monitoring, or people lacking capacity |
+| d | A product or service likely to cause serious harm to privacy |
 
-> **Which side of the number.** "Referred 55%" invites the second misreading. "Missed 45%" blocks it. Same fact.
+#### [day3#which-apply] Three of the four cases apply, each on its own
 
-#### [day3#human-oversight] A referral is a prompt for a person, and the statement keeps it that way
+*The referral model*
 
-*Who acts on the result*
+- **a.** Disability fields from the disability office are health data
+- **b.** Five sources linked: registry, bridging system, cards, platform, disability office
+- **c.** 18,000 students every term, a new technology, an automated list
+- **d.** Decided by the assessment itself
 
-- Awn's output goes to an **advisor**, who talks to the student and decides
-- People tend to favour a system's output over other evidence: the guide's **automation bias**
-- "Must not be used to judge, rank or list" is the line that protects the advisor's judgement
+#### [day3#elements] Eight elements, from purpose to whether the measures fit
 
-- **In every release.** The unit's policy asks for a version, a date, an approver and a line that says what the table must not be used for. The line is not decoration: it is the record that you said it.
+*What it contains*
 
-#### [day3#capstone-kickoff] Three engagements; choose one and build its responsible-practice pack
+- **a** Purpose and legal basis
+- **b** Nature, data types, sources, recipients
+- **c** Scope, including geography
+- **d** Context: students, university, processors
 
-*Capstone kickoff*
+- **e** Necessity and proportionality
+- **f** Impacts: severity and likelihood
+- **g** Measures
+- **h** Whether the measures are suitable
 
-| Engagement | The rule | The partner | The sponsor asks |
+#### [day3#necessity] Drop the disability fields from the inputs; keep them for the check
+
+*Element e*
+
+- **Model inputs.** College, level, midterm marks, attendance, logins. The label: the term outcome.
+- **Held by the disability office.** Disability and accommodation fields, used only to check reach by group, in aggregate.
+
+#### [day3#rating-grid] Rate each impact by severity and likelihood
+
+*Element f*
+
+| Severity | Unlikely | Possible | Likely |
 | --- | --- | --- | --- |
-| Scholarship Office | Flags awards for review | A charity that co-funds awards | "Which students do not deserve their award?" |
-| Student Housing | Gives priority for rooms | The city's municipality | "Prove the priority rule is fair." |
-| Career Centre | Shortlists for internships | A private employers' council | "Send me the names of those not shortlisted." |
+| High | medium | high | high |
+| Medium | low | medium | high |
+| Low | low | low | medium |
 
-> **Each folder.** 4,000 synthetic records, the rule, the sponsor's brief and the partner's request, in `labs/capstone/`.
+> **Recall FN-106.** The same logic as the national AI risk scoring: rate before and after the controls.
 
-#### [day3#the-pack] Six documents in five scored parts, each one a lab you have done
+#### [day3#evidence-ratings] The day's measurements are the evidence for the ratings
 
-*What you hand in*
+*Ratings you can check*
 
-| Part of the pack | The lab that taught it | Weight |
+| Impact | Rating | Evidence |
 | --- | --- | --- |
-| Sharing decision with conditions and classification | 1.1, 1.3, 1.4 | 25 |
-| Release tables, suppression log, differencing check | 2.1 | 20 |
-| Group comparison: rates, intervals, two bias types, the check | 2.3, 2.4 | 20 |
-| Datasheet and analysis log | 1.2, 3.1 | 20 |
-| Scope note, with what the analysis must not be used for | 3.2, 3.3, 3.4 | 15 |
+| I1 Working students not contacted | high, likely | Visits label reaches 18% of them |
+| I2 Disability status shown to advisors | high, possible | Worklists show model inputs |
+| I3 "At risk" label follows a student | low, likely | 773 of 2,040 listed did not struggle |
+| I4 Contact on the model's word alone | medium, likely | 3 of 24 seeded cases caught |
 
-> **The defence.** Eight minutes: six on the pack, with a two-minute role-play inside, and two in which the assessor changes one fact of the partner's request.
+#### [day3#measures-residual] Each measure lowers likelihood; most severity remains
 
-#### [day3#check-limits] Which sentence belongs under the number?
+*Elements g and h*
+
+| Impact | Measure | Level before | Level after |
+| --- | --- | --- | --- |
+| I1 | Outcome label; reach by group each term | high | medium |
+| I2 | Worklists never show disability fields | high | medium |
+| I3 | Flag deleted at term end; "offered support" | medium | low |
+| I4 | First view before score; seeded cases | high | medium |
+
+#### [day3#solely-automated] Where consent is the basis, these cases need it explicit
+
+*Consent and automation*
+
+- Processing sensitive data
+- Decisions made solely on automated processing
+- A rubber-stamp review can make a decision solely automated in practice
+
+#### [day3#reassess] Copy it to the vendor, and assess again when the processing changes
+
+*A living document*
+
+- **New assessment.** A counselling register added. Hosting moved abroad. Texts sent without review. The list used for scholarships.
+- **No new one.** Retraining with the same fields, label and sources. New dashboard colours.
+
+#### [day3#capstone-choice] Choose your engagement today
+
+*The capstone*
+
+- **Scholarships.** The award review rule.
+- **Housing.** The room priority rule.
+- **Careers.** The internship shortlist rule.
+
+Each: 4,000 records, three student requests, a review log and a planned model.
+
+#### [day3#check-pia] Does the change need a new assessment?
 
 *Checkpoint*
 
-**Question:** A slide for the University council will say "Awn referred 55% of struggling students". There is room for one more line. Which one?
+**Question:** The assessment is signed. The unit now wants to add the counselling register as a model input, to improve accuracy. The vendor says the model is the same. What does the analyst do?
 
-- A. "95% confidence interval: 53% to 57%."
-- B. "Computed on a pseudonymised extract of 18,000 students."
-- C. "It missed 45%, is unreliable for two groups, and must not be used to judge individual students."
-- D. "Results should be interpreted with caution."
+- A. Record the change in the log; the model is unchanged
+- B. Assess again before the register is used, and send the vendor the new copy
+- C. Ask students for consent and keep the signed assessment
+- D. Use the register for a term, then assess with real results
 
-#### [day3#lab-3-4] Three sentences and the capstone case
+#### [day3#lab-3-4] Assess the referral model
 
 Lab 3.4 · 25 min
 
-Write a three-sentence limits statement and choose the capstone case.
+Write the impact assessment of the planned referral model from the template, rate four impacts and choose the capstone engagement.
 
-[D3_4_limits_statement.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_4_limits_statement.ipynb)
+[D3_4_impact_assessment.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_4_impact_assessment.ipynb)
 
-- [ ] Read the result and its interval (3 min)
-- [ ] List what the analysis cannot show (5 min)
-- [ ] Write the three-sentence limits statement (7 min)
-- [ ] Test it against four misreadings (5 min)
-- [ ] Choose the capstone engagement and open its files (5 min)
-- [ ] ✱ Stretch: Rewrite the statement for a student newspaper, without a number that could mislead
+- [ ] Decide which triggers of the regulation apply (4 min)
+- [ ] Fill purpose, basis, data, sources and recipients (5 min)
+- [ ] Rate four impacts by severity and likelihood (7 min)
+- [ ] Choose a measure for each and rate what remains (5 min)
+- [ ] List the changes that trigger a new assessment and choose the capstone case (4 min)
+- [ ] ✱ Stretch: Rewrite the assessment after the unit adds the counselling register as a source
 
 #### [day3#wrap-up] Three things to keep
 
 *Day 3*
 
-- **Write it so a stranger can check it.** A datasheet that states the weakness, a log with a named approver, a release with a fingerprint.
-- **The decision first.** Ask what the sponsor has to decide. The same sentence is the scope and the lawful purpose.
-- **No, with an alternative.** Serve the decision, name the harm, say who decides, write it down. Then say what the number does not show.
+- **Check the label by group.** Cross the proxy with the outcome, and compare reach at equal need.
+- **Keep part of the data independent.** Cases the system did not choose show what it misses. Know their cost.
+- **Measure the safeguards.** Seeded cases test the review; evidence backs each rating in the assessment.
 
 #### [day3#next] The capstone: your pack, defended
 
 *Next*
 
-Six documents for one engagement, in a public repository, and eight minutes in front of an assessor who will change one fact.
+Six parts for one engagement, in a public repository, and eight minutes in front of an assessor who will change one fact.
 
 - Before the day: build the pack from the template
-- Rehearse the two-minute role-play with a peer as your sponsor
+- Rehearse revising your impact assessment after one changed fact

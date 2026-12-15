@@ -35,7 +35,7 @@ page: <https://sdaia.gov.sa/en/SDAIA/about/Pages/RegulationsAndPolicies.aspx>.
 |---|---|---|---|
 | 1 | [Personal Data Protection Law](https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf) | Articles 10, 15 and 27 | When may data be collected or processed for a purpose other than the one it was collected for? What does the law ask of processing for scientific, research or statistical purposes? |
 | 2 | [General Rules for Secondary Use of Data](https://sdaia.gov.sa/Documents/GeneralRulesForSecondaryUseOfData_EN.pdf) | The definitions and the principles | What is "secondary use"? Name two conditions a secondary use must meet. |
-| 3 | [AI Bias Reference Guide](https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/EN-AI-BIAS.pdf) | The entries on measurement, coverage, aggregation and automation bias | For each of the four: one sentence, and one example from your own work. |
+| 3 | [AI Bias Reference Guide](https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/EN-AI-BIAS.pdf) | The entries on measurement, coverage, feedback loop and automation bias | For each of the four: one sentence, and one example from your own work. |
 
 ## Part 3 · Entry quiz (about 15 minutes)
 
@@ -46,8 +46,8 @@ the course grade.
 1. A file has student names removed and student numbers replaced by codes. The registrar keeps the key. For the analyst who receives it, the file is:
    a) Anonymous data  b) Personal data  c) Public data  d) Outside the law
 2. Which of these fields is sensitive data under the law?
-   a) College  b) Level of study  c) A registered disability  d) University email address
-3. A student asks the University what data it holds about him. Without an extension, the University answers within:
+   a) College  b) Level of study  c) A registered disability  d) university email address
+3. A student asks the university what data it holds about him. Without an extension, the university answers within:
    a) 72 hours  b) 7 days  c) 30 days  d) 90 days
 4. "Minimum necessary" means the analyst:
    a) Takes every field in case it is useful later  b) Takes the fields the stated purpose needs  c) Takes only fields that are not personal  d) Takes what the system exports by default

@@ -1,0 +1,8 @@
+{
+ "label": "struggled: a term grade average below 2.5",
+ "why": "It is recorded for every student whether or not they used a service, and it is the outcome the referral is meant to prevent. Trained on it, the list reaches struggling students who work as often as the others.",
+ "still_misses": [
+  "Students who withdraw during the term keep the average of the courses they finished and count as 'ok' (Day 2).",
+  "Students who were referred and helped pass, so support that works makes their referral look unnecessary (Session 2)."
+ ]
+}

@@ -1,0 +1,34 @@
+[
+ {
+  "id": "I1",
+  "measure": "M1",
+  "severity": "high",
+  "likelihood_after": "unlikely",
+  "level_after": "medium",
+  "suitable_because": "The outcome label reaches working students as often as others; it still misses students who withdraw."
+ },
+ {
+  "id": "I2",
+  "measure": "M2",
+  "severity": "high",
+  "likelihood_after": "unlikely",
+  "level_after": "medium",
+  "suitable_because": "Advisors never see the fields; only the disability office holds them."
+ },
+ {
+  "id": "I3",
+  "measure": "M3",
+  "severity": "low",
+  "likelihood_after": "possible",
+  "level_after": "low",
+  "suitable_because": "The flag lasts one term and the wording is an offer, not a verdict."
+ },
+ {
+  "id": "I4",
+  "measure": "M4",
+  "severity": "medium",
+  "likelihood_after": "possible",
+  "level_after": "medium",
+  "suitable_because": "Seeded cases show each term which advisors check; the first view is recorded before the score."
+ }
+]

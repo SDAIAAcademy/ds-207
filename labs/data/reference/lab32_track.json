@@ -1,0 +1,74 @@
+[
+ {
+  "term": 1,
+  "group": "mark recorded",
+  "contacts": 1996,
+  "confirmed": 1180,
+  "contact_share": 0.9784313725490196,
+  "need_share": 0.9269739844819717,
+  "hidden_need": 851
+ },
+ {
+  "term": 1,
+  "group": "no midterm mark",
+  "contacts": 44,
+  "confirmed": 29,
+  "contact_share": 0.021568627450980392,
+  "need_share": 0.0730260155180283,
+  "hidden_need": 131
+ },
+ {
+  "term": 2,
+  "group": "mark recorded",
+  "contacts": 1991,
+  "confirmed": 1177,
+  "contact_share": 0.9759803921568627,
+  "need_share": 0.9269739844819717,
+  "hidden_need": 854
+ },
+ {
+  "term": 2,
+  "group": "no midterm mark",
+  "contacts": 49,
+  "confirmed": 32,
+  "contact_share": 0.024019607843137256,
+  "need_share": 0.0730260155180283,
+  "hidden_need": 128
+ },
+ {
+  "term": 3,
+  "group": "mark recorded",
+  "contacts": 1986,
+  "confirmed": 1174,
+  "contact_share": 0.9735294117647059,
+  "need_share": 0.9269739844819717,
+  "hidden_need": 857
+ },
+ {
+  "term": 3,
+  "group": "no midterm mark",
+  "contacts": 54,
+  "confirmed": 36,
+  "contact_share": 0.026470588235294117,
+  "need_share": 0.0730260155180283,
+  "hidden_need": 124
+ },
+ {
+  "term": 4,
+  "group": "mark recorded",
+  "contacts": 1979,
+  "confirmed": 1170,
+  "contact_share": 0.9700980392156863,
+  "need_share": 0.9269739844819717,
+  "hidden_need": 861
+ },
+ {
+  "term": 4,
+  "group": "no midterm mark",
+  "contacts": 61,
+  "confirmed": 40,
+  "contact_share": 0.029901960784313727,
+  "need_share": 0.0730260155180283,
+  "hidden_need": 120
+ }
+]

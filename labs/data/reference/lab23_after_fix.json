@@ -1,0 +1,62 @@
+{
+ "nationality_group": {
+  "Saudi": {
+   "pop_share": 0.8923888888888889,
+   "train_share": 0.8923888888888889,
+   "ratio": 1.0
+  },
+  "non-Saudi": {
+   "pop_share": 0.10761111111111112,
+   "train_share": 0.10761111111111112,
+   "ratio": 1.0
+  }
+ },
+ "admission_route": {
+  "direct": {
+   "pop_share": 0.8796666666666667,
+   "train_share": 0.8796666666666667,
+   "ratio": 1.0
+  },
+  "bridging_year": {
+   "pop_share": 0.12033333333333333,
+   "train_share": 0.12033333333333333,
+   "ratio": 1.0
+  }
+ },
+ "remote_accommodation": {
+  "no": {
+   "pop_share": 0.9833333333333333,
+   "train_share": 0.9833333333333333,
+   "ratio": 1.0
+  },
+  "yes": {
+   "pop_share": 0.016666666666666666,
+   "train_share": 0.016666666666666666,
+   "ratio": 1.0
+  }
+ },
+ "disability_status": {
+  "none": {
+   "pop_share": 0.9761666666666666,
+   "train_share": 0.9761666666666666,
+   "ratio": 1.0
+  },
+  "registered": {
+   "pop_share": 0.023833333333333335,
+   "train_share": 0.023833333333333335,
+   "ratio": 1.0
+  }
+ },
+ "gender": {
+  "M": {
+   "pop_share": 0.5434444444444444,
+   "train_share": 0.5434444444444444,
+   "ratio": 1.0
+  },
+  "F": {
+   "pop_share": 0.45655555555555555,
+   "train_share": 0.45655555555555555,
+   "ratio": 1.0
+  }
+ }
+}

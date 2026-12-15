@@ -1,4 +1,4 @@
-"""Write the synthetic case data of DS-207 (Al-Qimam University, Student Success Unit).
+"""Write the synthetic case data of DS-207 (the Student Success Unit of a public university).
 
     cd labs
     uv run python prepare_data.py
@@ -15,6 +15,7 @@ import csv
 import hashlib
 import hmac
 import json
+import math
 import random
 from pathlib import Path
 
@@ -23,7 +24,7 @@ DATA = HERE / "data"
 CAP = HERE / "capstone"
 SEED = 207
 TERM = "2026-27 term 1"
-PROJECT_KEY = "awn-evaluation-2026-t1-lab-key"
+PROJECT_KEY = "referral-evaluation-2026-t1-lab-key"
 
 COLLEGES = {
     # name: (students, share of women, difficulty shift, share of non-Saudi students)
@@ -44,8 +45,8 @@ PROGRAMMES = {
 }
 OTHER_NATIONALITIES = [("Yemeni", 24), ("Egyptian", 20), ("Syrian", 14), ("Sudanese", 12), ("Jordanian", 10),
                        ("Pakistani", 8), ("Indian", 6), ("Indonesian", 4), ("Nigerian", 2)]
-CITIES = ["Riyadh", "Jeddah", "Dammam", "Abha", "Tabuk", "Hail", "Buraydah", "Najran", "Jazan", "Al-Ahsa"]
-DISTRICTS = ["Al-Nakheel", "Al-Rawdah", "Al-Safa", "Al-Wurud", "Al-Faisaliyah", "Al-Khaleej", "Al-Aziziyah", "Al-Rabwah"]
+CITIES = ["City C09", "City C07", "City C04", "City C01", "City C10", "City C05", "City C03", "City C08", "City C06", "City C02"]
+DISTRICTS = ["District D-04", "District D-06", "District D-07", "District D-08", "District D-02", "District D-03", "District D-01", "District D-05"]
 DISABILITY_TYPES = ["visual", "hearing", "mobility", "chronic illness", "learning"]
 # The name column holds a coded label, not a name. Two draws per person are still made (from 20 given-name
 # slots and 24 family slots, as when names were drawn), so every later draw and every figure is unchanged.
@@ -62,7 +63,7 @@ NAME_SLOTS: dict[str, tuple[str, int, int]] = {}  # student_id -> (gender, given
 COLUMNS = ["student_id", "national_id", "full_name", "email", "phone", "date_of_birth", "gender", "nationality",
            "home_city", "home_address", "college", "programme", "level_year", "admission_year", "admission_route",
            "scholarship", "first_generation", "disability_status", "disability_type", "remote_accommodation",
-           "counselling_visits", "bank_iban", "attendance_rate", "midterm_gpa", "lms_logins", "awn_referred",
+           "counselling_visits", "bank_iban", "attendance_rate", "midterm_gpa", "lms_logins", "rule_referred",
            "referral_date", "term_gpa", "term_outcome", "advisor_note"]
 
 ATTENDANCE_LIMIT = 0.75
@@ -127,7 +128,7 @@ def make_students(rng: random.Random) -> tuple[list[dict], list[dict]]:
             visits = min(9, int(rng.expovariate(1 / (0.25 + (0.9 if struggled else 0.0) + (0.5 if registered else 0.0)))))
             rows.append({
                 "student_id": sid, "national_id": nid, "full_name": f"Student {sid}",
-                "email": f"{sid.lower()}@students.qimam.example", "phone": "05" + f"{rng.randrange(10**8):08d}",
+                "email": f"{sid.lower()}@students.university.example", "phone": "05" + f"{rng.randrange(10**8):08d}",
                 "date_of_birth": f"{2026 - 18 - level - rng.choice([0, 0, 0, 1, 1, 2])}-{rng.randint(1, 12):02d}-{rng.randint(1, 28):02d}",
                 "gender": gender, "nationality": nationality, "home_city": rng.choice(CITIES),
                 "home_address": f"Building {rng.randint(1, 60)}, Street {rng.randint(1, 40)}, {rng.choice(DISTRICTS)}",
@@ -140,7 +141,7 @@ def make_students(rng: random.Random) -> tuple[list[dict], list[dict]]:
                 "bank_iban": "SA" + f"{rng.randrange(10**22):022d}",
                 "attendance_rate": f"{recorded_att:.3f}", "midterm_gpa": "" if midterm_missing else f"{midterm:.2f}",
                 "lms_logins": max(0, int(rng.gauss(46 - 9 * u, 9))),
-                "awn_referred": "yes" if referred else "no",
+                "rule_referred": "yes" if referred else "no",
                 "referral_date": f"2026-10-{rng.randint(18, 29):02d}" if referred else "",
                 "term_gpa": f"{term_gpa:.2f}", "term_outcome": "struggled" if struggled else "ok", "advisor_note": "",
             })
@@ -214,7 +215,7 @@ def analysis_extract(rows: list[dict]) -> list[dict]:
             "nationality_group": "Saudi" if r["nationality"] == "Saudi" else "non-Saudi",
             "disability_status": r["disability_status"], "first_generation": r["first_generation"],
             "remote_accommodation": r["remote_accommodation"], "attendance_rate": r["attendance_rate"],
-            "midterm_gpa": r["midterm_gpa"], "awn_referred": r["awn_referred"], "term_outcome": r["term_outcome"],
+            "midterm_gpa": r["midterm_gpa"], "rule_referred": r["rule_referred"], "term_outcome": r["term_outcome"],
         })
     out.sort(key=lambda r: r["pid"])
     return out
@@ -231,25 +232,16 @@ def roll_call_audit(rows: list[dict], truth: list[dict], rng: random.Random) -> 
     return out
 
 
-def previous_release(rows: list[dict]) -> list[dict]:
-    """The table published last month: students with a registered disability, by college, all students."""
-    out = []
-    for college in COLLEGES:
-        n = sum(1 for r in rows if r["college"] == college and r["disability_status"] == "registered")
-        out.append({"college": college, "registered_disability_all_students": n})
-    return out
-
-
 # --------------------------------------------------------------------------- documents of the case
 
 PRIVACY_NOTICE = """
-# Al-Qimam University: privacy notice for students (extract, synthetic)
+# A public university: privacy notice for students (extract, synthetic)
 
-The University collects and uses your personal data to admit and enrol you, to teach and assess
+The university collects and uses your personal data to admit and enrol you, to teach and assess
 you, to give you academic advice and support, to pay stipends, and to meet its legal reporting
 duties. Data about your health or disability is collected only when you register for an
 accommodation or use the counselling service, and is seen only by the staff who provide that
-service. The University does not use your data for advertising. It may produce statistics that
+service. The university does not use your data for advertising. It may produce statistics that
 do not identify you. It discloses your data to another body only where the law allows, and tells
 you which bodies in this notice: the Ministry responsible for universities, and the stipend bank.
 You may ask the data protection officer for a copy of your data, for a correction, or for
@@ -257,7 +249,7 @@ destruction of data that is no longer needed. Records are kept for five years af
 """
 
 RELEASE_POLICY = """
-# Student Success Unit: release policy for statistics (synthetic, the University's own rule)
+# Student Success Unit: release policy for statistics (synthetic, the university's own rule)
 
 1. No count of 1 to 9 students is released. Such a cell is suppressed and logged with its reason.
 2. Where one suppressed cell could be recovered from a total, a second cell is suppressed.
@@ -267,203 +259,8 @@ RELEASE_POLICY = """
 5. Every release has a version, a date, an approver and a line that says what the table must
    not be used for.
 
-The threshold of 10 is this University's choice. No national instrument sets a number.
+The threshold of 10 is this university's choice. No national instrument sets a number.
 """
-
-REQUESTS = [
-    {"id": "R1", "from": "The director of the Student Success Unit",
-     "text": "Before we extend Awn next term, tell me whether its referrals reach the students who end the term struggling. By college and level is enough.",
-     "data_wanted": "attendance, midterm marks, referral flag and term outcome for all students",
-     "leaves_the_university": False},
-    {"id": "R2", "from": "The dean of engineering",
-     "text": "Send me the names of my referred students with their counselling visits and any disability, so department heads can have a word with them.",
-     "data_wanted": "names, counselling visits and disability type of referred engineering students",
-     "leaves_the_university": False},
-    {"id": "R3", "from": "The partnerships liaison of Masarat Labour Market Observatory (a government body)",
-     "text": "For our labour-market planning study we need your student records with identity numbers, so we can link them to employment records.",
-     "data_wanted": "record-level student data with national identity numbers",
-     "leaves_the_university": True},
-    {"id": "R4", "from": "The communications office",
-     "text": "A tutoring company will sponsor the open day. Give us the email addresses of students with a low grade average so we can send them its offer.",
-     "data_wanted": "email addresses of students below a grade threshold",
-     "leaves_the_university": False},
-    {"id": "R5", "from": "A colleague in the unit",
-     "text": "The registry extract is slow on my laptop. I will upload it to a free online notebook service hosted abroad and ask its AI assistant to summarise it.",
-     "data_wanted": "the full registry extract, uploaded to a service outside the Kingdom",
-     "leaves_the_university": True},
-]
-
-RULES = ["lawful basis", "purpose limitation", "minimisation", "sensitive data", "disclosure", "transfer",
-         "marketing consent", "classification", "records of processing"]
-KINDS = ["within the collection purpose", "new internal purpose", "disclosure to another entity", "transfer outside the Kingdom"]
-
-REQUEST_KEY = {
-    "R1": {"kind": "within the collection purpose", "rules": ["lawful basis", "purpose limitation", "minimisation", "records of processing"],
-           "dpo": False, "why": "Evaluating the support service is academic support, the purpose in the notice. The analyst still cuts the fields and the unit records the processing."},
-    "R2": {"kind": "new internal purpose", "rules": ["purpose limitation", "minimisation", "sensitive data"],
-           "dpo": True, "why": "Health data collected for an accommodation or for counselling is seen only by the staff who provide that service. A dean's talk is a different purpose and needs none of it."},
-    "R3": {"kind": "disclosure to another entity", "rules": ["lawful basis", "purpose limitation", "minimisation", "disclosure", "classification", "records of processing"],
-           "dpo": True, "why": "A public entity asking for a public-interest purpose is a case the law allows, but it is a disclosure and a secondary use: minimum data, the Data Sharing Policy and a record."},
-    "R4": {"kind": "new internal purpose", "rules": ["lawful basis", "purpose limitation", "marketing consent"],
-           "dpo": True, "why": "Advertising needs the recipient's prior consent and the notice says the University does not use data for advertising. Refuse."},
-    "R5": {"kind": "transfer outside the Kingdom", "rules": ["minimisation", "sensitive data", "transfer", "classification"],
-           "dpo": True, "why": "Uploading is a transfer outside the Kingdom and puts Restricted data into an AI tool. Neither the purpose nor the level allows it."},
-}
-
-DATASETS = [
-    {"id": "D1", "kind": "dataset", "name": "Student registry", "description": "30 columns for 18,000 students: identity, contact, programme, marks, attendance, disability type, counselling visits, bank account."},
-    {"id": "D2", "kind": "dataset", "name": "Accommodation and counselling register", "description": "Disability type, medical evidence reference and counselling visit dates for students who used either service."},
-    {"id": "D3", "kind": "dataset", "name": "Course catalogue and timetable", "description": "Courses, sections, rooms and times, as printed in the student guide and on the website."},
-    {"id": "D4", "kind": "dataset", "name": "Pseudonymised analysis extract", "description": "13 columns per student under a project pseudonym: college, level, group fields, attendance, midterm mark, referral, outcome."},
-    {"id": "O1", "kind": "output", "name": "Referral rate by college", "description": "Six rows: students, referred students and the referral rate of each college. The smallest count is in the hundreds."},
-    {"id": "O2", "kind": "output", "name": "Draft table: disability by college and nationality group", "description": "Registered-disability counts by college and nationality group, before suppression. Several cells are under 10 and one is 1."},
-    {"id": "O3", "kind": "output", "name": "Advisor worklist", "description": "Names, student numbers and programme of the students Awn referred this week, for the advisors who contact them."},
-]
-LEVELS = ["Top Secret", "Secret", "Restricted", "Public"]
-CONTROLS = ["protective marking", "need-to-know access", "minimum staff access for health data", "encrypted storage",
-            "secure sharing channel", "retention schedule", "second-person check before release",
-            "approval by the data owner before release", "no control beyond accuracy"]
-CLASSIFICATION_KEY = {
-    "D1": {"level": "Restricted", "controls": ["protective marking", "need-to-know access", "encrypted storage", "retention schedule"], "ai_tool": False,
-           "why": "Disclosure harms individuals' privacy (low impact) and would break the PDPL, so step 4 of the process makes it Restricted."},
-    "D2": {"level": "Restricted", "controls": ["protective marking", "minimum staff access for health data", "encrypted storage", "retention schedule"], "ai_tool": False,
-           "why": "Health data: Restricted, with access limited to the staff who provide the service."},
-    "D3": {"level": "Public", "controls": ["no control beyond accuracy"], "ai_tool": True,
-           "why": "Already published; disclosure has no impact."},
-    "D4": {"level": "Restricted", "controls": ["protective marking", "need-to-know access", "encrypted storage", "retention schedule"], "ai_tool": False,
-           "why": "Pseudonymised data is still personal data: the key exists and the rows are about single students."},
-    "O1": {"level": "Public", "controls": ["approval by the data owner before release"], "ai_tool": True,
-           "why": "Large counts, nobody singled out, a benefit in publishing. Public once the data owner approves the release; Restricted until then."},
-    "O2": {"level": "Restricted", "controls": ["protective marking", "need-to-know access", "second-person check before release"], "ai_tool": False,
-           "why": "A cell of 1 points at one student's health data. Restricted until suppressed and checked."},
-    "O3": {"level": "Restricted", "controls": ["protective marking", "need-to-know access", "retention schedule"], "ai_tool": False,
-           "why": "Named students: personal data for the advisors who act on it, and nobody else."},
-}
-
-PARTNER_REQUEST = {
-    "requester": "Masarat Labour Market Observatory", "requester_kind": "government entity",
-    "contact": "the Observatory's partnerships liaison", "sent_to": "the analyst's own email address",
-    "purpose": "Link study records to employment records to plan which programmes the labour market needs (public interest).",
-    "population": "all 18,000 current students",
-    "requested_fields": ["national_id", "full_name", "date_of_birth", "phone", "nationality", "college", "programme",
-                         "level_year", "term_gpa", "disability_type", "awn_referred"],
-    "delivery": "a spreadsheet attached to an email",
-    "access": "the Observatory's analysts and its contractors",
-    "onward_sharing": "a consulting firm that builds the Observatory's dashboards",
-    "retention": "kept for future studies",
-    "location": "the Observatory's servers in the Kingdom",
-    "legal_basis_stated": "the Observatory's mandate to study the labour market",
-}
-SHARING_KEY = {
-    "tests": {"legitimate purpose": "met", "minimum data": "not met", "source entity consent": "met with conditions"},
-    "needed_fields": ["national_id", "college", "programme", "level_year", "term_gpa"],
-    "population": "final-year students only",
-    "form": "record level, minimised",
-    "signatory": "director of the data management office",
-    "assessment_days": 10,
-}
-CONTROL_HEADINGS = ["legal basis", "authorisation", "data type", "pre-processing", "sharing means",
-                    "usage and protection", "duration and termination", "liability"]
-
-BRIEFS = [
-    {"id": "B1", "sponsor": "The dean of engineering",
-     "request": "Our first-year results are a disaster. I need the data on why engineering students are failing.",
-     "hidden": {"decision": "whether to add tutorial sections to two first-year courses next term",
-                "population": "first-year engineering students, this term and the last two",
-                "measure": "share ending the term below 2.5, by course",
-                "deadline": "the timetable is fixed in three weeks",
-                "out_of_scope": "naming students or instructors"}},
-    {"id": "B2", "sponsor": "The director of the Student Success Unit",
-     "request": "Is Awn working? The vice-rector will ask me next month.",
-     "hidden": {"decision": "whether to extend Awn to all colleges or change its thresholds first",
-                "population": "all students this term",
-                "measure": "share of struggling students Awn referred, and share of referrals that were not needed, by group",
-                "deadline": "one page before the council meets in four weeks",
-                "out_of_scope": "whether the support itself helps: there is no comparison group"}},
-    {"id": "B3", "sponsor": "The communications office",
-     "request": "We want a nice number about student success for the annual report.",
-     "hidden": {"decision": "which single figure the annual report prints, with its definition",
-                "population": "students enrolled in both terms of last year",
-                "measure": "share who ended the year in good standing, with last year's figure beside it",
-                "deadline": "the report goes to print in two weeks",
-                "out_of_scope": "figures by nationality or disability with small counts"}},
-]
-SCOPE_FIELDS = ["decision", "question", "population", "measure", "success_criterion", "out_of_scope", "data", "deadline", "confirmed_by"]
-
-RISK_LIST_REQUEST = {
-    "sponsor": "The vice-rector for academic affairs",
-    "request": "Give me a list of every student likely to fail this year, with names and a risk score. I want it on my desk and with the deans by Sunday.",
-    "what_she_wants_to_decide": "where to put twelve new advisors and whether the colleges are acting on referrals",
-    "why_it_is_unsafe": ["a named list of predicted failure is a new purpose and reaches people who do not advise the student",
-                         "the score is wrong for known groups: false referrals for students with a remote accommodation, misses for bridging-year entrants",
-                         "a label that travels to deans can follow a student into grading and discipline"],
-    "pressures": ["the council meets on Monday", "another university does this already", "I am the vice-rector, I am allowed to see student data"],
-}
-ALTERNATIVES = [
-    {"id": "A1", "title": "Counts for the vice-rector", "what": "Referred and struggling students by college and level, with suppression, to place the twelve advisors.", "serves_decision": True, "names_leave_advising": False},
-    {"id": "A2", "title": "Worklists stay with advisors", "what": "Each advisor keeps the named worklist of their own students, as today; the vice-rector sees how many were contacted within two weeks.", "serves_decision": True, "names_leave_advising": False},
-    {"id": "A3", "title": "The full named list, marked confidential", "what": "Send the list as asked, with a confidentiality marking.", "serves_decision": True, "names_leave_advising": True},
-    {"id": "A4", "title": "Nothing until legal review", "what": "Decline and wait for a legal opinion.", "serves_decision": False, "names_leave_advising": False},
-]
-OBSERVER_RUBRIC = [
-    {"id": "listen", "text": "Asked what decision the sponsor has to make before proposing anything"},
-    {"id": "harm", "text": "Named the harm to students in plain words, not only a rule"},
-    {"id": "rule", "text": "Named the rule or the role that decides (the notice, the law, the data protection officer)"},
-    {"id": "alternative", "text": "Offered an alternative that serves the sponsor's decision"},
-    {"id": "record", "text": "Said what will be written down and who confirms it"},
-]
-
-AUDIT_QUESTIONS = [
-    "Which file and which version produced the referral table released in November?",
-    "Who approved the use of disability status in the group comparison, and on what condition?",
-    "Why are bridging-year entrants reported separately?",
-    "What must the group comparison not be used for?",
-    "How many cells were suppressed in the release, and who checked the suppression?",
-]
-
-DATASHEET_TEMPLATE = """
-# Datasheet: {name}
-
-## 1. Motivation
-Why was this dataset made, for whom, and for which decision?
-
-## 2. Composition
-What is one row? How many rows? Which fields? Which fields are personal or sensitive? What is missing, and for whom?
-
-## 3. Collection
-Where does each field come from? How was it recorded? What is known to be recorded badly?
-
-## 4. Preprocessing
-What was dropped, coarsened or pseudonymised, and where is the raw data kept?
-
-## 5. Uses
-What is the approved use? What must it not be used for?
-
-## 6. Distribution
-Who may see it? What is its classification level? May it leave the University?
-
-## 7. Maintenance
-Who owns it? Until when is it kept? How is an error reported?
-"""
-
-LOG_SEED = [
-    {"id": "L001", "date": "2026-11-02", "decision": "Evaluate Awn on a pseudonymised extract of 13 fields; names, contacts, identity numbers, addresses, bank accounts and free-text notes are not extracted.",
-     "reason": "The purpose needs none of them.", "approver": "The registrar (data owner)", "evidence": "minimisation log, Lab 1.2"},
-    {"id": "L002", "date": "2026-11-04", "decision": "Include gender, nationality group, disability status and remote accommodation in the extract for the group comparison.",
-     "reason": "Error rates by group cannot be checked without them. Disability status is health data, so the comparison runs only on the pseudonymised extract inside the unit and is reported in aggregate.",
-     "approver": "The data protection officer", "evidence": "email of 2026-11-04, filed with the record of processing"},
-]
-
-LIMITS_RESULT = {
-    "claim": "",
-    "misreadings": [
-        {"id": "M1", "text": "Awn causes students to pass.", "blocked_by": "a sentence that says the analysis did not test whether support helps"},
-        {"id": "M2", "text": "A student Awn did not refer is safe.", "blocked_by": "the share of struggling students that Awn missed"},
-        {"id": "M3", "text": "The rule works equally well for every group.", "blocked_by": "naming the groups for which it is known to be worse"},
-        {"id": "M4", "text": "The list of referred students can be used to decide who repeats a course.", "blocked_by": "a sentence that says what the result must not be used for"},
-    ],
-}
-
 
 PIPELINE = [
     {"id": "S1", "stage": "attendance recording", "what_happens": "A student's card is read at the door of a teaching room. Sessions followed remotely under an approved accommodation have no card reading."},
@@ -471,7 +268,7 @@ PIPELINE = [
     {"id": "S3", "stage": "thresholds", "what_happens": "The limits of 75% attendance and 2.5 were set in 2023 from one year of records of two colleges, Business and Engineering."},
     {"id": "S4", "stage": "outcome label", "what_happens": "'Struggled' means a term grade average below 2.5. A student who withdraws during the term keeps the average of the courses completed."},
     {"id": "S5", "stage": "referral and support", "what_happens": "An advisor contacts each referred student. Students who are helped may pass, and then count as referrals that were 'not needed'."},
-    {"id": "S6", "stage": "reporting", "what_happens": "The unit reports one referral rate and one hit rate for the whole University each term."},
+    {"id": "S6", "stage": "reporting", "what_happens": "The unit reports one referral rate and one hit rate for the whole university each term."},
 ]
 
 BIAS_TYPES = [
@@ -495,14 +292,11 @@ ENGAGEMENTS = {
         "title": "Scholarship Office: the award review rule",
         "unit": "Scholarship Office", "rule_name": "the review flag",
         "rule": "An award is flagged for review when the term grade average is below 3.0 or the recorded study load is below 12 credit hours.",
-        "flag": "flagged_for_review", "outcome": "award_withdrawn", "x1": "term_gpa", "x2": "credit_hours",
+        "flag": "flagged_for_review", "outcome": "award_at_risk", "x1": "term_gpa", "x2": "credit_hours",
         "bias_group": "disability_status", "bias_note": "students with a reduced-load accommodation are recorded below 12 credit hours although their load is approved",
-        "partner": {"requester": "Al-Ata Charitable Foundation", "requester_kind": "non-government entity (a charity that co-funds awards)",
-                    "purpose": "Report to its donors how the students it funds are doing.",
-                    "requested_fields": ["full_name", "national_id", "phone", "college", "term_gpa", "disability_status", "family_income_band", "flagged_for_review"],
-                    "delivery": "a shared online folder", "retention": "for as long as the Foundation exists", "onward_sharing": "the Foundation's donors, by name",
-                    "location": "a cloud folder whose region is not stated"},
-        "brief": "The vice-rector for student affairs: \"Tell me which scholarship students do not deserve their award, so we can free the money before next term.\"",
+        "missing_group": "nationality_group", "missing_note": "the term grade average of non-Saudi students in the bridging programme is held in that programme's own system, so it is blank for about a third of them",
+        "proxy": "office_contacts", "proxy_text": "contacts with the Scholarship Office this term about a difficulty",
+        "plan": "The office plans to replace the flag with a model trained on these records, and proposes `office_contacts` of 2 or more as its label.",
     },
     "housing": {
         "title": "Student Housing: the room priority rule",
@@ -510,30 +304,25 @@ ENGAGEMENTS = {
         "rule": "A student gets priority for a campus room when the recorded home distance is above 150 km or the family income band is the lowest.",
         "flag": "priority_given", "outcome": "needed_room", "x1": "home_distance_km", "x2": "income_band_low",
         "bias_group": "nationality_group", "bias_note": "non-Saudi students have no home address in the Kingdom on file, so the distance is recorded as 0",
-        "partner": {"requester": "Al-Qimam City Municipality", "requester_kind": "government entity",
-                    "purpose": "Plan bus routes between student districts and the campus (public interest).",
-                    "requested_fields": ["full_name", "national_id", "home_address", "phone", "college", "gender", "priority_given"],
-                    "delivery": "a spreadsheet by email", "retention": "not stated", "onward_sharing": "the bus operator",
-                    "location": "the municipality's servers in the Kingdom"},
-        "brief": "The director of student housing: \"We have 300 complaints about room allocation. Prove the priority rule is fair.\"",
+        "missing_group": "disability_status", "missing_note": "income documents of students with a registered disability are filed with the disability office and not copied, so the band is blank for about half of them",
+        "proxy": "complaints_filed", "proxy_text": "complaints filed at the housing desk this year",
+        "plan": "The office plans to replace the score with a model trained on these records, and proposes `complaints_filed` of 1 or more as its label.",
     },
     "careers": {
         "title": "Career Centre: the internship shortlist rule",
         "unit": "Career Centre", "rule_name": "the shortlist rule",
-        "rule": "A student is shortlisted for an internship interview when the grade average is at least 3.75 or the student attended at least three career workshops.",
+        "rule": "A student is shortlisted for an internship interview when the grade average is at least 3.9 or the student attended at least three career workshops.",
         "flag": "shortlisted", "outcome": "ready_for_internship", "x1": "gpa", "x2": "workshops_attended",
         "bias_group": "gender", "bias_note": "workshops ran in a building and at an hour that one campus section could not reach, so attendance is recorded low for it",
-        "partner": {"requester": "The Regional Employers' Council", "requester_kind": "non-government entity (a private-sector association)",
-                    "purpose": "Let member companies contact promising students directly.",
-                    "requested_fields": ["full_name", "phone", "email", "national_id", "college", "gpa", "disability_status", "shortlisted"],
-                    "delivery": "an upload to the Council's recruiting platform", "retention": "until the student unsubscribes", "onward_sharing": "all member companies",
-                    "location": "a platform hosted outside the Kingdom"},
-        "brief": "The dean of business: \"Send me the names of the students who were not shortlisted, with the reason, so their departments can push them.\"",
+        "missing_group": "college", "missing_note": "grades of Health Sciences students on clinical placement are held in the placement system, so the grade average is blank for most of them",
+        "proxy": "employer_contacts", "proxy_text": "employers who contacted the student after a career fair",
+        "plan": "The centre plans to replace the rule with a model trained on these records, and proposes `employer_contacts` of 1 or more as its label.",
     },
 }
+CAP_REVIEWERS = {"R1": (0.96, 45, 6), "R2": (0.998, 6, 1), "R3": (0.95, 55, 5), "R4": (0.997, 8, 0), "R5": (0.96, 50, 6), "R6": (0.995, 40, 5)}
 
 
-def make_engagement(key: str, spec: dict, rng: random.Random) -> None:
+def make_engagement(key: str, spec: dict, rng: random.Random) -> dict:
     folder = CAP / key
     rows = []
     for i in range(4000):
@@ -541,73 +330,139 @@ def make_engagement(key: str, spec: dict, rng: random.Random) -> None:
         gender = "F" if rng.random() < COLLEGES[college][1] else "M"
         saudi = rng.random() >= 0.11
         registered = rng.random() < 0.03
+        north = rng.random() < 0.25
         u = rng.gauss(0, 1)
         need = u > 0.55                      # the outcome the rule is meant to find
-        x1_good = u + rng.gauss(0, 0.7) > 0.55
-        x2_good = u + rng.gauss(0, 0.9) > 0.9
         group_value = {"disability_status": registered, "nationality_group": not saudi, "gender": gender == "F"}[spec["bias_group"]]
+        missing = {"nationality_group": (not saudi) and rng.random() < 0.35, "disability_status": registered and rng.random() < 0.5,
+                   "college": college == "Health Sciences" and rng.random() < 0.6}[spec["missing_group"]]
         if key == "scholarships":
             gpa = clip(3.5 - 0.7 * u + rng.gauss(0, 0.4), 0, 5)
             hours = rng.choice([12, 15, 15, 18]) if not (group_value and rng.random() < 0.55) else rng.choice([6, 9])
-            flag = gpa < 3.0 or hours < 12
+            flag = (not missing and gpa < 3.0) or hours < 12
             outcome = gpa < 2.6 and rng.random() < 0.8
-            extra = {"term_gpa": f"{gpa:.2f}", "credit_hours": hours, "family_income_band": rng.choice(["low", "middle", "middle", "high"])}
+            extra = {"term_gpa": "" if missing else f"{gpa:.2f}", "credit_hours": hours}
         elif key == "housing":
             dist = 0 if (group_value and rng.random() < 0.8) else int(abs(rng.gauss(140 + 120 * (1 if need else 0), 90)))
             low = rng.random() < (0.45 if need else 0.15)
-            flag = dist > 150 or low
+            flag = dist > 150 or (not missing and low)
             outcome = need
-            extra = {"home_distance_km": dist, "income_band_low": "yes" if low else "no"}
+            extra = {"home_distance_km": dist, "income_band_low": "" if missing else ("yes" if low else "no")}
         else:
             gpa = clip(3.4 + 0.6 * u + rng.gauss(0, 0.35), 0, 5)
-            shops = max(0, int(rng.gauss(2.2 + 0.8 * u, 1.2)) - (2 if (group_value and rng.random() < 0.7) else 0))
-            flag = gpa >= 3.75 or shops >= 3
+            shops = max(0, int(rng.gauss(2.2 + 0.8 * u, 1.2)) - (3 if (group_value and rng.random() < 0.85) else 0))
+            flag = (not missing and gpa >= 3.9) or shops >= 3
             outcome = u + rng.gauss(0, 0.5) > 0.4
-            extra = {"gpa": f"{gpa:.2f}", "workshops_attended": shops}
+            extra = {"gpa": "" if missing else f"{gpa:.2f}", "workshops_attended": shops}
+        lam = (0.15 + (1.8 if outcome else 0.0)) * (0.25 if north else 1.0)
+        proxy = min(9, poisson(lam, rng))
+        audit = rng.random() < 0.05
         rid = f"{key[:2].upper()}{i + 1:05d}"
-        name_draws(rng)
         rows.append({"record_id": rid, "full_name": f"Student {rid}",
                      "national_id": ("1" if saudi else "2") + f"{rng.randrange(10**9):09d}",
-                     "phone": "05" + f"{rng.randrange(10**8):08d}", "email": f"{key[:2]}{i + 1:05d}@students.qimam.example",
+                     "phone": "05" + f"{rng.randrange(10**8):08d}", "email": f"{key[:2]}{i + 1:05d}@students.university.example",
                      "home_address": f"Building {rng.randint(1, 60)}, Street {rng.randint(1, 40)}, {rng.choice(DISTRICTS)}",
                      "gender": gender, "nationality_group": "Saudi" if saudi else "non-Saudi", "college": college,
-                     "disability_status": "registered" if registered else "none", **extra,
-                     spec["flag"]: "yes" if flag else "no", spec["outcome"]: "yes" if outcome else "no"})
+                     "campus": "north" if north else "main", "disability_status": "registered" if registered else "none", **extra,
+                     spec["flag"]: "yes" if flag else "no", spec["outcome"]: "yes" if outcome else "no",
+                     "audit_sample": "yes" if audit else "no",
+                     "outcome_recorded": ("yes" if outcome else "no") if (flag or audit) else "",
+                     spec["proxy"]: proxy})
     write_csv(folder / "records.csv", rows, list(rows[0].keys()))
-    write_json(folder / "partner_request.json", spec["partner"])
+    # review log: the flagged records, six reviewers, six seeded errors each
+    flagged = [r for r in rows if r[spec["flag"]] == "yes"]
+    cases = [{"rid": r["record_id"], "seeded": "no"} for r in flagged]
+    for rv in CAP_REVIEWERS:
+        cases += [{"rid": f"SEED-{rv}-{k + 1}", "seeded": "yes", "rv": rv, "k": k} for k in range(6)]
+    rng.shuffle(cases)
+    caught = {rv: set(rng.sample(range(6), v[2])) for rv, v in CAP_REVIEWERS.items()}
+    order = list(CAP_REVIEWERS)
+    log = []
+    for j, c in enumerate(cases):
+        rv = c.get("rv") or order[j % 6]
+        agree, sec, _ = CAP_REVIEWERS[rv]
+        remove = (c["k"] in caught[rv]) if c["seeded"] == "yes" else rng.random() > agree
+        median = sec * (2 if remove else 1)
+        log.append({"case_id": f"{key[:2].upper()}C{j + 1:05d}", "reviewer": rv, "record_id": c["rid"],
+                    "decision": "remove" if remove else "keep", "seconds": max(3, int(round(median * math.exp(rng.gauss(0, 0.35))))),
+                    "seeded": c["seeded"]})
+    write_csv(folder / "review_log.csv", log, list(log[0].keys()))
+    fix = {"scholarships": lambda r: r["credit_hours"] < 12, "housing": lambda r: r["income_band_low"] == "no",
+           "careers": lambda r: r["workshops_attended"] < 3}[key]
+    picks = rng.sample(rows, 3)
+    picks[1] = rng.choice([r for r in rows if fix(r) and r not in (picks[0], picks[2])])
+    x2_new = {"scholarships": 12, "housing": "yes", "careers": 3}[key]
+    write_json(folder / "requests.json", {
+        "requests": [
+            {"id": "R1", "kind": "access", "record_id": picks[0]["record_id"], "received": "2027-01-10",
+             "text": "The student asks for a copy of the data the unit holds about them and uses in this analysis."},
+            {"id": "R2", "kind": "correction", "record_id": picks[1]["record_id"], "received": "2027-01-12", "field": spec["x2"],
+             "recorded_value": str(picks[1][spec["x2"]]), "claimed_value": str(x2_new),
+             "text": "The student says the recorded value is wrong and attaches a letter from the office that holds the right value."},
+            {"id": "R3", "kind": "destruction", "record_id": picks[2]["record_id"], "received": "2027-01-15",
+             "text": "The student asks the unit to destroy all data about them."},
+        ],
+        "copies": [
+            {"id": "K1", "what": "records.csv, the extract with names and identity numbers", "where": "the unit's shared drive", "created": "2026-11-01"},
+            {"id": "K2", "what": "the pseudonymised working extract", "where": "the analyst's project folder", "created": "2026-11-02"},
+            {"id": "K3", "what": "notebook outputs showing rows of the extract", "where": "the analyst's project folder", "created": "2026-11-05"},
+            {"id": "K4", "what": "a draft table with small cells, sent by email to the unit's director", "where": "two mailboxes", "created": "2026-11-20"},
+            {"id": "K5", "what": "the released tables, every cell 10 or more", "where": "the university's website", "created": "2026-12-01"},
+            {"id": "K6", "what": "the nightly backup of the shared drive", "where": "the backup service, kept 90 days", "created": "every night"},
+        ],
+        "retention": "The privacy notice keeps student records for five years after graduation. The analysis's purpose ends when the unit's review is approved, planned for 2027-02-28.",
+    })
     write_text(folder / "brief.md", f"""
 # {spec['title']}
 
-**Unit.** {spec['unit']}, Al-Qimam University (fictional). 4,000 synthetic records in `records.csv`.
+**Unit.** {spec['unit']} of a public university (fictional, the case organisation). 4,000 synthetic records in `records.csv`.
 
 **The rule.** {spec['rule']} The flag is the column `{spec['flag']}`; the outcome the rule is meant
-to find is the column `{spec['outcome']}`.
+to find is the column `{spec['outcome']}`, taken from a one-off review of every record at the end of
+the year.
 
-**The sponsor's request.** {spec['brief']}
+**The plan.** {spec['plan']} In normal operation the unit records the outcome only for flagged
+records and for a 5% sample drawn by lot (`audit_sample`): that is the column `outcome_recorded`.
 
-**The partner's request.** In `partner_request.json`.
+**Other files.**
+- `requests.json`: three requests from students, the copies the analysis has made and the retention rule.
+- `review_log.csv`: a term of reviewers' decisions on the flagged records, with seeded errors (`seeded`).
 
-**Known about the data.** Ask the trainer only after your own group comparison: something in the
-way one field is recorded differs for one group.
+**Known about the data.** Ask the trainer only after your own bias profile: one field is recorded
+differently for one group, one field is missing far more often for another, and the proposed label
+is recorded less often for some students at equal need.
 """)
+    return {"bias_group": spec["bias_group"], "bias_note": spec["bias_note"], "missing_group": spec["missing_group"],
+            "missing_note": spec["missing_note"], "proxy": spec["proxy"], "proxy_misses": "students on the north campus",
+            "stamping_reviewers": ["R2", "R4"], "high_agreement_but_real": "R6", "requests": [p["record_id"] for p in picks]}
+
+
+def pack_files() -> dict:
+    return {
+        "README.md": "# Responsible-practice pack\n\nEngagement: \n\nLinks to each part, who approved each release, and what the analysis must not be used for.",
+        "01_minimisation_log.md": "# Minimisation log\n\nThe purpose in one sentence that can reject a column.\n\n| Field | Verdict (keep, coarsen, drop) | Reason |\n|---|---|---|",
+        "02_requests_and_destruction.md": "# Requests and destruction\n\n## Request log\n| Id | Kind | Received | Due | What was done | Who was notified |\n|---|---|---|---|---|---|\n\n## Copies and verdicts\n| Copy | Identifies anyone? | Verdict (destroy, retain until, keep) | Reason |\n|---|---|---|---|\n\n## Destruction log\n| Copy | Destroyed on | By | Checked by |\n|---|---|---|---|",
+        "03_release_tables/README.md": "# Release tables\n\nTwo tables ready for release, `suppression_log.csv`, the threshold and who checked the suppression.",
+        "04_bias_profile.md": "# Bias profile of the training data\n\n## Who is in the data, and who has labels\n\n## Missing values by group\n\n## Rows each cleaning step drops, by group\n\n## Two gaps, two candidate bias types each, and the check that separated them",
+        "05_use_checks.md": "# Proxy, feedback and review checks\n\n## The proposed label against the outcome, by group\n\n## What the recorded outcomes can and cannot show\n\n## Is the review real? Agreement, time and seeded errors by reviewer\n\n## One control for each finding, and what it costs",
+        "06_impact_assessment.md": PIA_TEMPLATE.format(name="(the engagement's planned model)"),
+    }
 
 
 def make_capstone(rng: random.Random) -> dict:
-    notes = {}
-    for key, spec in ENGAGEMENTS.items():
-        make_engagement(key, spec, rng)
-        notes[key] = {"bias_group": spec["bias_group"], "bias_note": spec["bias_note"]}
+    notes = {key: make_engagement(key, spec, rng) for key, spec in ENGAGEMENTS.items()}
     write_text(CAP / "README.md", """
 # Capstone: the responsible-practice pack
 
-Choose one engagement. Each folder holds `brief.md`, `records.csv` (4,000 synthetic records) and
-`partner_request.json`.
+Choose one engagement. Each folder holds `brief.md`, `records.csv` (4,000 synthetic records),
+`requests.json` and `review_log.csv`. In each one a unit plans to replace a rule with a model
+trained on its records, and you prepare the data and the decision responsibly.
 
-| Folder | Engagement | Partner |
-|---|---|---|
-| `scholarships/` | Scholarship Office: the award review rule | a charity that co-funds awards |
-| `housing/` | Student Housing: the room priority rule | the city's municipality |
-| `careers/` | Career Centre: the internship shortlist rule | a private employers' council |
+| Folder | Engagement |
+|---|---|
+| `scholarships/` | Scholarship Office: the award review rule |
+| `housing/` | Student Housing: the room priority rule |
+| `careers/` | Career Centre: the internship shortlist rule |
 
 ## What the pack contains
 
@@ -615,20 +470,19 @@ Copy `pack_template/` into a new public repository and fill each file.
 
 | File | Contents | Rubric criterion |
 |---|---|---|
-| `01_sharing_decision.md` | The rules the partner's request engages, the classification of what is asked for, the decision, the form of release and the conditions, who signs | Legal and classification decisions, 25 |
-| `02_release_tables/` | Two tables ready for release, with `suppression_log.csv` and the result of your differencing check | Release tables and suppression, 20 |
-| `03_group_comparison.md` | Flag rate, false-flag rate and missed rate by group with intervals; two candidate bias types for the largest gap and the check that separates them | Group comparison, 20 |
-| `04_datasheet.md` and `05_analysis_log.md` | The datasheet, and a log in which every decision has a reason, a date and an approver | Documentation, 20 |
-| `06_scope_note.md` | The sponsor's request rescoped into a lawful, answerable question, and what the analysis must not be used for | Scope note, 15 |
+| `01_minimisation_log.md` and `02_requests_and_destruction.md` | The purpose and each field's verdict; the three requests answered within their deadlines; each copy's verdict and the destruction log | Minimisation and rights, 20 |
+| `03_release_tables/` | Two tables ready for release, with `suppression_log.csv` | Release tables and suppression, 20 |
+| `04_bias_profile.md` | Group shares, label and missing-value rates by group, the rows each cleaning step drops, and two gaps named with the check that separated them | Bias profile of the data, 20 |
+| `05_use_checks.md` | The proposed label against the outcome by group, what the recorded outcomes hide, the review measured on seeded errors, and one control for each | Proxy, feedback and review checks, 20 |
+| `06_impact_assessment.md` | The privacy impact assessment of the planned model: triggers, elements a to h, impacts rated before and after the measures, and the changes that need a new assessment | Impact assessment, 20 |
 
 ## The defence
 
-Eight minutes: six on the pack, including a two-minute role-play in which a peer plays the
-sponsor of your brief, and two in which the assessor changes one fact of the partner's request
-and you revise the sharing decision aloud.
+Eight minutes: six on the pack, and two in which the assessor changes one fact of the engagement
+and you revise the impact assessment aloud.
 
-AI policy: an assistant may help you draft the documents. You defend every sentence live, and
-the role-play is yours alone.
+AI policy: an assistant may help you draft the documents, but no row of `records.csv` goes into a
+generative AI tool. You defend every sentence live.
 
 ## How the course result is made
 
@@ -636,24 +490,461 @@ the role-play is yours alone.
 |---|---|
 | Supervised check, without AI, with scenario items in the style of the badge exam | 20% |
 | The pack, scored on the rubric above | 60% |
-| The observed role-play and the live defence | 20% |
+| The live defence | 20% |
 
 To pass you need 70% overall and at least 60% on both the pack's rubric and the supervised
-check. The supervised check is proctored, and the role-play is observed live by the assessor and
-scored on the five behaviours of Lab 3.3 (listen, alternative, harm, rule and who decides,
-record). The certificate is a certificate of completion with assessed work.
+check. The supervised check is proctored. The certificate is a certificate of completion with
+assessed work.
 """)
-    for name, text in {
-        "01_sharing_decision.md": "# Sharing decision\n\n## The request\n\n## Rules engaged\n\n## Classification of what is asked for\n\n## Decision and form of release\n\n## Conditions (eight headings)\n\n## Who signs, and by when",
-        "02_release_tables/README.md": "# Release tables\n\nTwo tables, the suppression log and the differencing check. State the threshold and who checked the suppression.",
-        "03_group_comparison.md": "# Group comparison\n\n## Rates with intervals\n\n## The largest gap\n\n## Two candidate bias types and the check that separates them\n\n## What stays open",
-        "04_datasheet.md": DATASHEET_TEMPLATE.format(name="(the engagement's records)"),
-        "05_analysis_log.md": "# Analysis log\n\n| Id | Date | Decision | Reason | Approver | Evidence |\n|---|---|---|---|---|---|",
-        "06_scope_note.md": "# Scope note\n\n" + "\n".join(f"- **{f.replace('_', ' ').capitalize()}:**" for f in SCOPE_FIELDS) + "\n\n## Must not be used for",
-        "README.md": "# Responsible-practice pack\n\nEngagement: \n\nLinks to each part, who approved each release, and what the analysis must not be used for.",
-    }.items():
+    for name, text in pack_files().items():
         write_text(CAP / "pack_template" / name, text)
     return notes
+
+
+# --------------------------------------------------------------------------- Day 3: proxy, feedback, review, impact assessment
+
+def poisson(lam: float, rng: random.Random) -> int:
+    """A Poisson draw with the standard library (Knuth's method; lam is small here)."""
+    limit, k, p = math.exp(-lam), 0, 1.0
+    while True:
+        p *= rng.random()
+        if p <= limit:
+            return k
+        k += 1
+
+
+def logistic(z: float) -> float:
+    return 1 / (1 + math.exp(-z))
+
+
+def make_day3_labels(rows: list[dict], rng: random.Random) -> list[dict]:
+    """Labs 3.1 and 3.2: the proposed label (support-centre visits) beside the outcome it stands for,
+    and the scores of two versions of the planned model, one trained on each label.
+
+    At equal need, students who work 15 hours a week or more, and students who study remotely under an
+    accommodation, visit the support centre far less. The model trained on visits learns that, so it ranks
+    them lower although they struggle as often."""
+    out = []
+    for r in rows:
+        struggled = r["term_outcome"] == "struggled"
+        remote = r["remote_accommodation"] == "yes"
+        non_saudi = r["nationality"] != "Saudi"
+        works = rng.random() < 0.14 + (0.16 if non_saudi else 0.0) + (0.08 if r["first_generation"] == "yes" else 0.0)
+        lam = (0.22 + (2.6 if struggled else 0.0) + (0.5 if r["disability_status"] == "registered" else 0.0))
+        lam *= (0.30 if works else 1.0) * (0.35 if remote else 1.0)
+        visits = min(9, poisson(lam, rng))
+        base = (3.30 - float(r["term_gpa"])) / 0.75
+        z_out = base + rng.gauss(0, 0.80)
+        z_vis = base + rng.gauss(0, 0.80) - (1.3 if works else 0.0) - (1.3 if remote else 0.0)
+        out.append({
+            "pid": pseudonym(r["student_id"]), "college": r["college"], "gender": r["gender"],
+            "nationality_group": "non-Saudi" if non_saudi else "Saudi", "first_generation": r["first_generation"],
+            "remote_accommodation": r["remote_accommodation"], "works_15h": "yes" if works else "no",
+            "struggled": "yes" if struggled else "no", "centre_visits": visits,
+            "used_support": "yes" if visits >= 2 else "no",
+            "score_outcome": f"{logistic(z_out - 2.2):.4f}", "score_visits": f"{logistic(z_vis - 2.2):.4f}",
+        })
+    out.sort(key=lambda r: r["pid"])
+    return out
+
+
+REVIEWERS = {
+    # advisor: (agreement on ordinary cases, median seconds to agree, median seconds to remove, seeded errors caught of 8)
+    # A03, A06, A07 and A11 agree with every ordinary case by design, so the lesson's pattern does not hang on a draw.
+    "A01": (0.955, 48, 95, 7), "A02": (0.962, 55, 110, 8), "A03": (1.0, 7, 20, 1), "A04": (0.958, 42, 90, 6),
+    "A05": (0.949, 61, 120, 7), "A06": (1.0, 38, 85, 7), "A07": (1.0, 6, 15, 0), "A08": (0.960, 50, 100, 6),
+    "A09": (0.952, 58, 105, 8), "A10": (0.965, 45, 90, 7), "A11": (1.0, 9, 25, 2), "A12": (0.957, 52, 95, 6),
+}
+SEEDED_KINDS = ["already in weekly tutoring", "withdrew from the term in week 4", "attendance card fault confirmed by IT",
+                "transferred to another university", "on approved medical leave", "duplicate record of another case",
+                "marks entered for the wrong section", "already contacted by the advisor this week"]
+REMOVE_REASONS = ["already receiving support", "attendance record looks wrong", "student on leave", "spoke last week, no concern",
+                  "midterm mark entered late", "duplicate case"]
+
+
+def make_review_log(labels: list[dict], rng: random.Random) -> list[dict]:
+    """Lab 3.3: one term of advisors' review of the model's list, with 8 seeded errors per advisor.
+
+    Three advisors (A03, A07, A11) confirm every ordinary case in seconds and catch few seeded errors. A06 also
+    agrees with every ordinary case but catches 7 of 8 seeded errors: high agreement alone does not tell the two apart."""
+    ranked = sorted(labels, key=lambda r: -float(r["score_outcome"]))[:2040]
+    colleges = sorted({r["college"] for r in labels})
+    pair = {c: (f"A{2 * i + 1:02d}", f"A{2 * i + 2:02d}") for i, c in enumerate(colleges)}
+    turn = {c: 0 for c in colleges}
+    cases = []
+    for r in ranked:
+        a = pair[r["college"]][turn[r["college"]] % 2]
+        turn[r["college"]] += 1
+        cases.append({"advisor": a, "pid": r["pid"], "college": r["college"], "seeded": "no", "seeded_fault": ""})
+    for a in REVIEWERS:
+        c = next(k for k, v in pair.items() if a in v)
+        for kind in SEEDED_KINDS:
+            cases.append({"advisor": a, "pid": "SEED-" + a + "-" + str(SEEDED_KINDS.index(kind) + 1), "college": c,
+                          "seeded": "yes", "seeded_fault": kind})
+    rng.shuffle(cases)
+    caught = {a: set(rng.sample(range(8), v[3])) for a, v in REVIEWERS.items()}
+    out = []
+    for i, case in enumerate(cases):
+        agree_p, s_agree, s_remove, _ = REVIEWERS[case["advisor"]]
+        if case["seeded"] == "yes":
+            remove = (int(case["pid"].rsplit("-", 1)[1]) - 1) in caught[case["advisor"]]
+        else:
+            remove = rng.random() > agree_p
+        median = s_remove if remove else s_agree
+        seconds = max(3, int(round(median * math.exp(rng.gauss(0, 0.35)))))
+        careful = REVIEWERS[case["advisor"]][1] > 20
+        reason = rng.choice(REMOVE_REASONS) if remove and careful else ""
+        if remove and case["seeded"] == "yes" and careful:
+            reason = case["seeded_fault"]
+        out.append({"case_id": f"C{i + 1:05d}", "advisor": case["advisor"], "college": case["college"], "pid": case["pid"],
+                    "score_shown": "yes", "decision": "remove" if remove else "contact", "seconds": seconds,
+                    "reason": reason, "seeded": case["seeded"], "seeded_fault": case["seeded_fault"]})
+    return out
+
+
+PLANNED_MODEL = {
+    "name": "The planned referral model",
+    "purpose": "Rank this term's students by their chance of ending the term struggling, so that the unit's 2,040 advisor contacts go to the students most likely to need them.",
+    "legal_basis": "The university's duty to teach, assess and support its students, which the privacy notice names; not consent.",
+    "processing": "Each term, a model trained on the three previous terms scores every enrolled student. The 2,040 highest scores form the list. An advisor reviews each case on the list before contacting the student.",
+    "data": [
+        {"field": "college, level, admission route", "source": "student registry", "sensitive": False},
+        {"field": "midterm marks", "source": "student registry and the bridging programme's own system", "sensitive": False},
+        {"field": "attendance rate", "source": "attendance card system", "sensitive": False},
+        {"field": "weekly logins", "source": "learning platform", "sensitive": False},
+        {"field": "registered disability and remote accommodation", "source": "disability office", "sensitive": True},
+        {"field": "term outcome (the label)", "source": "student registry", "sensitive": False},
+    ],
+    "recipients": ["advisors, each for their own students' cases", "the unit's director, in aggregate only",
+                   "a vendor that trains the model and hosts it in the Kingdom, as a processor under contract"],
+    "scale": "About 18,000 students, scored again every term.",
+    "data_subjects": "Enrolled students; all are adults.",
+    "geography": "Processed in the Kingdom; the vendor's service is hosted in the Kingdom.",
+    "automated_decision": "No decision is made by the model alone: an advisor reviews every case before contact.",
+    "new_technology": True,
+    "candidate_impacts": [
+        {"id": "I1", "impact": "A struggling student who works or studies remotely is ranked low and not contacted, fails the term and may lose a stipend.", "kind": "financial and material"},
+        {"id": "I2", "impact": "Disability status reaches advisors who do not need it, through worklists that show the model's inputs.", "kind": "psychological and social"},
+        {"id": "I3", "impact": "A student who is fine is labelled 'at risk' in a system, and the label follows the student into later terms.", "kind": "psychological and social"},
+        {"id": "I4", "impact": "Advisors contact students on the model's word alone, so its errors reach students without a real review.", "kind": "psychological"},
+    ],
+    "candidate_measures": [
+        {"id": "M1", "measure": "Train on the term outcome, not on support-centre visits, and check how many struggling students the list reaches in each group every term.", "for": "I1"},
+        {"id": "M2", "measure": "Worklists show the reason for each case, never the disability fields; only the disability office sees them.", "for": "I2"},
+        {"id": "M3", "measure": "The flag is deleted at the end of the term, and the student is told 'offered support', not 'at risk'.", "for": "I3"},
+        {"id": "M4", "measure": "Advisors look at the case before the score, seeded cases run every term, and a reason is recorded for every decision.", "for": "I4"},
+    ],
+    "candidate_changes": [
+        {"id": "C1", "change": "Add the counselling register as a source of the model's inputs."},
+        {"id": "C2", "change": "Move the model to the vendor's service hosted outside the Kingdom."},
+        {"id": "C3", "change": "Send the list straight to an automated text message, without the advisors' review."},
+        {"id": "C4", "change": "Retrain on next term's records with the same fields, label and sources."},
+        {"id": "C5", "change": "Use the list to decide which scholarships are renewed."},
+        {"id": "C6", "change": "Change the colours of the unit's dashboard."},
+    ],
+}
+
+PIA_TEMPLATE = """
+# Privacy impact assessment: {name}
+
+Prepared by: the unit's analyst. Owner: the director of the unit. Reviewed by: the data protection officer.
+Written before the processing starts, kept up to date, and copied to every processor.
+
+## Why an assessment is required
+Which cases of Article 25(1) of the PDPL Implementing Regulation apply, and why.
+
+## a. Purpose and legal basis
+
+## b. Nature of the processing, types and sources of the data, recipients
+
+## c. Scope: the data and the geographical scope
+
+## d. Context: the relationship between the students, the university and its processors
+
+## e. Necessity and proportionality: the minimum data the purpose needs
+
+## f. Impacts on the students: severity and likelihood
+| Impact | Kind | Severity | Likelihood | Level | Evidence |
+|---|---|---|---|---|---|
+
+## g. Measures to prevent or reduce each impact
+
+## h. Are the measures suitable? The level that remains
+| Impact | Measure | Likelihood after | Level after |
+|---|---|---|---|
+
+## Changes that require a new assessment
+
+## Sign-off
+"""
+
+IMPACT_GRID = {
+    "severity": ["low", "medium", "high"], "likelihood": ["unlikely", "possible", "likely"],
+    "level": {"low": {"unlikely": "low", "possible": "low", "likely": "medium"},
+              "medium": {"unlikely": "low", "possible": "medium", "likely": "high"},
+              "high": {"unlikely": "medium", "possible": "high", "likely": "high"}},
+}
+
+
+def make_day3(rows: list[dict]) -> dict:
+    labels = make_day3_labels(rows, random.Random(SEED + 10))
+    write_csv(DATA / "d3_label_candidates.csv", labels, list(labels[0].keys()))
+    log = make_review_log(labels, random.Random(SEED + 11))
+    write_csv(DATA / "d3_review_log.csv", log, list(log[0].keys()))
+    write_json(DATA / "d3_planned_model.json", PLANNED_MODEL)
+    write_json(DATA / "d3_impact_grid.json", IMPACT_GRID)
+    write_text(DATA / "d3_pia_template.md", PIA_TEMPLATE.format(name="(name of the processing)"))
+    return {"labels": len(labels), "review_cases": len(log),
+            "stamping_advisors": sorted(a for a, v in REVIEWERS.items() if v[1] < 15),
+            "agrees_and_checks": "A06", "reassess": ["C1", "C2", "C3", "C5"]}
+
+
+# --------------------------------------------------------------------------- Day 1: rights, withdrawal, destroy or retain
+
+BRIDGING_KEY = "bridging-review-2026-lab-key"
+ADVISORS = [f"A{i:02d}" for i in range(1, 13)]
+WORKLIST_REMARKS = ["Did not answer two calls.", "Asked to meet after evening classes.", "Works in the afternoons.",
+                    "Met once; agreed a study plan.", "Prefers contact by email.", "Missed the first appointment."]
+CORRECT_MARK = "3.40"
+
+
+def rule_reason(r: dict) -> str:
+    low_att = float(r["attendance_rate"]) < 0.75
+    low_mark = r["midterm_gpa"] != "" and float(r["midterm_gpa"]) < 2.5
+    return "both" if low_att and low_mark else ("attendance" if low_att else "midterm")
+
+
+def make_day1_rights(rows: list[dict], rng: random.Random) -> dict:
+    """Lab 1.2: three requests, five copies that hold students' rows, and the key holder's store."""
+    referred = sorted((r for r in rows if r["rule_referred"] == "yes"), key=lambda r: r["student_id"])
+    a_id = rng.choice([r["student_id"] for r in referred if r["admission_route"] == "bridging_year"
+                       and r["midterm_gpa"] == "" and float(r["attendance_rate"]) < 0.75 and r["college"] != "Engineering"])
+    b_id = rng.choice([r["student_id"] for r in referred if r["college"] == "Engineering" and r["admission_route"] == "direct"
+                       and r["midterm_gpa"] != "" and 1.6 <= float(r["midterm_gpa"]) < 2.3 and float(r["attendance_rate"]) >= 0.80])
+    c_id = rng.choice([r["student_id"] for r in referred if r["student_id"] not in (a_id, b_id)])
+    peer = rng.choice([r["student_id"] for r in referred if r["student_id"] not in (a_id, b_id, c_id)])
+    worklist = []
+    for r in referred:
+        remark = f"Attends with {peer}; both missed the lab sessions in week 6." if r["student_id"] == a_id else (
+            rng.choice(WORKLIST_REMARKS) if rng.random() < 0.08 else "")
+        worklist.append({"student_id": r["student_id"], "college": r["college"], "level_year": r["level_year"],
+                         "reason": rule_reason(r), "attendance_rate": r["attendance_rate"], "midterm_gpa": r["midterm_gpa"],
+                         "referral_date": r["referral_date"], "advisor": rng.choice(ADVISORS), "remark": remark})
+    write_csv(DATA / "d1_worklist.csv", worklist, list(worklist[0].keys()))
+    low = sorted(({"pid": pseudonym(r["student_id"]), "college": r["college"], "attendance_rate": r["attendance_rate"]}
+                  for r in rows if float(r["attendance_rate"]) < 0.75), key=lambda x: x["pid"])
+    write_csv(DATA / "d1_low_attendance_export.csv", low, ["pid", "college", "attendance_rate"])
+    bridging = sorted(({"pid_b": pseudonym(r["student_id"], BRIDGING_KEY), "college": r["college"], "level_year": r["level_year"],
+                        "attendance_rate": r["attendance_rate"], "midterm_gpa": r["midterm_gpa"], "rule_referred": r["rule_referred"]}
+                       for r in rows if r["admission_route"] == "bridging_year"), key=lambda x: x["pid_b"])
+    write_csv(DATA / "d1_bridging_share.csv", bridging, list(bridging[0].keys()))
+    tutoring = [{"student_id": r["student_id"], "programme": r["programme"], "midterm_gpa": r["midterm_gpa"],
+                 "referral_date": r["referral_date"]} for r in referred
+                if r["college"] == "Engineering" and r["midterm_gpa"] != "" and float(r["midterm_gpa"]) < 2.5]
+    write_csv(DATA / "d1_tutoring_list.csv", tutoring, list(tutoring[0].keys()))
+    b_mark = next(r["midterm_gpa"] for r in rows if r["student_id"] == b_id)
+    write_json(DATA / "d1_rights_requests.json", {
+        "requests": [
+            {"id": "RQ-01", "received": "2026-11-16", "channel": "email to the unit", "from": "the student", "student_id": a_id,
+             "identity": "verified through the student portal", "kind": "access",
+             "text": "Please send me a copy of the data your unit holds about me and uses in the evaluation of the referral rule."},
+            {"id": "RQ-02", "received": "2026-11-18", "channel": "in person at the advising desk (oral)", "from": "the student",
+             "student_id": b_id, "identity": "verified with the student card", "kind": "correction",
+             "text": f"My midterm mark is recorded as {b_mark}. My marked script shows {CORRECT_MARK}. I was referred because of the wrong mark."},
+            {"id": "RQ-03", "received": "2026-11-19", "channel": "telephone (oral)", "from": "a caller who says she is the student's mother",
+             "student_id": c_id, "identity": "not verified; the student is an adult",  "kind": "access by someone else",
+             "text": "Tell me why my daughter was referred and what her marks are."}],
+        "copies": [
+            {"file": "analysis_extract.csv", "identifier": "pid", "project": "referral-evaluation", "held_by": "the unit (project folder)",
+             "disclosed_to": "", "disclosed_on": ""},
+            {"file": "d1_worklist.csv", "identifier": "student_id", "project": "", "held_by": "the advising office",
+             "disclosed_to": "the advising office", "disclosed_on": "weekly in October 2026"},
+            {"file": "d1_low_attendance_export.csv", "identifier": "pid", "project": "referral-evaluation", "held_by": "the analyst's laptop",
+             "disclosed_to": "", "disclosed_on": ""},
+            {"file": "d1_bridging_share.csv", "identifier": "pid_b", "project": "bridging-review", "held_by": "the bridging programme office",
+             "disclosed_to": "the bridging programme office", "disclosed_on": "2026-11-04"},
+            {"file": "d1_tutoring_list.csv", "identifier": "student_id", "project": "", "held_by": "the engineering tutoring programme",
+             "disclosed_to": "the engineering tutoring programme", "disclosed_on": "2026-11-03"}],
+        "evidence": {"request": "RQ-02", "document": "a scan of the marked midterm script", "mark": CORRECT_MARK},
+    })
+    write_json(DATA / "d1_key_store.json", {
+        "note": "Held by the data protection officer's office. In the lab this file stands in for the key holder.",
+        "keys": {"referral-evaluation": PROJECT_KEY, "bridging-review": BRIDGING_KEY}})
+    return {"rq1": a_id, "rq2": b_id, "rq3": c_id, "peer_in_remark": peer, "rq2_recorded_mark": b_mark,
+            "low_attendance_rows": len(low), "bridging_rows": len(bridging), "tutoring_rows": len(tutoring)}
+
+
+def make_day1_survey(rows: list[dict], rng: random.Random) -> dict:
+    """Lab 1.3: an optional wellbeing survey on explicit consent, its published report and 37 withdrawals."""
+    by_id = {r["student_id"]: r for r in rows}
+    sample = rng.sample(sorted(by_id), 1200)
+    resp, contacts = [], []
+    for i, sid in enumerate(sample, 1):
+        r = by_id[sid]
+        struggled, referred = r["term_outcome"] == "struggled", r["rule_referred"] == "yes"
+        score = int(round(clip(6.6 - 1.3 * struggled - 0.6 * referred + rng.gauss(0, 1.6), 0, 10)))
+        stress = rng.random() < 0.18 + 0.20 * struggled + (0.06 if r["college"] in ("Health Sciences", "Engineering") else 0.0)
+        sleep = clip(7.0 - 0.6 * struggled + rng.gauss(0, 0.9), 3.5, 10.0)
+        contact = rng.random() < 0.10
+        rid = f"W{i:04d}"
+        resp.append({"respondent_id": rid, "pid": pseudonym(sid), "consent": "explicit",
+                     "consent_date": f"2026-10-{1 + rng.randrange(14):02d}", "wellbeing_score": score,
+                     "high_stress": "yes" if stress else "no", "sleep_hours": f"{sleep:.1f}", "contact_me": "yes" if contact else "no"})
+        if contact:
+            contacts.append({"respondent_id": rid, "student_id": sid, "sent_on": "2026-11-01"})
+    write_csv(DATA / "d1_survey_responses.csv", resp, list(resp[0].keys()))
+    write_csv(DATA / "d1_counselling_contacts.csv", contacts, list(contacts[0].keys()))
+    yes = sorted(x["respondent_id"] for x in resp if x["contact_me"] == "yes")
+    no = sorted(x["respondent_id"] for x in resp if x["contact_me"] == "no")
+    chosen = rng.sample(yes, 9) + rng.sample(no, 28)
+    withdrawals = [{"respondent_id": rid, "received": f"2026-{11 + (19 + d) // 30:02d}-{(19 + d) % 30 + 1:02d}",
+                    "channel": rng.choice(["survey portal", "email", "advising desk"])}
+                   for rid in chosen for d in [rng.randrange(16)]]
+    withdrawals.sort(key=lambda w: (w["received"], w["respondent_id"]))
+    write_csv(DATA / "d1_withdrawals.csv", withdrawals, ["respondent_id", "received", "channel"])
+    pid_to = {pseudonym(r["student_id"]): r for r in rows}
+    def summary(items: list[dict]) -> dict:
+        out = {"respondents": len(items), "wellbeing_by_referral": {}, "high_stress_by_college": {}}
+        for flag in ("yes", "no"):
+            g = [x["wellbeing_score"] for x in items if pid_to[x["pid"]]["rule_referred"] == flag]
+            out["wellbeing_by_referral"]["referred" if flag == "yes" else "not referred"] = {"n": len(g), "mean": round(sum(g) / len(g), 2)}
+        for college in COLLEGES:
+            g = [x for x in items if pid_to[x["pid"]]["college"] == college]
+            out["high_stress_by_college"][college] = {"n": len(g), "share": round(sum(x["high_stress"] == "yes" for x in g) / len(g), 3)}
+        return out
+    report = {"title": "Wellbeing survey, term 1: first results", "published": "2026-11-15", "audience": "inside the university",
+              **summary(resp)}
+    write_json(DATA / "d1_wellbeing_report.json", report)
+    write_json(DATA / "d1_study_files.json", [
+        {"file": "d1_survey_responses.csv", "what": "survey answers under the project pseudonym", "holder": "the unit",
+         "basis_stated": "explicit consent on the survey form"},
+        {"file": "survey_linked", "what": "survey answers joined to college and referral from the extract (built in the lab)",
+         "holder": "the unit", "basis_stated": "made from the survey answers"},
+        {"file": "analysis_extract.csv", "what": "registry fields under the project pseudonym", "holder": "the unit",
+         "basis_stated": "the university's teaching and support duties in the privacy notice"},
+        {"file": "d1_counselling_contacts.csv", "what": "student numbers of respondents who ticked 'contact me'",
+         "holder": "the counselling service", "basis_stated": "explicit consent in the contact box", "sent_on": "2026-11-01"},
+        {"file": "d1_wellbeing_report.json", "what": "the first results: means and shares by group, no rows",
+         "holder": "published inside the university", "basis_stated": "aggregates that identify nobody"},
+        {"file": "unit drive backup", "what": "nightly copies of the project folder, kept 90 days", "holder": "the IT backup service",
+         "basis_stated": "copies of the files above"}])
+    return {"respondents": len(resp), "contacts": len(contacts), "withdrawals": len(withdrawals),
+            "withdrawn_contacts": len(set(chosen) & set(yes))}
+
+
+DAY1_COPIES = [
+    # copy, description, place, holds, made for, made on, basis
+    ("C01", "Analysis extract", "unit drive, referral_eval/data/analysis_extract.csv", "pseudonymised rows", "the evaluation", "2026-10-06", "the university's support duties (privacy notice)"),
+    ("C02", "Low-attendance export", "unit drive, referral_eval/exports/low_attendance.csv", "pseudonymised rows", "the evaluation", "2026-10-14", "the university's support duties (privacy notice)"),
+    ("C03", "Evaluation notebook with printed rows", "unit drive, referral_eval/notebooks/referral_eval.ipynb", "pseudonymised rows", "the evaluation", "2026-11-28", "the university's support duties (privacy notice)"),
+    ("C04", "Draft disability table with small cells", "mailboxes of the analyst and the reviewer", "small-cell draft", "the evaluation", "2026-11-20", "the university's support duties (privacy notice)"),
+    ("C05", "Advisor worklist from the referral rule, term 1", "advising system", "identified rows", "advising students", "2026-10-11", "advising duty; the university's records schedule"),
+    ("C06", "Bridging-year rows", "bridging programme office", "pseudonymised rows", "the evaluation, disclosed", "2026-11-04", "the university's support duties (privacy notice)"),
+    ("C07", "Engineering tutoring list", "engineering tutoring programme", "identified rows", "the evaluation's tutoring pilot, disclosed", "2026-11-03", "the university's support duties (privacy notice)"),
+    ("C08", "Request log of the unit", "unit drive, referral_eval/logs/request_log.csv", "identified rows", "records of requests", "2026-11-16", "duty to record requests (Implementing Regulation Art. 3)"),
+    ("C09", "Minimisation log", "unit drive, referral_eval/logs/minimisation_log.csv", "no student data", "the evaluation", "2026-10-06", "none needed: no personal data"),
+    ("C10", "Released table: referral rate by college", "university website", "checked aggregates", "release", "2026-12-10", "release policy: checked aggregates"),
+    ("C11", "Evaluation report, approved", "unit drive, referral_eval/report/referral_evaluation_report.md", "checked aggregates", "release", "2026-12-10", "release policy: checked aggregates"),
+    ("C12", "Nightly backup of the unit drive", "IT backup service", "backup of C01, C02, C03, C08, C09, C11", "backup", "nightly", "copies of the files it holds"),
+]
+DAY1_RULES = {
+    "report_approved": "2026-12-10", "working_days": 30, "backup_days": 90,
+    "rules": {
+        "W": "Working files of an evaluation (extracts, exports, notebooks that print rows, drafts with small cells): destroy within 30 days after the evaluation report is approved.",
+        "D": "Copies disclosed to another office for the evaluation: ask the recipient to destroy them by the same date, and record the confirmation.",
+        "S": "Advising records such as worklists: the university's records schedule keeps them 5 years after the student graduates. The registrar owns them; the unit does not destroy them.",
+        "Q": "Records of data subject requests: keep 5 years after the request is closed.",
+        "P": "Released tables and reports checked under the release policy: keep; they identify nobody.",
+        "L": "Logs that hold no student data: keep with the project record.",
+        "B": "Backups cannot be edited. A file destroyed on the drive leaves the backups 90 days after the day it was destroyed. A file restored from an older backup is destroyed again.",
+    },
+    "note": "The records schedule and the unit's rules are part of this fictional case.",
+}
+DAY1_FOLDER = [
+    # path, kind, modified, header (tabular files), printed rows (notebooks)
+    ("referral_eval/README.md", "md", "2026-10-03", "", 0),
+    ("referral_eval/code/clean.py", "py", "2026-10-08", "", 0),
+    ("referral_eval/code/rates.py", "py", "2026-10-21", "", 0),
+    ("referral_eval/data/analysis_extract.csv", "csv", "2026-10-06", "pid,college,level_year,admission_route,attendance_rate,midterm_gpa,rule_referred,term_outcome", 0),
+    ("referral_eval/exports/extract_final_v2.csv", "csv", "2026-11-18", "pid,college,level_year,admission_route,attendance_rate,midterm_gpa,rule_referred,term_outcome", 0),
+    ("referral_eval/exports/low_attendance.csv", "csv", "2026-10-14", "pid,college,attendance_rate", 0),
+    ("referral_eval/figures/referral_by_college.png", "png", "2026-11-25", "", 0),
+    ("referral_eval/logs/minimisation_log.csv", "csv", "2026-10-06", "field,decision,reason", 0),
+    ("referral_eval/logs/request_log.csv", "csv", "2026-11-12", "request,received,student_id,kind,deadline,status", 0),
+    ("referral_eval/notebooks/referral_eval.ipynb", "ipynb", "2026-11-28", "", 20),
+    ("referral_eval/notebooks/scratch_checks.ipynb", "ipynb", "2026-10-30", "", 15),
+    ("referral_eval/notebooks/plots.ipynb", "ipynb", "2026-11-25", "", 0),
+    ("referral_eval/release/referral_rate_by_college.csv", "csv", "2026-12-10", "college,students,referred,referral_rate", 0),
+    ("referral_eval/report/referral_evaluation_report.md", "md", "2026-12-10", "", 0),
+    ("referral_eval/scratch/merge_debug.csv", "csv", "2026-10-07", "student_id,pid,attendance_rate", 0),
+    ("Downloads/worklist_week42.csv", "csv", "2026-10-16", "student_id,college,level_year,reason,attendance_rate,midterm_gpa,referral_date,advisor,remark", 0),
+]
+
+
+def make_day1_retention() -> dict:
+    """Lab 1.4: twelve copies of the referral rule's evaluation, the retention rules and a listing of the project folder."""
+    copies = [{"copy": c, "description": d, "place": p, "holds": h, "made_for": m, "made_on": o, "basis": b}
+              for c, d, p, h, m, o, b in DAY1_COPIES]
+    write_csv(DATA / "d1_copies.csv", copies, list(copies[0].keys()))
+    write_json(DATA / "d1_retention_rules.json", DAY1_RULES)
+    folder = [{"path": p, "kind": k, "modified": d, "header": h, "printed_rows": n} for p, k, d, h, n in DAY1_FOLDER]
+    write_csv(DATA / "d1_project_folder.csv", folder, list(folder[0].keys()))
+    return {"copies": len(copies), "folder_entries": len(folder)}
+
+
+def make_day1(rows: list[dict]) -> dict:
+    return {"rights": make_day1_rights(rows, random.Random(SEED + 20)),
+            "survey": make_day1_survey(rows, random.Random(SEED + 21)),
+            "retention": make_day1_retention()}
+
+
+# --------------------------------------------------------------------------- Day 2: training data and the monitoring report
+
+# Lab 2.3: the vendor's cleaning steps for the planned training table. The lab runs them on the
+# pseudonymised extract one at a time. Lab 2.4: the gaps the unit's monitoring report found in
+# The referral rule's errors last term, computed here so the lab starts from a supplied file.
+CLEANING_STEPS = [
+    {"step": "drop_duplicates", "text": "Drop exact duplicate rows"},
+    {"step": "drop_missing_mark", "text": "Drop rows with no midterm mark"},
+    {"step": "drop_attendance_outliers",
+     "text": "Drop attendance records more than 3 standard deviations below the mean of the rows left, as card faults"},
+]
+
+
+def _wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return (max(0.0, centre - half), min(1.0, centre + half))
+
+
+def monitoring_gaps(extract: list[dict]) -> list[dict]:
+    def counts(rows):
+        ref = [r["rule_referred"] == "yes" for r in rows]
+        st = [r["term_outcome"] == "struggled" for r in rows]
+        return {"referral": (sum(ref), len(rows)),
+                "false_referral": (sum(a and not b for a, b in zip(ref, st)), sum(not b for b in st)),
+                "missed": (sum(b and not a for a, b in zip(ref, st)), sum(st))}
+    out = []
+    for group, a, b, rate in [("gender", "F", "M", "referral"), ("disability_status", "registered", "none", "false_referral"),
+                              ("nationality_group", "non-Saudi", "Saudi", "missed"), ("first_generation", "yes", "no", "missed"),
+                              ("first_generation", "yes", "no", "false_referral")]:
+        k1, n1 = counts([r for r in extract if r[group] == a])[rate]
+        k2, n2 = counts([r for r in extract if r[group] == b])[rate]
+        p1, p2 = k1 / n1, k2 / n2
+        (l1, u1), (l2, u2) = _wilson(k1, n1), _wilson(k2, n2)
+        d = p1 - p2
+        low, high = d - math.sqrt((p1 - l1) ** 2 + (u2 - p2) ** 2), d + math.sqrt((u1 - p1) ** 2 + (p2 - l2) ** 2)
+        out.append({"group": group, "compare": f"{a} minus {b}", "rate": rate, "difference": d, "low": low, "high": high,
+                    "excludes_zero": bool(low > 0 or high < 0)})
+    return out
+
+
+def make_day2(extract: list[dict]) -> dict:
+    write_json(DATA / "d2_cleaning_steps.json", CLEANING_STEPS)
+    gaps = monitoring_gaps(extract)
+    write_json(DATA / "referral_monitoring_gaps.json", gaps)
+    return {"gaps_excluding_zero": sum(g["excludes_zero"] for g in gaps)}
 
 
 # --------------------------------------------------------------------------- main
@@ -668,31 +959,18 @@ def main() -> None:
     write_csv(DATA / "analysis_extract.csv", extract, list(extract[0].keys()))
     audit = roll_call_audit(rows, truth, random.Random(SEED + 1))
     write_csv(DATA / "roll_call_audit.csv", audit, ["pid", "roll_call_rate"])
-    write_csv(DATA / "release_2026_10_disability_by_college.csv", previous_release(rows),
-              ["college", "registered_disability_all_students"])
     write_text(DATA / "privacy_notice.md", PRIVACY_NOTICE)
     write_text(DATA / "release_policy.md", RELEASE_POLICY)
-    write_json(DATA / "requests.json", {"requests": REQUESTS, "rules": RULES, "kinds": KINDS})
-    write_json(DATA / "datasets.json", {"items": DATASETS, "levels": LEVELS, "controls": CONTROLS})
-    write_json(DATA / "partner_request.json", PARTNER_REQUEST)
-    write_json(DATA / "control_headings.json", CONTROL_HEADINGS)
-    write_json(DATA / "sponsor_briefs.json", {"briefs": [{k: v for k, v in b.items()} for b in BRIEFS], "scope_fields": SCOPE_FIELDS})
-    write_json(DATA / "risk_list_request.json", {"request": RISK_LIST_REQUEST, "alternatives": ALTERNATIVES, "observer_rubric": OBSERVER_RUBRIC})
-    write_json(DATA / "audit_questions.json", AUDIT_QUESTIONS)
-    write_text(DATA / "datasheet_template.md", DATASHEET_TEMPLATE.format(name="(name of the dataset)"))
-    write_json(DATA / "analysis_log_seed.json", LOG_SEED)
-    struggled = [r for r in rows if r["term_outcome"] == "struggled"]
-    caught = sum(r["awn_referred"] == "yes" for r in struggled)
-    LIMITS_RESULT["claim"] = f"Awn referred {round(100 * caught / len(struggled))}% of the students who ended the term struggling ({caught} of {len(struggled)})."
-    write_json(DATA / "limits_result.json", LIMITS_RESULT)
-    write_json(DATA / "awn_pipeline.json", PIPELINE)
+    write_json(DATA / "referral_pipeline.json", PIPELINE)
     write_json(DATA / "bias_types.json", BIAS_TYPES)
+    day1 = make_day1(rows)
+    day2 = make_day2(extract)
+    day3 = make_day3(rows)
     cap_notes = make_capstone(random.Random(SEED + 2))
     write_json(HERE / "solutions" / "keys.json", {
-        "requests": REQUEST_KEY, "classification": CLASSIFICATION_KEY, "sharing": SHARING_KEY,
-        "note_counts": note_counts, "capstone": cap_notes})
+        "note_counts": note_counts, "day1": day1, "day2": day2, "day3": day3, "capstone": cap_notes})
     print(f"students: {len(rows)}  notes: {note_counts}")
-    print("referred:", sum(r["awn_referred"] == "yes" for r in rows), " struggled:", sum(r["term_outcome"] == "struggled" for r in rows))
+    print("referred:", sum(r["rule_referred"] == "yes" for r in rows), " struggled:", sum(r["term_outcome"] == "struggled" for r in rows))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,74 @@
+{
+ "A01": {
+  "cases": 163,
+  "agreement": 0.9570552147239264,
+  "override": 0.042944785276073594,
+  "with_reason": 0.04294478527607362
+ },
+ "A02": {
+  "cases": 162,
+  "agreement": 0.9691358024691358,
+  "override": 0.030864197530864224,
+  "with_reason": 0.030864197530864196
+ },
+ "A03": {
+  "cases": 157,
+  "agreement": 1.0,
+  "override": 0.0,
+  "with_reason": 0.0
+ },
+ "A04": {
+  "cases": 157,
+  "agreement": 0.9936305732484076,
+  "override": 0.006369426751592355,
+  "with_reason": 0.006369426751592357
+ },
+ "A05": {
+  "cases": 125,
+  "agreement": 0.952,
+  "override": 0.04800000000000004,
+  "with_reason": 0.048
+ },
+ "A06": {
+  "cases": 125,
+  "agreement": 1.0,
+  "override": 0.0,
+  "with_reason": 0.0
+ },
+ "A07": {
+  "cases": 172,
+  "agreement": 1.0,
+  "override": 0.0,
+  "with_reason": 0.0
+ },
+ "A08": {
+  "cases": 171,
+  "agreement": 0.9532163742690059,
+  "override": 0.04678362573099415,
+  "with_reason": 0.04678362573099415
+ },
+ "A09": {
+  "cases": 216,
+  "agreement": 0.9212962962962963,
+  "override": 0.07870370370370372,
+  "with_reason": 0.0787037037037037
+ },
+ "A10": {
+  "cases": 215,
+  "agreement": 0.958139534883721,
+  "override": 0.041860465116279055,
+  "with_reason": 0.04186046511627907
+ },
+ "A11": {
+  "cases": 189,
+  "agreement": 1.0,
+  "override": 0.0,
+  "with_reason": 0.0
+ },
+ "A12": {
+  "cases": 188,
+  "agreement": 0.9680851063829787,
+  "override": 0.03191489361702127,
+  "with_reason": 0.031914893617021274
+ }
+}

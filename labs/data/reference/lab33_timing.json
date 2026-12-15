@@ -1,0 +1,50 @@
+{
+ "A01": {
+  "median_s_agree": 45.0,
+  "median_s_override": 89.0
+ },
+ "A02": {
+  "median_s_agree": 55.0,
+  "median_s_override": 120.0
+ },
+ "A03": {
+  "median_s_agree": 7.0,
+  "median_s_override": null
+ },
+ "A04": {
+  "median_s_agree": 43.0,
+  "median_s_override": 113.0
+ },
+ "A05": {
+  "median_s_agree": 63.0,
+  "median_s_override": 107.0
+ },
+ "A06": {
+  "median_s_agree": 38.0,
+  "median_s_override": null
+ },
+ "A07": {
+  "median_s_agree": 7.0,
+  "median_s_override": null
+ },
+ "A08": {
+  "median_s_agree": 55.0,
+  "median_s_override": 85.5
+ },
+ "A09": {
+  "median_s_agree": 55.0,
+  "median_s_override": 112.0
+ },
+ "A10": {
+  "median_s_agree": 45.5,
+  "median_s_override": 84.0
+ },
+ "A11": {
+  "median_s_agree": 9.0,
+  "median_s_override": null
+ },
+ "A12": {
+  "median_s_agree": 51.0,
+  "median_s_override": 111.5
+ }
+}

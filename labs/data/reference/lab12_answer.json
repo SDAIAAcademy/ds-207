@@ -1,0 +1,22 @@
+[
+ {
+  "file": "analysis_extract.csv",
+  "held_by": "the unit (project folder)",
+  "your_data": "college: Health Sciences; level_year: 1; admission_route: bridging_year; gender: M; nationality_group: Saudi; disability_status: none; first_generation: no; remote_accommodation: no; attendance_rate: 0.741; rule_referred: yes; term_outcome: struggled"
+ },
+ {
+  "file": "d1_worklist.csv",
+  "held_by": "the advising office",
+  "your_data": "student_id: S011826; college: Health Sciences; level_year: 1; reason: attendance; attendance_rate: 0.741; referral_date: 2026-10-21; advisor: A10; remark: Attends with [another student]; both missed the lab sessions in week 6."
+ },
+ {
+  "file": "d1_low_attendance_export.csv",
+  "held_by": "the analyst's laptop",
+  "your_data": "college: Health Sciences; attendance_rate: 0.741"
+ },
+ {
+  "file": "d1_bridging_share.csv",
+  "held_by": "the bridging programme office",
+  "your_data": "college: Health Sciences; level_year: 1; attendance_rate: 0.741; rule_referred: yes"
+ }
+]

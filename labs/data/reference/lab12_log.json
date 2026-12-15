@@ -1,0 +1,29 @@
+[
+ {
+  "id": "RQ-01",
+  "received": "2026-11-16",
+  "kind": "access",
+  "identity": "verified through the student portal",
+  "deadline": "2026-12-16",
+  "latest_with_extension": "2027-01-15",
+  "outcome": "Copy sent from 4 files; another student's number removed from the advisor's remark."
+ },
+ {
+  "id": "RQ-02",
+  "received": "2026-11-18",
+  "kind": "correction",
+  "identity": "verified with the student card",
+  "deadline": "2026-12-18",
+  "latest_with_extension": "2027-01-17",
+  "outcome": "Rows restricted, mark verified and corrected in 3 files, 2 offices notified, the script's scan destroyed."
+ },
+ {
+  "id": "RQ-03",
+  "received": "2026-11-19",
+  "kind": "access by someone else",
+  "identity": "not verified; the student is an adult",
+  "deadline": "2026-12-19",
+  "latest_with_extension": "2027-01-18",
+  "outcome": "No data given: the student is an adult and the caller is not verified. Told how the student can ask."
+ }
+]

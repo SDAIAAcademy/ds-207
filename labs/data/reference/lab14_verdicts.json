@@ -1,0 +1,50 @@
+{
+ "C01": [
+  "destroy",
+  "W"
+ ],
+ "C02": [
+  "destroy",
+  "W"
+ ],
+ "C03": [
+  "destroy",
+  "W"
+ ],
+ "C04": [
+  "destroy",
+  "W"
+ ],
+ "C05": [
+  "retain for a set period",
+  "S"
+ ],
+ "C06": [
+  "destroy",
+  "D"
+ ],
+ "C07": [
+  "destroy",
+  "D"
+ ],
+ "C08": [
+  "retain for a set period",
+  "Q"
+ ],
+ "C09": [
+  "keep: identifies nobody",
+  "L"
+ ],
+ "C10": [
+  "keep: identifies nobody",
+  "P"
+ ],
+ "C11": [
+  "keep: identifies nobody",
+  "P"
+ ],
+ "C12": [
+  "destroy",
+  "B"
+ ]
+}

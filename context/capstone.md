@@ -1,7 +1,7 @@
 ---
-course: "Responsible Data Practice and Conduct in Analytical Work"
+course: "Responsible Data Practice in Analytical Work"
 code: "DS-207"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "capstone"
 day: 4
 language: "en"
@@ -9,17 +9,17 @@ view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-207/slides/capstone.html"
 ---
 
-# Responsible Data Practice and Conduct in Analytical Work
+# Responsible Data Practice in Analytical Work
 
 ## Capstone: Capstone: the responsible-practice pack
 
-Eight-minute defences: six to present the pack with a short role-play inside, two for the assessor's changed fact
+Eight-minute defences: six to present the pack, two for the assessor's changed fact
 
 #### [capstone#title] Capstone: the responsible-practice pack
 
-*SDAIA Academy · Responsible Data Practice and Conduct in Analytical Work*
+*SDAIA Academy · Responsible Data Practice in Analytical Work*
 
-Capstone: Eight-minute defences: six to present the pack with a short role-play inside, two for the assessor's changed fact
+Capstone: Eight-minute defences: six to present the pack, two for the assessor's changed fact
 
 Data Science Track · 3 teaching days + capstone day · 6 min talk and demo · 2 min Q&A · DS-207
 
@@ -27,8 +27,8 @@ Data Science Track · 3 teaching days + capstone day · 6 min talk and demo · 2
 
 *Capstone*
 
-- **Expectations and final prep**: the rubric, the format, one last rehearsal of the role-play
-- **Defences**: eight minutes each: the pack, the role-play, one changed fact
+- **Expectations and final prep**: the rubric, the format, one last look at the impact assessment
+- **Defences**: eight minutes each: the pack, then one changed fact
 - **Review and closing**: peer feedback, the trainer's review, what next
 
 #### [capstone#rubric] The rubric
@@ -37,21 +37,20 @@ Data Science Track · 3 teaching days + capstone day · 6 min talk and demo · 2
 
 | Item | Value |
 | --- | --- |
-| Legal and classification decisions | 25% |
+| Minimisation and rights | 20% |
 | Release tables and suppression | 20% |
-| Group comparison | 20% |
-| Documentation | 20% |
-| Scope note | 15% |
+| Bias profile of the data | 20% |
+| Proxy, feedback and review checks | 20% |
+| Impact assessment | 20% |
 
-> **Every decision has a reason and an owner.** "Refused" or "suppressed" without the rule, the harm and the approver is a guess, not a decision.
+> **Every claim has a number and an owner.** A rating, a verdict or a control without its evidence and the role that approves it is a guess.
 
 #### [capstone#format] Eight minutes for each defence
 
 *Format*
 
-- **1 · The pack · 4 minutes.** The engagement, the sharing decision, one release table, the largest gap between groups and its likely cause.
-- **2 · The role-play · 2 minutes.** A peer plays the sponsor of your brief and presses. You rescope the request. No AI assistant, no notes on screen.
-- **3 · One fact changes · 2 minutes.** The assessor changes one fact of the partner's request. You revise the sharing decision aloud.
+- **1 · The pack · 6 minutes.** The engagement, one release table, the largest gap in the data and its cause, the three use checks, and the highest residual risk.
+- **2 · One fact changes · 2 minutes.** The assessor changes one fact of the engagement. You revise the impact assessment aloud: triggers, ratings, measures.
 
 > **Peer feedback.** After each defence, everyone writes one strength, one question and one suggestion.
 
@@ -74,9 +73,9 @@ Data Science Track · 3 teaching days + capstone day · 6 min talk and demo · 2
 
 *Before the first defence*
 
-Open your repository on this screen, rehearse the role-play once, choose the table you will show.
+Open your repository on this screen, choose the table you will show, and reread your impact assessment's ratings.
 
-#### [capstone#now-presenting] Pack and role-play
+#### [capstone#now-presenting] The pack
 
 *Now defending*
 
@@ -94,12 +93,12 @@ Open your repository on this screen, rehearse the role-play once, choose the tab
 
 *After the course*
 
-- **The follow-up task:** a classification and sharing table for one dataset you work with, agreed with its data owner
-- **Your pack stays yours:** reuse the templates for the datasheet, the log and the scope note in your next analysis
-- **Next Academy course:** DS-309, Responsible Data Science: Privacy, Fairness and Documentation, takes release and group comparison further: re-identification risk, differential privacy, synthetic data and model audits
+- **The follow-up task:** an impact screen for one analysis you run at work, agreed with its data owner
+- **Your pack stays yours:** reuse the minimisation log, the bias profile and the impact assessment template in your next analysis
+- **Next Academy course:** DS-309, Responsible Data Science: Privacy, Fairness and Documentation, takes it further: re-identification risk, differential privacy and differencing attacks, masked test data and output filters, fairness metrics for models and their review after release
 
 #### [capstone#thanks] Thank you
 
 *SDAIA Academy*
 
-Responsible Data Practice and Conduct in Analytical Work
+Responsible Data Practice in Analytical Work

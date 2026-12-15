@@ -4,55 +4,25 @@
   "course": {
     "id": "ds-207",
     "code": "DS-207",
-    "title": "Responsible Data Practice and Conduct in Analytical Work",
+    "title": "Responsible Data Practice in Analytical Work",
     "lang": "en",
-    "version": "2027.1.0"
+    "version": "2027.2.0"
   },
   "questions": [
     {
-      "id": "check-kind-of-request-q1",
-      "type": "single",
-      "prompt": "The alumni office asks the analyst for the grade averages of last year's graduates, to invite the top tenth to a paid executive programme run with a private partner. Which rule decides the answer?",
-      "options": [
-        "Purpose limitation is satisfied, because the data stays inside the University",
-        "The sensitive-data rule, because grades are sensitive data",
-        "Purpose limitation and marketing consent: a new purpose that is advertising",
-        "The disclosure rule, because the alumni office is another entity"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "The data was collected to teach, assess and support. An invitation to a paid programme is a new purpose and it is advertising sent to a person, which needs that person's prior consent.",
-      "misconceptions": [
-        "Treats any use by the same university as the original purpose: selling a programme is not teaching or support",
-        "Confuses a grade with a sensitive kind: grades are personal data, not on the sensitive list",
-        "",
-        "Assumes every request from outside the unit is a disclosure: the alumni office is part of the same controller"
-      ],
-      "lo": [
-        "LO1"
-      ],
-      "day": 1,
-      "session": 1,
-      "slide": "check-kind-of-request",
-      "pool": "checkpoint",
-      "weight": 1,
-      "timer": 30
-    },
-    {
       "id": "check-minimise-q1",
       "type": "single",
-      "prompt": "Purpose: \"report the share of first-year students who end the term struggling, by college\". Which extract is the minimum that serves it?",
+      "prompt": "Purpose: \"report the share of first-year students who end the term struggling, by college\". Which extract is the minimum?",
       "options": [
         "A pseudonym, the college, the level and the outcome flag, for first-year students",
-        "The same, plus the student number and email in case a college wants to follow up",
+        "The same, plus the student number and email in case a college follows up",
         "The college, the level, the exact term grade and the date of birth",
-        "The college, the level and the outcome flag for all 18,000 students, filtered later"
+        "The college, the level and the outcome flag for all 18,000 students"
       ],
       "correct": [
         0
       ],
-      "explanation": "The purpose names first-year students, colleges and one outcome. Rows and fields beyond that are data the purpose does not need.",
+      "explanation": "The purpose names first-year students, colleges and one outcome. Anything beyond that is data the purpose does not need.",
       "misconceptions": [
         "",
         "Keeps identifiers 'in case of follow-up': follow-up is a different purpose with its own approval",
@@ -60,71 +30,101 @@
         "Assumes more rows cannot hurt: students outside the population are outside the purpose"
       ],
       "lo": [
-        "LO2"
+        "LO1"
       ],
       "day": 1,
-      "session": 2,
+      "session": 1,
       "slide": "check-minimise",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "check-classify-output-q1",
+      "id": "check-rights-q1",
       "type": "single",
-      "prompt": "You compute a table of registered-disability counts by college and nationality group from the pseudonymised extract. Two cells are under 10 and one is 1. Nobody has reviewed it. What is its level now?",
+      "prompt": "A verified student asks for their data. The extract uses a project code; a copy sent to another office used a second code. What do you search?",
       "options": [
-        "Public, because it is an aggregate with no names",
-        "Restricted, because every output of a Restricted source stays Restricted",
-        "Secret, because it contains health data",
-        "Restricted, because a cell of 1 can single out a student, until it is suppressed and checked"
+        "Only the files that carry the student number",
+        "The student number and the evaluation's code, in every file",
+        "Every file in the inventory, with the key holder's code for each project",
+        "The unit's own files; the other office answers for its copy"
       ],
       "correct": [
-        3
+        2
       ],
-      "explanation": "The level follows what the output would reveal. A count of 1 is one student's disability status. After suppression and a second-person check the table may be proposed as Public.",
+      "explanation": "Pseudonymised data is personal data. The key holder links each code back to the student.",
       "misconceptions": [
-        "Assumes an aggregate cannot identify: a cell of 1 points at one student's health data",
-        "Assumes an output inherits its source's handling in full: the level is set by what the output itself reveals, and here that happens to agree, but for a different reason",
-        "Rates the harm by how serious health data feels: the policy's scale places individual privacy at low impact",
-        ""
+        "Treats the code as anonymity: the unit can link it back, so the extract is in scope",
+        "Stops at the unit's own key: the second copy was made with another key",
+        "",
+        "Confuses disclosure with transfer of duty: the unit made the copy and still answers for it"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 1,
+      "session": 2,
+      "slide": "check-rights",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "check-withdraw-q1",
+      "type": "single",
+      "prompt": "A respondent withdraws after the report is published. The student also has a row in the registry extract. What changes?",
+      "options": [
+        "The report is recalled and the extract row is deleted",
+        "The survey answers are destroyed; the report and the extract row stay",
+        "The answers are excluded from new analyses but kept on file",
+        "The answers are destroyed and the extract row too"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Withdrawal stops consent-based processing from now on. It neither undoes earlier work nor reaches data held on another basis.",
+      "misconceptions": [
+        "Treats withdrawal as retroactive: processing before it stays lawful",
+        "",
+        "Stops at excluding: consent was the only basis, so the answers are destroyed",
+        "Lets one consent reach data held on another basis"
       ],
       "lo": [
         "LO2"
       ],
       "day": 1,
       "session": 3,
-      "slide": "check-classify-output",
+      "slide": "check-withdraw",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "check-sharing-q1",
+      "id": "check-retain-q1",
       "type": "single",
-      "prompt": "A government health authority emails the analyst: \"For a wellbeing study, send names and counselling visit counts of all students.\" What comes first?",
+      "prompt": "The evaluation report was approved. No retention rule covers these copies. Which one may the unit keep?",
       "options": [
-        "Send it: a public entity asked, for the public interest",
-        "Forward it to the data management office and the data protection officer, with your assessment",
-        "Refuse: counselling data is health data and is never shared",
-        "Send pseudonymised rows instead, which removes the names"
+        "The pseudonymised extract, since it holds no names",
+        "The notebook, once its outputs are hidden on screen",
+        "The bridging office's copy, since it is not on the unit's drive",
+        "The released referral-rate table, checked for small cells"
       ],
       "correct": [
-        1
+        3
       ],
-      "explanation": "The request has a front door. The analyst routes it there with an assessment: a legitimate purpose, no need for names, counts by college may be enough.",
+      "explanation": "Data that identifies nobody may be kept. Pseudonymised rows and saved outputs still identify students.",
       "misconceptions": [
-        "Treats a government requester as an automatic yes: the purpose may be lawful, the minimum-data test and the route still apply",
-        "",
-        "Treats sensitive data as unshareable in any form: counts by college with suppression could serve the study",
-        "Makes the decision alone and changes the request without the office: the analyst prepares, the office decides"
+        "Treats pseudonymised as anonymous: the key holder can still link the rows",
+        "Treats a cleared screen as a clean file: saved outputs are part of the notebook",
+        "Keeps a disclosed copy by forgetting it: the unit must ask the recipient to destroy it",
+        ""
       ],
       "lo": [
         "LO2"
       ],
       "day": 1,
       "session": 4,
-      "slide": "check-sharing",
+      "slide": "check-retain",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
@@ -132,22 +132,22 @@
     {
       "id": "review-day1-q1",
       "type": "single",
-      "prompt": "The analysis extract has 13 columns per student under a project pseudonym, with no names or identity numbers. A colleague wants to paste 500 rows into a hosted AI assistant to get plotting code.",
+      "prompt": "A respondent withdraws consent to the wellbeing study on 24 November; consent was its only basis. The answers sit under a respondent code. A report of group means was published on 15 November.",
       "options": [
-        "Fine: without names the rows are anonymous",
-        "Not allowed: the extract is personal data classified Restricted; describe the columns and ask for code",
-        "Fine if the assistant's history is switched off",
-        "Not allowed: student data is classified Secret"
+        "Stop using the answers, destroy them, and leave the report as published",
+        "Nothing: answers under a code are not personal data",
+        "Recall the report and publish it again without the respondent",
+        "Keep the answers but mark them, so the analysis can be rerun"
       ],
       "correct": [
-        1
+        0
       ],
-      "explanation": "Pseudonymised data is personal data, its level is Restricted, and only Public data goes into a generative AI tool.",
+      "explanation": "A coded row is still personal data, and withdrawal does not reach back.",
       "misconceptions": [
-        "Equates removing names with anonymising: the key exists and each row is one student",
         "",
-        "Looks for a technical fix to a classification rule: the level of the data does not change with the channel",
-        "Over-classifies: the impact is on individuals' privacy, which the policy places at low impact, so Restricted"
+        "Treats a code as anonymity: whoever holds the key can link the answers back to the student",
+        "Makes withdrawal retroactive: processing before it stays lawful",
+        "Puts reproducibility above the law: with consent the only basis, the answers are destroyed"
       ],
       "lo": [
         "LO2"
@@ -161,12 +161,12 @@
     {
       "id": "check-small-cells-q1",
       "type": "single",
-      "prompt": "A table of referred students by college and level has one cell of 4. The analyst replaces it with \"c\" and keeps the row and column totals. The threshold is 10. What is the state of the table?",
+      "prompt": "A table of referred students by college and level has one cell of 4. The analyst shows it as \"c\" and keeps the totals. The threshold is 10. Is the table ready?",
       "options": [
         "Ready: the only small cell is suppressed",
         "Not ready: all totals must be removed from every table",
         "Ready, provided the cell is shown as \"fewer than 10\"",
-        "Not ready: the 4 is recovered from its row total until a second cell in that row and column is suppressed"
+        "Not ready: the 4 comes back from its totals until a second cell is suppressed"
       ],
       "correct": [
         3
@@ -191,7 +191,7 @@
     {
       "id": "check-entry-point-q1",
       "type": "single",
-      "prompt": "A library fines late returns. Evening students are fined twice as often. A return is logged when staff scan the book; the desk closes before evening classes end, and the drop box is scanned the next morning. Where does the gap come from?",
+      "prompt": "A library fines late returns. Evening students are fined twice as often. Returns are logged when staff scan the book; the desk closes before evening classes end, and the drop box is scanned next morning. Where is the gap from?",
       "options": [
         "Recording: the return time is logged later than the true return for one group",
         "Outcome: evening students return books later",
@@ -201,7 +201,7 @@
       "correct": [
         0
       ],
-      "explanation": "The recorded time is systematically later than the true one for evening students: a measurement problem. The check compares drop-box times with scan times.",
+      "explanation": "For evening students the recorded time is later than the true one: a measurement problem.",
       "misconceptions": [
         "",
         "Jumps to behaviour before checking the record: the data cannot yet tell late returns from late scans",
@@ -219,31 +219,31 @@
       "timer": 30
     },
     {
-      "id": "check-compare-q1",
+      "id": "check-profile-q1",
       "type": "single",
-      "prompt": "Awn missed 8 of 61 struggling students with a registered disability (13%, interval 7% to 24%) and 974 of 2,130 others (46%, interval 44% to 48%). Which sentence is supported?",
+      "prompt": "A training table for a model that will serve every student: evening-programme students are 14% of the students and 6% of the table. Nothing is trained yet.",
       "options": [
-        "The rule works better for students with a registered disability",
-        "Nothing can be said: 61 students are too few",
-        "Fewer of this group were missed, by an uncertain margin; read the false-referral rate beside it",
-        "The rule is biased in favour of students with a registered disability"
+        "Nothing: 6% of a large table is still many students",
+        "Find which cleaning step removed them, with its drop rate by group",
+        "Weight evening rows by 2.3 and train as planned",
+        "Train first, then compare the model's accuracy by group"
       ],
       "correct": [
-        2
+        1
       ],
-      "explanation": "The difference is clear, its size uncertain. A rule that refers 42% of a group misses few of them; the cost is in false referrals.",
+      "explanation": "The share ratio is 6 ÷ 14 = 0.43. A step dropped the group; find it before anything else.",
       "misconceptions": [
-        "Reads a low miss rate as good performance without looking at the other error: this group has a false-referral rate of 34%",
-        "Treats an interval on 61 students as too weak to say anything: the two intervals do not come near each other",
+        "Reads a count as enough: the model is fitted as if the group were 6% of the students",
         "",
-        "Turns a difference in one error rate into a verdict on fairness, which no single rate can give"
+        "Patches the weight and keeps the cause: the dropped students' rows stay out of the table",
+        "Waits for the model: the gap is in the data now, while a repair is still cheap"
       ],
       "lo": [
         "LO4"
       ],
       "day": 2,
       "session": 3,
-      "slide": "check-compare",
+      "slide": "check-profile",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
@@ -251,17 +251,17 @@
     {
       "id": "check-name-bias-q1",
       "type": "single",
-      "prompt": "A training centre flags trainees with fewer than three logged sessions a week. One branch is flagged three times as often. Either its sessions are logged too low (measurement), or one limit does not fit a branch with fewer, longer sessions (aggregation). Which check separates the two?",
+      "prompt": "A training centre flags trainees with fewer than three logged sessions a week. One branch is flagged three times as often: either its sessions are logged too low, or one limit does not fit its fewer, longer sessions. Which check separates the two?",
       "options": [
         "Recompute the flag rates with confidence intervals",
         "Compare logged sessions with the branch's attendance sheets",
-        "Lower the limit for that branch and see whether the gap closes",
-        "Ask the branch's trainers whether the rule seems fair"
+        "Lower that branch's limit and see if the gap closes",
+        "Ask the trainers if the rule seems fair"
       ],
       "correct": [
         1
       ],
-      "explanation": "The candidates disagree about whether the record is right. Only comparing the record with the truth can tell them apart.",
+      "explanation": "The candidates disagree about whether the record is right; only the record against the truth separates them.",
       "misconceptions": [
         "Repeats the observation with more precision: a tighter interval on the gap says nothing about its cause",
         "",
@@ -281,22 +281,22 @@
     {
       "id": "review-day2-q1",
       "type": "single",
-      "prompt": "A rule misses struggling non-Saudi students more often than Saudi students: 62% against 43%, and the interval of the difference excludes zero. What does the analyst do next?",
+      "prompt": "A vendor's training pipeline drops every row with no midterm mark: 1,244 of 18,000 rows, 7%. The vendor says the model loses little data. What does the analyst report first?",
       "options": [
-        "Propose a lower threshold for non-Saudi students",
-        "Report that the rule discriminates by nationality",
-        "Name two candidate causes and run the check on which they disagree",
-        "Leave the breakdown by nationality out of the report"
+        "The 7% overall, with its interval",
+        "The share of rows dropped in each group, before training starts",
+        "The model's accuracy on the remaining rows",
+        "Fill the missing marks with the average mark"
       ],
       "correct": [
-        2
+        1
       ],
-      "explanation": "A gap is an observation. Yesterday's check showed the cause was missing marks for bridging-year entrants, and the fix was a data feed.",
+      "explanation": "Every missing mark belongs to a bridging-year entrant. The drop removes over a third of non-Saudi students and almost no Saudi students.",
       "misconceptions": [
-        "Fixes by the column where the gap showed: separate limits by nationality treat students by a protected characteristic and may miss the real cause",
-        "Treats a clear gap as proof of unfairness in the rule itself, before any cause is established",
+        "An overall share hides who the dropped rows are: 7% of rows can be a third of one group",
         "",
-        "Hides a clear finding because it is uncomfortable: suppression is for small counts, not for results"
+        "Accuracy on the rows that remain says nothing about the students who were removed from them",
+        "Filling the marks with an average hides the gap; the marks exist in the bridging programme's own system"
       ],
       "lo": [
         "LO4"
@@ -308,275 +308,151 @@
       "timer": 30
     },
     {
-      "id": "check-documentation-q1",
+      "id": "check-proxy-q1",
       "type": "single",
-      "prompt": "The analyst decided to merge two small nationality groups in a published table. Which entry lets a reviewer trace that decision?",
+      "prompt": "A model trained on support-centre visits and one trained on the term outcome reach 1,204 and 1,267 struggling students. Which further evidence shows that the visits label is a problem?",
       "options": [
-        "\"2026-11-09. Merged groups X and Y in table T1: both had cells under 10. Approved by the registrar (data owner). Evidence: suppression log.\"",
-        "\"Merged some categories in T1 for privacy reasons. Approved.\"",
-        "A comment in the notebook cell that does the merge",
-        "\"2026-11-09. Merged X and Y in T1. Decided by the analyst.\""
+        "A significance test on the difference of 63 students",
+        "The visits model's higher accuracy on its own label",
+        "The model has no field for working hours",
+        "Its reach among struggling students who work: 18% against 56%"
       ],
       "correct": [
-        0
+        3
       ],
-      "explanation": "Date, decision, reason, a named role with the authority, and where the evidence is. Remove any one and a question in the audit has no answer.",
+      "explanation": "A proxy shows itself by group, at equal need. Cut the evaluation by the groups the label may disadvantage.",
       "misconceptions": [
-        "",
-        "Records that something happened without the reason or the authority: a reviewer cannot tell whether it was allowed",
-        "Puts the trail in code only: a comment says what the code does, not who agreed or why",
-        "Treats the analyst's own judgement as the approval: the author of a release does not approve it"
+        "The overall counts are already close; a test of their difference cannot show where the misses fall",
+        "A better fit to the visits label means the model learned visits more closely, not need",
+        "Removing the field leaves the other fields that go with working, and removes the means to check",
+        ""
       ],
       "lo": [
         "LO5"
       ],
       "day": 3,
       "session": 1,
-      "slide": "check-documentation",
+      "slide": "check-proxy",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "check-scoping-q1",
+      "id": "check-loop-q1",
       "type": "single",
-      "prompt": "A dean says: \"Get me the data on why our students are failing.\" What does the analyst ask first?",
+      "prompt": "After three terms of retraining, students without a midterm mark get 3% of contacts. Their share of need is 7%. Every recorded case is accurate. What lets the unit see their real need?",
       "options": [
-        "\"Which fields do you want in the extract?\"",
-        "\"Would you prefer a regression or a simple breakdown?\"",
-        "\"Do you mean first-year students or all students?\"",
-        "\"What do you have to decide, and by when?\""
+        "Contacts drawn by lot in each group, recorded like listed cases",
+        "Retraining on more terms of records",
+        "An audit of the accuracy of the recorded cases",
+        "Giving the group's few records a higher weight in training"
       ],
       "correct": [
-        3
+        0
       ],
-      "explanation": "The decision tells you which answer would change what the dean does, what data that needs and what is out of scope. Every other question depends on it.",
+      "explanation": "Only cases the model did not choose can show what it misses. The lottery costs about 47 reached students a term.",
       "misconceptions": [
-        "Starts with the data: the fields cannot be chosen before the purpose is known",
-        "Starts with the method: a sponsor cannot choose between analyses he has not been shown a use for",
-        "Narrows the population before knowing the decision: a useful question, asked second",
-        ""
+        "",
+        "More terms of the same records repeat the same choice; the loop does not correct itself",
+        "The records are accurate about the students they describe; the missing need is in students never seen",
+        "Weighting the existing records up still uses only the students the list chose"
       ],
       "lo": [
-        "LO6"
+        "LO5"
       ],
       "day": 3,
       "session": 2,
-      "slide": "check-scoping",
+      "slide": "check-loop",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "check-pushback-q1",
+      "id": "check-review-q1",
       "type": "single",
-      "prompt": "A dean asks for the names of students who used the counselling service, \"so lecturers can go easy on them\". Which reply is best?",
+      "prompt": "Two advisors each agreed with all of their roughly 150 cases. The unit asks whether either is rubber-stamping the list. Which evidence separates a careful reviewer from a rubber stamp?",
       "options": [
-        "\"I cannot. Counselling data is health data.\"",
-        "\"You want lecturers to support students under strain. I can give counts by department, and the service can contact lecturers for students who agree. Names would break what students were told.\"",
-        "\"I will send the list marked confidential, for department heads only.\"",
-        "\"That is a question for the data protection officer, not for me.\""
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "It names the dean's aim, offers two ways to serve it, and gives the reason in terms of students.",
-      "misconceptions": [
-        "Cites the rule and stops: the dean's aim is left unserved and he will look for another route",
-        "",
-        "Complies with a softer version: a confidential marking does not change who receives health data",
-        "Escalates without listening or offering anything: the data protection officer receives a problem the analyst could have half solved"
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": 3,
-      "session": 3,
-      "slide": "check-pushback",
-      "pool": "checkpoint",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "check-limits-q1",
-      "type": "single",
-      "prompt": "A slide for the University council will say \"Awn referred 55% of struggling students\". There is room for one more line. Which one?",
-      "options": [
-        "\"95% confidence interval: 53% to 57%.\"",
-        "\"Computed on a pseudonymised extract of 18,000 students.\"",
-        "\"It missed 45%, is unreliable for two groups, and must not be used to judge individual students.\"",
-        "\"Results should be interpreted with caution.\""
+        "Their agreement rates over a longer period",
+        "An override target of 5% for each advisor",
+        "Their catch rates on seeded cases, with time per case",
+        "The list's precision on the students they contacted"
       ],
       "correct": [
         2
       ],
-      "explanation": "The line that travels with a number should block its likeliest misuse. Here that is treating the rule as complete, as equal for all, and as a verdict on a student.",
+      "explanation": "Only cases with a known answer show whether a reviewer reads. Time per case rules out a review that is too fast to be one.",
       "misconceptions": [
-        "Spends the line on sampling uncertainty, the smallest problem here, and leaves every misuse open",
-        "Gives a method note the council cannot use: it blocks no misreading",
+        "Both agree with every case, so their agreement rates cannot separate them",
+        "An override target makes advisors override to meet it, whether or not the case is wrong",
         "",
-        "Protects the analyst rather than the reader: a general disclaimer names no limit and is skipped"
+        "The list's precision on struggling students is the same for both and says nothing about either review"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 3,
+      "slide": "check-review",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "check-pia-q1",
+      "type": "single",
+      "prompt": "The assessment is signed. The unit now wants to add the counselling register as a model input, to improve accuracy. The vendor says the model is the same. What does the analyst do?",
+      "options": [
+        "Record the change in the log; the model is unchanged",
+        "Assess again before the register is used, and send the vendor the new copy",
+        "Ask students for consent and keep the signed assessment",
+        "Use the register for a term, then assess with real results"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A new sensitive source changes the data, the sources and the impacts. The vendor, a processor, gets the new copy.",
+      "misconceptions": [
+        "The model's code is not what the assessment describes; a new sensitive source changes elements b, c, e and f",
+        "",
+        "Consent may not be the basis, and asking for it does not replace the assessment the regulation requires",
+        "Waiting a term means processing sensitive data without an assessment that covers it"
       ],
       "lo": [
         "LO6"
       ],
       "day": 3,
       "session": 4,
-      "slide": "check-limits",
+      "slide": "check-pia",
       "pool": "checkpoint",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "q-law-01",
+      "id": "q-minimise-01",
       "type": "single",
-      "prompt": "An analyst in a university's student support unit is asked by the communications office for the email addresses of students who used tutoring, to send them an offer from a private training provider. What kind of processing is this?",
+      "prompt": "A university unit cut an extract from its student registry to evaluate its own academic-support rule. A government labour-market body now asks for the same extract to plan programme places.\nRequest: all 18,000 students;\nFields: the extract's 8 fields plus the national identity number;\nPurpose: link study records to employment records;\nStorage: the body's servers inside the Kingdom.\nWhat should the analyst conclude before anything is sent?",
       "options": [
-        "Processing within the purpose the data was collected for",
-        "A new purpose: advertising, which needs the students' prior consent",
-        "A statistical use, which the law allows without consent when results are reported for groups",
-        "A transfer of data outside the Kingdom"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "The data was collected to support students. Advertising is a different purpose and needs the recipient's consent first.",
-      "misconceptions": [
-        "Treats any use inside the same organisation as the original purpose",
-        "",
-        "Treats any use of a list of people as statistics",
-        "Confuses sending to a third party with sending abroad"
-      ],
-      "lo": [
-        "LO1"
-      ],
-      "day": 1,
-      "session": 1,
-      "slide": "four-kinds",
-      "level": "understand",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-law-02",
-      "type": "single",
-      "prompt": "An analyst says: \"I am only exploring the student table to see what is in it. The rules start when I produce a result.\" Which answer is right?",
-      "options": [
-        "She is right: exploration has no purpose yet, so no rule applies",
-        "She is right, provided she deletes the notebook and its outputs when she has finished looking",
-        "She is right if the table has no names in it",
-        "She is wrong: viewing and analysing personal data is processing"
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "The law's definition of processing covers any operation on personal data, including viewing and analysing it. The purpose must exist before the first query.",
-      "misconceptions": [
-        "Believes there is a phase of work before the law",
-        "Treats deletion as undoing the processing",
-        "Treats removing names as removing the data from the law",
-        ""
-      ],
-      "lo": [
-        "LO1"
-      ],
-      "day": 1,
-      "session": 1,
-      "slide": "analysis-is-processing",
-      "level": "understand",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-law-03",
-      "type": "single",
-      "prompt": "To finish a report at home, an analyst uploads a pseudonymised extract of student records to a free online notebook service hosted in another country. Nobody else opens the file. Which rule is engaged first?",
-      "options": [
-        "The rules on transfer of personal data outside the Kingdom",
-        "None: the file is pseudonymised, and no other person opened it while it was there",
-        "Only the rule on marketing consent",
-        "Only the data subject's right of access"
+        "A secondary use by another entity: check the purpose, cut the data to the minimum, get the university's approval",
+        "The extract was already approved for the unit, so that approval also covers sending it with one added field",
+        "It is a transfer outside the Kingdom, so it needs the rules for transfers abroad first",
+        "A public entity acting in the public interest may receive it exactly as requested, with no further steps"
       ],
       "correct": [
         0
       ],
-      "explanation": "Storing personal data on servers abroad is a transfer, whoever reads it, and pseudonymised data is still personal data.",
+      "explanation": "The data was collected to teach and support students; employment planning is another purpose, asked by another entity. The General Rules for Secondary Use of Data then ask for a legitimate purpose, only the minimum data (not all 18,000 students or every field) and the approval of the source entity, here the university.",
       "misconceptions": [
         "",
-        "Treats pseudonymised data as outside the law and a transfer as needing a reader",
-        "Picks a rule by the word \"service\" instead of by what happens to the data",
-        "Confuses a duty of the controller with a right exercised by the student"
+        "Treats an approval as covering the data rather than one purpose",
+        "Confuses disclosure to an entity inside the Kingdom with a transfer abroad",
+        "Reads a listed case as removing the minimum-data and approval conditions"
       ],
       "lo": [
         "LO1"
       ],
       "day": 1,
       "session": 1,
-      "slide": "disclosure-transfer-breach",
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-law-04",
-      "type": "single",
-      "prompt": "A dean asks an analyst for the list of students in his college who have a registered health condition, for a talk about student wellbeing. What should the analyst do first?",
-      "options": [
-        "Send the list: a dean is senior enough to see it",
-        "Send the list with names replaced by student numbers, so that the dean cannot tell at a glance who is on it",
-        "Describe the request, the kind of processing and the rules engaged to the data protection officer",
-        "Refuse and delete the request"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "Health data is sensitive and was collected for another purpose. The decision belongs to the data protection officer, and a clear note lets her answer quickly.",
-      "misconceptions": [
-        "Lets seniority replace purpose and need to know",
-        "Treats a pseudonym as making health data safe to pass on",
-        "",
-        "Obstructs instead of routing: the dean's aim may be served by counts"
-      ],
-      "lo": [
-        "LO1"
-      ],
-      "day": 1,
-      "session": 1,
-      "slide": "ask-the-dpo",
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-classify-01",
-      "type": "single",
-      "prompt": "From Restricted student records an analyst produces a table of pass rates by college. Every cell counts more than 500 students. What classification does the table have?",
-      "options": [
-        "Restricted, because everything made from Restricted data keeps that level for as long as it exists",
-        "It can be Public once assessed and approved by the data owner",
-        "It has no level: tables are not data",
-        "Secret, to be safe"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "An output is classified by the impact of its own disclosure. Large aggregates harm nobody, but the owner approves the release.",
-      "misconceptions": [
-        "Believes the level is inherited and never assessed again",
-        "",
-        "Believes classification applies only to databases",
-        "Over-classifies, against the policy's principle that data is open by default"
-      ],
-      "lo": [
-        "LO2"
-      ],
-      "day": 1,
-      "session": 3,
-      "slide": "outputs-are-data",
+      "slide": "secondary-use",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
@@ -588,7 +464,7 @@
       "prompt": "An extract has student names removed and registry numbers replaced by project codes. The registrar holds the key. An analyst says the extract is anonymous and can be shared freely. What is wrong?",
       "options": [
         "Nothing: without names nobody can be identified",
-        "Nothing, as long as the analyst herself never receives the key from the registrar",
+        "Nothing, as long as the analyst never receives the key from the registrar",
         "It would be anonymous if the codes were longer",
         "It is pseudonymised: a key exists, so it is still personal data"
       ],
@@ -614,62 +490,124 @@
       "timer": 30
     },
     {
-      "id": "q-classify-03",
+      "id": "q-rights-01",
       "type": "single",
-      "prompt": "A government observatory asks a university for eleven fields about all its students, to study which programmes the labour market needs. The study needs five of the fields and only final-year students. What is the right decision?",
+      "prompt": "A verified student asks the unit for a copy of their data. The student entered through the bridging year and was referred because attendance was below 75%. The unit's inventory:\nExtract: all 18,000 students; code of project A; held by the unit;\nWorklist: 2,040 referred students; student number; advising office;\nExport: 688 students with attendance below 75%; code of project A; analyst's laptop;\nBridging file: 2,166 bridging-year students; code of project B; bridging office.\nWhich files must the answer cover?",
       "options": [
-        "Share with conditions: the five fields, final-year students, over an approved channel",
-        "Refuse: personal data never leaves the University",
-        "Share all eleven fields for all students: the requester is a government entity and the purpose is in the public interest",
-        "Share all eleven fields with the names removed"
+        "Only the worklist, because it is the one file that carries the student number",
+        "The worklist and the extract, found through the key holder's code for project A",
+        "All four files: the key holder's codes for A and B reach the coded files",
+        "Only the extract, as the master copy from which the other files were made"
       ],
       "correct": [
-        0
+        2
       ],
-      "explanation": "The purpose is legitimate, but the request fails the minimum-data test. The answer is a smaller release with conditions.",
+      "explanation": "The student is in every population: all students (extract), referred (worklist), attendance below 75% (export) and bridging year (bridging file). Coded files are still personal data, and the key holder gives the code for each project, so all four are searched.",
       "misconceptions": [
+        "Searches only for the identifier the student gave",
+        "Stops at the unit's own key and misses the copy coded with another project's key",
         "",
-        "Treats sharing as forbidden when the policy expects it for a legitimate purpose",
-        "Lets a legitimate purpose cancel the minimum-data test",
-        "Thinks removing names satisfies minimisation"
+        "Answers from the master copy and ignores the copies held elsewhere"
       ],
       "lo": [
         "LO2"
       ],
       "day": 1,
-      "session": 4,
-      "slide": "three-tests",
-      "level": "analyze",
+      "session": 2,
+      "slide": "every-copy",
+      "level": "apply",
       "pool": "practice",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "q-classify-04",
+      "id": "q-rights-02",
       "type": "single",
-      "prompt": "An analyst wants to paste twenty rows of a Restricted extract into a public generative AI assistant to get help with a pandas error. Which is the right course?",
+      "prompt": "On 18 November a student contests a midterm mark in person. The marked script shows 3.40; the registry shows 1.96. Checking the script takes five days. The wrong mark sits in three copies:\nExtract: kept by the unit;\nWorklist: sent to the advising office in October;\nTutoring list: sent to the tutoring programme on 3 November.\nWhich course of action meets the Implementing Regulation?",
       "options": [
-        "Paste them: twenty rows is too few to matter",
-        "Paste them after replacing each student code with a new random code that she makes up herself",
-        "Recreate the error with made-up rows of the same shape and paste those",
-        "Paste them and delete the conversation afterwards"
+        "Correct the extract today, keep using the rows, and tell both offices at next term's refresh",
+        "Delete the student's rows from all three copies, since a contested record may not be kept",
+        "Correct the three copies once checked, and keep the script's scan with the request log as proof",
+        "Restrict the rows while checking, correct all three copies, destroy the scan, notify both offices promptly"
       ],
       "correct": [
-        2
+        3
       ],
-      "explanation": "Only data classified Public may be entered into such a tool. The error depends on the shape of the data, not on real students.",
+      "explanation": "While accuracy is contested, processing is restricted. Supporting documents are destroyed once verification is complete. After correcting, every party the data was disclosed to is notified without undue delay: here the advising office and the tutoring programme. The answer is due by 18 December.",
       "misconceptions": [
-        "Believes the amount of data decides, not its level",
-        "Thinks re-coding changes the classification",
+        "Corrects one copy and delays notice beyond 'without undue delay'",
+        "Confuses correction with destruction",
+        "Keeps supporting documents that must be destroyed after verification",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 1,
+      "session": 2,
+      "slide": "correction-steps",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-withdraw-01",
+      "type": "single",
+      "prompt": "An optional wellbeing survey ran on explicit consent and was joined to the registry extract through a project code. Facts:\nRespondents: 1,200; results published inside the university on 15 November;\nWithdrawals: 37, received from 20 November to 5 December;\nCounselling contact list: 103 respondents who ticked \"contact me\" in the survey, sent to the counselling office; 9 of them among the 37;\nRegistry extract: rests on the university's support duties.\nWhich set of actions is correct?",
+      "options": [
+        "Recall the 15 November results, destroy the 37 answers and remove the 37 students' registry rows",
+        "Destroy the 37 answers and joined rows; keep the results and registry rows; ask counselling to destroy 9 rows",
+        "Leave the 37 answers on file but exclude them from new analyses, in case consent is given again",
+        "Destroy the 37 answers and ask counselling to destroy all 103 rows, since the list came from the survey"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Consent was the only basis for the answers, so they and the rows made from them are destroyed. Work published before the withdrawals stays lawful; the registry rows rest on another basis. Only the 9 withdrawn respondents' contact rows go; the other 94 still consent. The next refresh runs on 1,163 respondents.",
+      "misconceptions": [
+        "Treats withdrawal as undoing past lawful processing and reaching other bases",
         "",
-        "Treats deletion on the user's side as undoing the disclosure"
+        "Stops at excluding when consent was the sole basis",
+        "Extends one person's withdrawal to people who did not withdraw"
       ],
       "lo": [
         "LO2"
       ],
       "day": 1,
       "session": 3,
-      "slide": "ai-tools",
+      "slide": "what-stays",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-retain-01",
+      "type": "single",
+      "prompt": "An evaluation report was approved on 10 December 2026. The unit's rules:\nWorking files: destroy within 30 days after approval;\nBackups: cannot be edited; a destroyed file leaves them 90 days after the day it is destroyed;\nRequest log (names students): keep 5 years after each request closes.\nThe analyst destroys the working files on the last allowed day. When has the last copy of the extract left every system, and what still identifies students?",
+      "options": [
+        "9 January 2027; after that date nothing in the unit identifies a student",
+        "10 March 2027, 90 days after approval; the request log is destroyed with the working files",
+        "9 April 2027; the request log stays until five years after each request closes",
+        "9 April 2027; the request log is destroyed then too, as the evaluation is over"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "10 December plus 30 days is 9 January 2027, the day the working files go. They leave the backups 90 days later, on 9 April 2027. The request log is kept under its own rule, so it still identifies students after that date.",
+      "misconceptions": [
+        "Forgets that backups hold destroyed files",
+        "Counts the backup period from approval, not from destruction",
+        "",
+        "Ends a record kept under its own rule together with the working files"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 1,
+      "session": 4,
+      "slide": "backups",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
@@ -680,19 +618,19 @@
       "type": "single",
       "prompt": "A unit's release policy suppresses counts from 1 to 9. A draft table shows, for one college, 4 students with a registered disability out of 1,200. What does the analyst publish in that cell?",
       "options": [
+        "A suppression mark, and then checks whether the totals give it back",
         "4, because it is the true value",
         "0, so that nobody is pointed at",
-        "A suppression mark, and then checks whether the totals give it back",
         "5, rounded to the nearest five so that the published figure looks less exact than the true one"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "A count under the threshold is suppressed, and suppression is finished only when the cell cannot be recovered from the totals.",
       "misconceptions": [
+        "",
         "Believes accuracy outranks disclosure in a published table",
         "Replaces a small count with a false value",
-        "",
         "Applies an ad hoc change that the policy does not define and cannot be audited"
       ],
       "lo": [
@@ -712,19 +650,19 @@
       "prompt": "A row of a table shows: Saudi 54, non-Saudi suppressed, row total 55. What is the problem?",
       "options": [
         "There is none: the only small cell is suppressed",
+        "The suppressed cell can be found by subtraction",
         "The row total is too small to publish",
-        "The Saudi count should be rounded to 50",
-        "The suppressed cell can be found by subtraction"
+        "The Saudi count should be rounded to 50"
       ],
       "correct": [
-        3
+        1
       ],
       "explanation": "55 minus 54 gives 1. A second cell in the row, or the total, must also be suppressed: complementary suppression.",
       "misconceptions": [
         "Stops at primary suppression",
+        "",
         "Applies the threshold to the wrong cell",
-        "Reaches for rounding without seeing the actual leak",
-        ""
+        "Reaches for rounding without seeing the actual leak"
       ],
       "lo": [
         "LO3"
@@ -738,85 +676,116 @@
       "timer": 30
     },
     {
-      "id": "q-cells-03",
-      "type": "single",
-      "prompt": "In October a unit published students with a disability by college. In November it plans to publish the same table for Saudi students only. Each table alone meets the threshold of 10. What must be checked?",
-      "options": [
-        "Whether subtracting one table from the other reveals small counts of non-Saudi students",
-        "Nothing further: each of the two tables meets the threshold of 10 in every cell, which is what the policy asks",
-        "Whether the November table uses the same colours",
-        "Whether October's table can be withdrawn"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "Two safe tables can disclose together. The differencing check compares a new release with what is already out.",
-      "misconceptions": [
-        "",
-        "Checks each release alone and ignores what is already published",
-        "Mistakes presentation for disclosure control",
-        "Assumes a published table can be taken back"
-      ],
-      "lo": [
-        "LO3"
-      ],
-      "day": 2,
-      "session": 1,
-      "slide": "differencing",
-      "level": "analyze",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
       "id": "q-cells-04",
       "type": "single",
       "prompt": "A table reports that 100% of the 14 students in a small programme were referred for academic support. No count is under 10. Why can this cell still disclose something?",
       "options": [
+        "Because it tells you something about every student in the programme",
         "It cannot: 14 is above the threshold",
         "Because a percentage is always less safe to publish than the count it was computed from",
-        "Because it tells you something about every student in the programme",
-        "Because 14 is an even number"
+        "Because 14 is close to the threshold, so it should be suppressed as a precaution"
       ],
       "correct": [
-        2
+        0
       ],
       "explanation": "When everyone in a group shares an attribute, knowing someone is in the group reveals the attribute.",
       "misconceptions": [
+        "",
         "Believes the threshold is the only test",
         "Over-generalises from one case",
-        "",
-        "Guesses at a rule with no meaning"
+        "Moves the threshold up instead of seeing that a rate of 100% describes every member"
       ],
       "lo": [
         "LO3"
       ],
       "day": 2,
       "session": 1,
-      "slide": "zeros-and-hundreds",
+      "slide": "aggregates-disclose",
       "level": "understand",
       "pool": "practice",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "q-bias-01",
+      "id": "q-cells-05",
       "type": "single",
-      "prompt": "A rule refers students for support. Which rate tells you how often it fails students who needed support?",
+      "prompt": "An analyst drafts a table of students who used a counselling service, by college and gender. The table's purpose is to compare use across colleges. Draft table:\nCollege A: women 41; men 7; total 48.\nCollege B: women 33; men 12; total 45.\nCollege C: women 6; men 29; total 35.\nCollege D: women 22; men 18; total 40.\nAll colleges: women 102; men 66; total 168.\nRelease rule: no count from 1 to 9 is released.\nWhich release meets the rule and still serves the purpose?",
       "options": [
-        "The referral rate: the share of all students who are referred",
-        "The false-referral rate: the share of students who were fine at the end of term and were referred anyway",
-        "The share of referred students who are in first year",
-        "The missed rate: the share of struggling students who were not referred"
+        "Two one-way tables: users by college (48, 45, 35, 40) and users by gender (102, 66)",
+        "The two-way table with the 7 and the 6 shown as \"fewer than 10\" and every total kept",
+        "The two-way table with the 7 and the 6 suppressed, row totals removed and column totals kept",
+        "The share of women in each college (85%, 73%, 17%, 55%) printed beside each college's total"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Every cell of the two one-way tables is 10 or more and the comparison across colleges survives. The other releases give the small counts back: 48 - 41 = 7 from a row total; 66 - 12 - 29 - 18 = 7 from the men's column total; 85.4% of 48 = 41 women, so 7 men.",
+      "misconceptions": [
+        "",
+        "Treats a band as protection while the totals still give the exact count by subtraction",
+        "Removes the totals of one direction and forgets that the other direction's totals give the cell back",
+        "Believes a percentage hides a count, when the total printed beside it turns the rate back into the count"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "complementary",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-bias-05",
+      "type": "single",
+      "prompt": "A unit suspects that its card-reader attendance record is too low for students with a remote accommodation. The facts:\nStudents: 18,000 in all;\nStudents with a remote accommodation: 300;\nBudget: a hand roll call for 1,600 students.\nA colleague proposes a simple random sample of 1,600 students from all 18,000, because it is unbiased. What should the analyst propose instead?",
+      "options": [
+        "Keep the simple random sample, because an unbiased sample represents every group in its true share",
+        "Roll-call all 300 remote students and 1,300 others at random, and record both sampling rates",
+        "Roll-call 1,600 students from the two colleges with the most remote students, where the problem sits",
+        "Roll-call only the 300 remote students, since the record is suspected to be wrong only for them"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A simple random sample of 1,600 from 18,000 holds about 1,600 x 300 / 18,000 = 27 remote students, too few for a usable interval. Taking the small group in full and recording the rates gives a precise estimate for it and a comparison group; the rates let the overall figure be weighted back.",
+      "misconceptions": [
+        "Confuses an unbiased sample with one that holds enough of a small group to measure it",
+        "",
+        "Samples by convenience, so differences between colleges are mixed with the effect being checked",
+        "Drops the comparison group, so nobody can show that the gap belongs to the remote students only"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 2,
+      "session": 2,
+      "slide": "measure-not-argue",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-profile-01",
+      "type": "single",
+      "prompt": "A public employment service will train a model to rank job-seekers for a coaching programme. Before training, the analyst profiles the cleaned training table against the people the model will serve:\nAll people: population 40,000; training table 31,000.\nGroup P, aged over 50: population 6,000; training table 3,100.\nGroup Q, women: population 18,400; training table 14,570.\nGroup R, with a registered disability: population 1,200; training table 870.\nFlag rule: a share ratio under 0.8.\nWhich conclusion and next step are right?",
+      "options": [
+        "Groups P and R are flagged, since each lost more than a quarter of its rows; reweight both groups",
+        "No group is flagged, since the table keeps 77.5% of all rows; train the model as planned",
+        "Group P is flagged with a ratio of 0.67; reweight its rows by 1.5 and then train as planned",
+        "Group P is flagged with a ratio of 0.67; find which cleaning step removed older job-seekers"
       ],
       "correct": [
         3
       ],
-      "explanation": "The missed rate is computed among those who needed support. The false-referral rate is computed among those who did not.",
+      "explanation": "Share ratio = training share / population share. P: (3,100 / 31,000) / (6,000 / 40,000) = 0.10 / 0.15 = 0.67, flagged. Q: 0.470 / 0.460 = 1.02. R: 0.0281 / 0.030 = 0.94, not flagged: it lost 27.5% of its rows against 22.5% overall. Before any repair, find the step that dropped group P, because the cause decides the repair.",
       "misconceptions": [
-        "Reads volume as quality",
-        "Confuses the two kinds of error",
-        "Picks a description of the group, not an error",
+        "Compares a group's loss with a fixed figure instead of with the loss of the whole table",
+        "Lets the overall loss stand for every group, so a group's larger loss stays hidden",
+        "Patches the weight and keeps the cause, so the dropped rows and the step's defect stay out of sight",
         ""
       ],
       "lo": [
@@ -824,38 +793,39 @@
       ],
       "day": 2,
       "session": 3,
-      "slide": "two-errors",
-      "level": "understand",
+      "slide": "share-ratios",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "q-bias-02",
-      "type": "single",
-      "prompt": "A rule's missed rate is 62% for one group and 43% for another. The 95% interval of the difference runs from 12 to 25 points. In a third comparison the difference is 3 points with an interval from -4 to 10. How should the two be reported?",
+      "id": "q-profile-02",
+      "type": "multi",
+      "prompt": "A vendor cleaned 50,000 clinic appointment records for a model that predicts missed appointments. Rural patients are 10,000 of the 50,000 records. The vendor's step log:\nStep 1, drop duplicate records: rural 80 rows; urban 320 rows.\nStep 2, drop rows with no phone number: rural 1,488 rows; urban 794 rows.\nStep 3, drop travel times more than 3 standard deviations above the mean: rural 380 rows; urban 117 rows.\nThe vendor reports that 6.4% of rows were dropped. Which TWO conclusions does the log support? (Choose TWO.)",
       "options": [
-        "Both as unfairness in the rule",
-        "The first as a clear difference to investigate, the second as not distinguishable from zero",
-        "Neither of them: differences between groups of students are too sensitive to report, whatever the interval says",
-        "Only the second, because it is less sensitive"
+        "With only 6.4% of rows dropped, the training table still represents rural patients well",
+        "Steps 2 and 3 fall mostly on rural patients, while step 1 drops both groups at the same rate",
+        "Rural patients fall from 20% of the records to about 17% of the training table",
+        "Step 3 should stay, because travel times that far above the mean are faulty records"
       ],
       "correct": [
-        1
+        1,
+        2
       ],
-      "explanation": "An interval that excludes zero is a clear difference, still without a cause. One that includes zero is reported as such.",
+      "explanation": "Step 1 drops 0.8% of each group (80 of 10,000; 320 of 40,000). Step 2 drops 1,488 of 9,920 rural rows (15.0%) against 794 of 39,680 urban rows (2.0%); step 3 drops 380 of 8,432 (4.5%) against 117 of 38,886 (0.3%). The table keeps 8,052 rural and 38,769 urban rows: 8,052 / 46,821 = 17.2%, against 20% before. Long travel times are what rural patients' records look like, not faults.",
       "misconceptions": [
-        "Reports every difference as a finding and a gap as a cause",
+        "Lets the overall loss stand for every group",
         "",
-        "Hides findings because they are uncomfortable",
-        "Chooses what to report by comfort"
+        "",
+        "Treats a group's real values as outliers, so the outlier rule removes the group"
       ],
       "lo": [
         "LO4"
       ],
       "day": 2,
       "session": 3,
-      "slide": "gaps-with-intervals",
+      "slide": "outlier-is-a-group",
       "level": "analyze",
       "pool": "practice",
       "weight": 1,
@@ -867,18 +837,18 @@
       "prompt": "A referral rule that uses card-reader attendance wrongly refers many students who are allowed to attend remotely. A roll call shows their recorded attendance is far below their real attendance. Which bias type fits?",
       "options": [
         "Automation bias: staff trust the rule too much",
-        "Coverage bias: the group is missing from the data",
         "Measurement bias: the recorded value is systematically too low for the group",
+        "Coverage bias: the group is missing from the data",
         "Feedback loop bias: the referrals of one term change the attendance that is recorded in the next"
       ],
       "correct": [
-        2
+        1
       ],
       "explanation": "The students are in the data, but the instrument records them wrongly. The fix is in the recording, not in a threshold per group.",
       "misconceptions": [
         "Names a bias of use for a problem in recording",
-        "Confuses wrong values with missing people",
         "",
+        "Confuses wrong values with missing people",
         "Picks a dynamic effect with no evidence of one"
       ],
       "lo": [
@@ -893,54 +863,86 @@
       "timer": 30
     },
     {
-      "id": "q-bias-04",
+      "id": "q-bias-06",
       "type": "single",
-      "prompt": "Women are referred slightly more often than men overall, and the interval of the difference excludes zero. Inside every college the two rates are the same. What is the best conclusion?",
+      "prompt": "A clinic's rule flags a patient for a follow-up call after two missed visits in the record. The monitoring report shows a flag rate of 31% for patients over 70 against 12% for others. Some visits take place at a satellite unit; 40% of patients over 70 use it, against 2% of others. The analyst names two candidates: visits at the satellite unit are not logged (measurement), or one limit does not fit older patients (aggregation). The check:\nOver 70, satellite users: flag rate 58%.\nOver 70, no satellite use: flag rate 13%.\nOthers, satellite users: flag rate 55%.\nOthers, no satellite use: flag rate 11%.\nWhich conclusion is best supported?",
       "options": [
-        "The difference comes from which colleges women and men study in",
-        "The rule treats women unfairly, in a way that the college figures conceal",
-        "The overall figure is a calculation error",
-        "Gender should be removed from the extract"
+        "Aggregation bias: older patients need their own limit, because their flag rate is over twice the others'",
+        "Measurement bias: the gap follows satellite use, not age, so the satellite visits must reach the record",
+        "Neither candidate: both groups are flagged too often, so the limit should rise to three missed visits",
+        "No conclusion yet: the two candidates can only be separated by a model of each patient's true risk"
       ],
       "correct": [
-        0
+        1
       ],
-      "explanation": "A gap that disappears within colleges is explained by composition: the colleges have different referral rates and different mixes of students.",
+      "explanation": "Within each stratum the age groups are close (58% against 55%; 13% against 11%), while satellite use moves the rate by over 40 points in both. The overall gap comes from the 40% of older patients who use the satellite unit: 0.4 x 58 + 0.6 x 13 = 31. The repair is the satellite feed, not a limit by age.",
       "misconceptions": [
+        "Names the first candidate that fits the overall gap without reading the split",
         "",
-        "Infers treatment from an overall gap without looking inside groups",
-        "Rejects a real figure because it is surprising",
-        "Removes the field that made the check possible"
+        "Changes the rule for everyone before the cause is known",
+        "Believes a cause needs a model, when a split by the suspected mechanism already separates the candidates"
       ],
       "lo": [
         "LO4"
       ],
       "day": 2,
-      "session": 3,
-      "slide": "gap-inside-colleges",
+      "session": 4,
+      "slide": "gap-a-candidates",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-proxy-01",
+      "type": "single",
+      "prompt": "A unit proposes to train a referral model on the label \"booked a tutoring session in the app\". The analyst crosses the label with the term outcome for 9,000 students.\nStruggled: 1,100 students, 770 of them booked;\nStruggled, commute over 60 minutes: 300 students, 105 booked;\nStruggled, commute under 60 minutes: 800 students, 665 booked.\nWhat does this evidence show about the proposed label?",
+      "options": [
+        "It is acceptable, because it marks 70% of struggling students, well above chance",
+        "Nothing yet, because 300 long commuters are too few for any conclusion about the label",
+        "It misses 65% of struggling long commuters against 17% of the others, so it under-serves them",
+        "It is fair, because commuting time is not a protected characteristic under the law"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A proxy label is checked by group at equal need. Struggling long commuters book far less, so a model trained on bookings would rank them low.",
+      "misconceptions": [
+        "Accepts a proxy on its overall agreement, which hides where its misses fall",
+        "Treats a group of 300 as too small, although 35% against 83% is a large, clear gap",
+        "",
+        "Believes bias matters only for characteristics the law names"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "who-is-missed",
       "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "q-docs-01",
-      "type": "single",
-      "prompt": "Which analysis log entry lets a reviewer trace a decision six months later?",
+      "id": "q-proxy-02",
+      "type": "multi",
+      "prompt": "A vendor proposes \"two or more visits to the support centre\" as the label for a referral model.\nVendor's evaluation: the top 2,040 students include 1,204 of the 2,191 who struggled;\nAlternative label: the term outcome, recorded for every student;\nGroups the unit must check: students who work, students with a remote accommodation.\nWhich TWO checks should the analyst run before accepting the label? (Choose TWO.)",
       "options": [
-        "\"Dropped the address fields.\"",
-        "\"Dropped the address fields for privacy. Approved.\"",
-        "\"3 Nov. Dropped the address fields: the purpose does not need them. Approved by the analyst who wrote this entry.\"",
-        "\"3 Nov. Dropped the address fields: not needed for the purpose. Approved by the registrar.\""
+        "Cross the visits label with the term outcome and compute its miss rate in each group",
+        "Report the vendor's overall figure of 1,204 with a 95% interval around it",
+        "Remove the work and accommodation fields so the model cannot use them",
+        "Compare how many struggling students in each group reach the top 2,040 under each label"
       ],
       "correct": [
+        0,
         3
       ],
-      "explanation": "A traceable entry has the date, the decision, the reason and a named role with the authority to approve it.",
+      "explanation": "A proxy shows itself by group at equal need: first in how often it misses struggling students, then in whom the ranked list reaches.",
       "misconceptions": [
-        "Records the action without reason, date or authority",
-        "Names no approver who can be asked",
-        "Lets the author approve her own decision",
+        "",
+        "Adds precision to an overall figure that cannot show where the misses fall",
+        "Removing a field leaves the fields that go with it and removes the means to check",
         ""
       ],
       "lo": [
@@ -948,225 +950,132 @@
       ],
       "day": 3,
       "session": 1,
-      "slide": "analysis-log",
-      "level": "apply",
+      "slide": "choose-the-label",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "q-docs-02",
+      "id": "q-loop-01",
       "type": "single",
-      "prompt": "An analyst knows that attendance is recorded too low for one group of students. Where does that belong?",
+      "prompt": "A referral model is retrained every term on advisors' records. Need is recorded only for referred students.\nCollege A: 1,200 students, 30 referred, 20 confirmed in need;\nCollege B: 4,800 students, 600 referred, 360 confirmed in need;\nNext term: referrals are shared in proportion to confirmed needs.\nThe unit's director asks whether College A really needs so little support. What lets the analyst answer?",
       "options": [
-        "Nowhere in writing: it would weaken trust in the analysis",
-        "In the datasheet, under how the data was collected, with the size of the problem",
-        "Only in a code comment beside the line that loads the field, where the next programmer will see it",
-        "In a private note to the manager"
+        "Compare the confirmed rates, 67% in College A against 60% in B, which shows A's referrals are accurate",
+        "Draw a small share of contacts by lot in each college and record their need like listed cases",
+        "Retrain on three more terms of records so that the model has more data on College A",
+        "Give College A's 20 confirmed cases a higher weight when the model is next retrained"
       ],
       "correct": [
         1
       ],
-      "explanation": "A datasheet tells a user what is wrong with the data before they rely on it. A reader who finds the weakness alone trusts nothing else.",
+      "explanation": "Confirmed needs exist only where the model sent advisors. Contacts the model did not choose, drawn by lot, estimate need among students nobody referred.",
       "misconceptions": [
-        "Believes hiding a weakness protects the work",
+        "Reads the hit rate of referrals as the need of the whole college",
         "",
-        "Puts documentation where only the author will read it",
-        "Keeps a known limit away from the people who use the data"
+        "Expects more terms of the same records to correct a loop that produced them",
+        "Amplifies the few selected records without observing a single unreferred student"
       ],
       "lo": [
         "LO5"
-      ],
-      "day": 3,
-      "session": 1,
-      "slide": "state-the-weakness",
-      "level": "understand",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-docs-03",
-      "type": "single",
-      "prompt": "A release record carries a hash of the data file as well as a version number. What does the hash add?",
-      "options": [
-        "It encrypts the file",
-        "It makes the file anonymous, because a hash cannot be turned back into the records it was computed from",
-        "It lets anyone check that the file they hold is the one the result came from",
-        "It replaces the need for an approver"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "A version number is a claim. A hash changes if one byte changes, so it can be checked.",
-      "misconceptions": [
-        "Confuses a fingerprint with protection",
-        "Confuses a fingerprint of a file with a pseudonym for a person",
-        "",
-        "Treats a technical check as an approval"
-      ],
-      "lo": [
-        "LO5"
-      ],
-      "day": 3,
-      "session": 1,
-      "slide": "versioned-release",
-      "level": "understand",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-docs-04",
-      "type": "single",
-      "prompt": "A table with a suppressed cell is ready for release. Who should appear as approver in the log?",
-      "options": [
-        "The data owner, after a second person has checked the suppression",
-        "The analyst who built the table",
-        "\"The team\"",
-        "Nobody: the threshold rule was applied by tested code, which is more reliable than a signature"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "Release is the data owner's decision, and the check by a second person catches what the author no longer sees.",
-      "misconceptions": [
-        "",
-        "Lets the author approve her own release",
-        "Names nobody who can be asked or shown to have authority",
-        "Treats automation as approval"
-      ],
-      "lo": [
-        "LO5"
-      ],
-      "day": 3,
-      "session": 1,
-      "slide": "approver-is-a-person",
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-talk-01",
-      "type": "single",
-      "prompt": "A director says: \"Send me everything you have on the support programme.\" What does the analyst ask next?",
-      "options": [
-        "\"In which file format?\"",
-        "\"For which years?\"",
-        "\"Do you have written permission to see all of it?\"",
-        "\"What will you decide with it, and by when?\""
-      ],
-      "correct": [
-        3
-      ],
-      "explanation": "The decision tells the analyst which answer would matter, what data it needs and what is out of scope.",
-      "misconceptions": [
-        "Starts with delivery before purpose",
-        "Narrows the data before knowing the decision",
-        "Opens with a challenge instead of the sponsor's need",
-        ""
-      ],
-      "lo": [
-        "LO6"
       ],
       "day": 3,
       "session": 2,
-      "slide": "four-questions",
+      "slide": "draw-by-lot",
       "level": "apply",
       "pool": "practice",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "q-talk-02",
+      "id": "q-review-01",
       "type": "single",
-      "prompt": "A vice-rector asks for a named list of students likely to fail, for the deans. She has to decide where to place new advisors. Which reply pushes back without obstructing?",
+      "prompt": "A unit checks its advisors' review of a model's list after one term. Ten seeded cases, each one that should be removed, were placed unannounced on every advisor's worklist.\nAdvisor R1: agreed with all 160 ordinary cases, median 5 seconds, removed 1 of 10 seeded;\nAdvisor R2: agreed with all 150 ordinary cases, median 41 seconds, removed 9 of 10 seeded;\nAdvisor R3: agreed with 160 of 170 ordinary cases, median 52 seconds, removed 8 of 10 seeded.\nWhich conclusion does the evidence support?",
       "options": [
-        "\"That is against the law, so I cannot help.\"",
-        "\"I can give you struggling students by college by Sunday, which places the advisors. Names stay with each student's advisor, because a list of predicted failure can follow a student into grading.\"",
-        "\"I will send it, but please keep it confidential.\"",
-        "\"I will send the list without the scores.\""
+        "R1 and R2 both rubber-stamp the list, because each of them agreed with every ordinary case",
+        "R3 reviews best, because R3 is the only advisor who ever overrides a case on the list",
+        "The review works, because the advisors agreed with the list on about 98% of cases",
+        "R1 shows no sign of reading; R2 agrees with the list and still catches seeded errors"
       ],
       "correct": [
-        1
+        3
       ],
-      "explanation": "It serves her decision first, then names the harm in plain words. The alternative needs no names.",
+      "explanation": "Only cases with a known answer show whether a reviewer reads. Five seconds and 1 of 10 seeded cases is a rubber stamp; 9 of 10 is a careful review of a list that is usually right. Overall agreement, 470 of 480 ordinary cases (98%), cannot tell the two apart.",
       "misconceptions": [
-        "Cites a rule and offers no way to serve the decision",
-        "",
-        "Complies and relies on a request for discretion",
-        "Removes a detail and keeps the harm: the names still reach the deans"
+        "Takes full agreement alone as proof of automation bias",
+        "Treats overriding as the measure of a good review",
+        "Takes the agreement headline as evidence that the review is a real control",
+        ""
       ],
       "lo": [
-        "LO6"
+        "LO5"
       ],
       "day": 3,
       "session": 3,
-      "slide": "anatomy-of-a-no",
+      "slide": "seeded-results",
       "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "q-talk-03",
+      "id": "q-pia-01",
       "type": "single",
-      "prompt": "After the analyst offers counts by college, the sponsor still insists on the named list and says it is an instruction. What does the analyst do?",
+      "prompt": "A unit plans a model that ranks its 18,000 students every term for an advisor's contact.\nInputs: the student registry, the learning platform and the counselling register;\nProcessor: a vendor that hosts the model in the Kingdom;\nReview: an advisor checks every case before contact.\nWhat does the Implementing Regulation require before the processing starts?",
       "options": [
-        "Sends the list: an instruction ends the matter",
-        "Stops answering the sponsor's messages",
-        "Writes to the data protection officer what was asked, what was offered and the decision needed, and copies the sponsor",
-        "Asks a colleague in another unit, who has access to the same records and fewer doubts, to send the list instead"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "The decision is neither the analyst's nor the sponsor's alone. Escalating openly says whose it is.",
-      "misconceptions": [
-        "Believes seniority transfers the decision to the sponsor",
-        "Obstructs by silence",
-        "",
-        "Moves the act to someone else without changing who should decide"
-      ],
-      "lo": [
-        "LO6"
-      ],
-      "day": 3,
-      "session": 3,
-      "slide": "escalate",
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1,
-      "timer": 30
-    },
-    {
-      "id": "q-talk-04",
-      "type": "single",
-      "prompt": "A slide will say \"The rule referred 55% of struggling students\". Which added line best explains the limits to a council of non-specialists?",
-      "options": [
-        "\"It missed 45%, is less reliable for two named groups, and must not be used to judge individual students.\"",
-        "\"The 95% Wilson interval is 53% to 57%.\"",
-        "\"Results should be interpreted with caution.\"",
-        "\"The analysis used a pseudonymised extract of 18,000 student records, approved by the registrar in November.\""
+        "A written impact assessment, since it uses health data and links sources; the vendor gets a copy",
+        "Nothing more, because an advisor reviews every case, so no decision rests solely on automated processing",
+        "Explicit consent from every student, which then takes the place of a written impact assessment",
+        "An impact assessment only once a student complains, since no harm can be shown before then"
       ],
       "correct": [
         0
       ],
-      "explanation": "A limits statement blocks the likeliest misreadings: that the rule is complete, equal for all groups, and a verdict on a student.",
+      "explanation": "Article 25(1) requires an assessment for sensitive data and for linking datasets from different sources, each on its own; Article 25(3) gives the processor a copy.",
       "misconceptions": [
         "",
-        "Reports sampling uncertainty and leaves every misuse open",
-        "Offers a general disclaimer that names no limit",
-        "Gives a method note that blocks no misreading"
+        "Believes a human review removes every trigger; sensitive data and linked sources still apply",
+        "Treats consent as a substitute for the assessment the regulation requires",
+        "Treats the assessment as a response to harm instead of a step before processing"
       ],
       "lo": [
         "LO6"
       ],
       "day": 3,
       "session": 4,
-      "slide": "three-sentences",
-      "level": "analyze",
+      "slide": "which-apply",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-pia-02",
+      "type": "single",
+      "prompt": "An impact assessment rates each impact on a grid of severity and likelihood.\nGrid, high severity: unlikely gives medium, possible gives high, likely gives high;\nImpact I1: struggling students who work are not contacted and may lose a monthly stipend of SAR 990;\nEvidence: the planned list reaches 18% of them, against 56% for a list trained on the term outcome.\nWhich entry for I1 is complete and defensible?",
+      "options": [
+        "Severity high, likelihood unlikely, level medium; evidence: the vendor has tested the model carefully",
+        "Level low, because the stipend is small and students can ask for support themselves",
+        "Severity high, likelihood likely, level high; evidence: 18% reached against 56% on the outcome label",
+        "Severity high, likelihood possible, level high; evidence: the real rate is unknown before the model runs"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A rating names severity and likelihood, reads the level from the grid, and cites the evidence. The day's measurement makes \"likely\" checkable.",
+      "misconceptions": [
+        "Rates likelihood on a vendor's assurance against the measured evidence",
+        "Skips severity and likelihood and plays down a financial impact",
+        "",
+        "Ignores evidence that already exists and rates likelihood as if nothing were known"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "evidence-ratings",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1,
       "timer": 30

@@ -1,0 +1,12 @@
+[
+ {
+  "change": "Show the student's record first and the score only after the advisor records a first view.",
+  "measure": "Share of cases where the first view differs from the list, by advisor, each term.",
+  "cost": "About 20 more seconds a case: around 11 advisor-hours a term for 2,040 cases."
+ },
+ {
+  "change": "Keep 8 seeded cases per advisor every term, and require a reason for every removal and for a sample of agreements.",
+  "measure": "Catch rate on seeded cases by advisor; an advisor below 50% is retrained before the next list.",
+  "cost": "96 cases a term built by the unit, and advisors' time on cases that help no student."
+ }
+]

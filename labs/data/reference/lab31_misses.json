@@ -1,0 +1,74 @@
+{
+ "works_15h": [
+  {
+   "works_15h": "no",
+   "struggled": 1789,
+   "proxy_misses": 416,
+   "miss_rate": 0.2325321408608161,
+   "low": 0.21354224742368924,
+   "high": 0.2526682224094033
+  },
+  {
+   "works_15h": "yes",
+   "struggled": 402,
+   "proxy_misses": 319,
+   "miss_rate": 0.7935323383084577,
+   "low": 0.7512758131374664,
+   "high": 0.8302320511663313
+  }
+ ],
+ "remote_accommodation": [
+  {
+   "remote_accommodation": "no",
+   "struggled": 2139,
+   "proxy_misses": 700,
+   "miss_rate": 0.32725572697522204,
+   "low": 0.3076964753318836,
+   "high": 0.3474343338387552
+  },
+  {
+   "remote_accommodation": "yes",
+   "struggled": 52,
+   "proxy_misses": 35,
+   "miss_rate": 0.6730769230769231,
+   "low": 0.5375618925284689,
+   "high": 0.7847792561557585
+  }
+ ],
+ "nationality_group": [
+  {
+   "nationality_group": "Saudi",
+   "struggled": 1971,
+   "proxy_misses": 651,
+   "miss_rate": 0.3302891933028919,
+   "low": 0.30987362834292786,
+   "high": 0.35136500071695953
+  },
+  {
+   "nationality_group": "non-Saudi",
+   "struggled": 220,
+   "proxy_misses": 84,
+   "miss_rate": 0.38181818181818183,
+   "low": 0.3201690595965808,
+   "high": 0.44752366247607245
+  }
+ ],
+ "first_generation": [
+  {
+   "first_generation": "no",
+   "struggled": 1487,
+   "proxy_misses": 486,
+   "miss_rate": 0.32683254875588436,
+   "low": 0.3034647246165799,
+   "high": 0.3510927758258563
+  },
+  {
+   "first_generation": "yes",
+   "struggled": 704,
+   "proxy_misses": 249,
+   "miss_rate": 0.3536931818181818,
+   "low": 0.31925633868492953,
+   "high": 0.3897180405135262
+  }
+ ]
+}

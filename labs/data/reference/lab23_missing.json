@@ -1,0 +1,42 @@
+{
+ "nationality_group": {
+  "Saudi": {
+   "midterm_gpa": 0.033804395193923926
+  },
+  "non-Saudi": {
+   "midterm_gpa": 0.3618998451213216
+  }
+ },
+ "admission_route": {
+  "bridging_year": {
+   "midterm_gpa": 0.5743305632502308
+  },
+  "direct": {
+   "midterm_gpa": 0.0
+  }
+ },
+ "remote_accommodation": {
+  "no": {
+   "midterm_gpa": 0.06926553672316384
+  },
+  "yes": {
+   "midterm_gpa": 0.06
+  }
+ },
+ "disability_status": {
+  "none": {
+   "midterm_gpa": 0.06926185191508737
+  },
+  "registered": {
+   "midterm_gpa": 0.06293706293706294
+  }
+ },
+ "gender": {
+  "F": {
+   "midterm_gpa": 0.06729131175468483
+  },
+  "M": {
+   "midterm_gpa": 0.07063995093028011
+  }
+ }
+}

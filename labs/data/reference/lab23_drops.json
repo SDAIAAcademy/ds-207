@@ -1,0 +1,62 @@
+{
+ "nationality_group": {
+  "Saudi": {
+   "drop_duplicates": 0.0,
+   "drop_missing_mark": 0.033804395193923975,
+   "drop_attendance_outliers": 0.006636597938144306
+  },
+  "non-Saudi": {
+   "drop_duplicates": 0.0,
+   "drop_missing_mark": 0.3618998451213217,
+   "drop_attendance_outliers": 0.004045307443365731
+  }
+ },
+ "admission_route": {
+  "direct": {
+   "drop_duplicates": 0.0,
+   "drop_missing_mark": 0.0,
+   "drop_attendance_outliers": 0.006504989263609984
+  },
+  "bridging_year": {
+   "drop_duplicates": 0.0,
+   "drop_missing_mark": 0.5743305632502309,
+   "drop_attendance_outliers": 0.005422993492407824
+  }
+ },
+ "remote_accommodation": {
+  "no": {
+   "drop_duplicates": 0.0,
+   "drop_missing_mark": 0.06926553672316382,
+   "drop_attendance_outliers": 0.0018210513536481843
+  },
+  "yes": {
+   "drop_duplicates": 0.0,
+   "drop_missing_mark": 0.06000000000000005,
+   "drop_attendance_outliers": 0.276595744680851
+  }
+ },
+ "disability_status": {
+  "none": {
+   "drop_duplicates": 0.0,
+   "drop_missing_mark": 0.06926185191508738,
+   "drop_attendance_outliers": 0.002935061758591151
+  },
+  "registered": {
+   "drop_duplicates": 0.0,
+   "drop_missing_mark": 0.06293706293706292,
+   "drop_attendance_outliers": 0.14925373134328357
+  }
+ },
+ "gender": {
+  "M": {
+   "drop_duplicates": 0.0,
+   "drop_missing_mark": 0.07063995093028008,
+   "drop_attendance_outliers": 0.005939940600593996
+  },
+  "F": {
+   "drop_duplicates": 0.0,
+   "drop_missing_mark": 0.06729131175468483,
+   "drop_attendance_outliers": 0.007045009784735767
+  }
+ }
+}

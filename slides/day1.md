@@ -1,7 +1,7 @@
 ---
-course: "Responsible Data Practice and Conduct in Analytical Work"
+course: "Responsible Data Practice in Analytical Work"
 code: "DS-207"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -9,48 +9,47 @@ view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-207/slides/day1.html"
 ---
 
-# Responsible Data Practice and Conduct in Analytical Work
+# Responsible Data Practice in Analytical Work
 
-## Day 1: Lawful analysis
+## Day 1: Personal data in a dataset
 
-Test the request, cut the data, classify it and decide what a partner may have
+Cut the extract to its purpose, keep treating it as personal data, and carry out the rights and duties that reach it
 
-#### [day1#title] Lawful analysis
+#### [day1#title] Personal data in a dataset
 
-*SDAIA Academy · Responsible Data Practice and Conduct in Analytical Work*
+*SDAIA Academy · Responsible Data Practice in Analytical Work*
 
-Day 1: Test the request, cut the data, classify it and decide what a partner may have
+Day 1: Cut the extract to its purpose, keep treating it as personal data, and carry out the rights and duties that reach it
 
 Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · DS-207
 
-#### [day1#agenda] Lawful analysis
+#### [day1#agenda] Personal data in a dataset
 
 *Today*
 
-- **Session 1 · What the law asks of an analyst**: Name the rules a request engages, and know when to ask before touching data
-- **Session 2 · Purpose, minimisation and secondary use**: The purpose decides the fields; a new purpose is a new decision
-- **Session 3 · Classifying data and outputs**: Tables, charts and lists get a level, and the level sets the controls
-- **Session 4 · Sharing requests**: Judge a partner's request, then answer with a form of release and conditions
+- **Session 1 · Purpose, minimisation and secondary use**: The purpose decides the fields; a new purpose is a new decision
+- **Session 2 · Pseudonymised data and its rights**: A project pseudonym hides the registry number, not the student: access and correction requests still reach every row and every copy
+- **Session 3 · Withdrawal: what stops, what stays**: Withdrawal stops processing that rests on consent from now on; it does not undo lawful past work or reach data held on another basis
+- **Session 4 · Destroy or retain**: Destroy when the purpose ends, keep only what a law requires or what identifies nobody, and prove it with a log
 
-#### [day1#the-case] One unit, one rule, one analyst and a week of requests
+#### [day1#the-case] One unit, one rule, one analyst and every copy the work leaves
 
 *The case*
 
-- **Al-Qimam University**: a fictional public university, six colleges, 18,000 students
-- **The Student Success Unit** runs **Awn**, a rule that refers students to academic support
+- **A public university** (the case organisation): fictional, six colleges, 18,000 students
+- **The Student Success Unit** runs **a referral rule** that refers students to academic support
 - **You are the unit's analyst**
 - Every record is synthetic, made with a fixed seed
 
 | Role | Part in the case |
 | --- | --- |
-| Director of the unit | Decides whether to extend Awn |
-| Vice-rector for academic affairs | A sponsor |
-| Dean of engineering | A sponsor with a vague brief |
+| Director of the unit | Decides whether to extend the referral rule |
 | Registrar | Data owner of the student records |
-| Data protection officer | Decides on sensitive data and new purposes |
-| Partnerships liaison | Speaks for a government partner |
+| Data protection officer | Decides on new purposes; holds the keys |
+| Advising office | Contacts referred students |
+| Reviewer | Checks each release and each log |
 
-#### [day1#awn-rule] Awn refers a student on two signals
+#### [day1#referral-rule] The referral rule refers a student on two signals
 
 *The rule under study*
 
@@ -59,7 +58,7 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 3. **Referral** an advisor contacts the student
 
 - **18,000** students this term
-- **2,040** referred by Awn
+- **2,040** referred by the rule
 - **2,191** ended the term struggling
 
 #### [day1#setup-check] Prove your setup in two minutes
@@ -71,146 +70,19 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 
 > **What you need.** Python and pandas. No lab calls a model, needs a key or downloads anything beyond the repository.
 
-#### [day1#from-fn106] The pre-work gave you the instruments; this course is about using them at a desk
+#### [day1#from-fn106] You met the law in FN-106; here you apply it to one dataset and its copies
 
 *Where you start*
 
-- **You know.** The PDPL's vocabulary, the four classification levels, the eight sharing principles, what a pseudonym does and does not hide.
-- **You practise here.** Testing a request, cutting an extract, classifying outputs, releasing tables, comparing groups, documenting, saying no with an alternative.
-- **Later, in DS-309.** Measured re-identification risk, differential privacy, synthetic data, fairness audits of models, model cards.
+- **You met in FN-106.** The Personal Data Protection Law (PDPL), lawful bases, the rights and the 30-day answer, retention, a keyed-hash pseudonym.
+- **You do here.** Cut an extract, answer requests, handle a withdrawal, end every copy.
+- **Later, in DS-309.** Measured re-identification risk, privacy-preserving release, fairness metrics of models.
 
-### Session 1: What the law asks of an analyst
+### Session 1: Purpose, minimisation and secondary use
 
-#### [day1#s1] What the law asks of an analyst
+#### [day1#s1] Purpose, minimisation and secondary use
 
 *Session 1*
-
-- Name the PDPL rules an analysis request engages, from lawful basis to transfer
-- Distinguish analysis inside the collection purpose from a new purpose, a disclosure and a transfer
-- Decide which requests go to the data protection officer before any data is touched
-
-#### [day1#analysis-is-processing] Every step of an analysis is "processing" in the law
-
-*The first idea*
-
-- The PDPL's definition lists **collecting, storing, linking, using, disclosing, sharing, publishing and destroying**
-- A query, a join, a chart and an email attachment are each on that list
-- The **University is the controller**: it sets the purpose. You act for it
-- So the question is never "is this analysis?" but **"which rules does this step engage?"**
-
-- **At Al-Qimam.** Pulling 30 columns "to have a look" is collecting and storing. Joining the counselling register is linking. Sending a table to a dean is disclosing inside the controller; sending it to the Observatory is disclosing outside it.
-
-#### [day1#four-kinds] Four kinds of request, four gates
-
-*Sort the request first*
-
-| The request is | The gate | In the case |
-| --- | --- | --- |
-| Inside the collection purpose | The purpose students were told | Does Awn reach struggling students? |
-| A new internal purpose | Only the cases Article 10 lists | A dean wants names with counselling visits |
-| A disclosure to another entity | Only the cases Article 15 lists | The Observatory wants records |
-| A transfer outside the Kingdom | Article 29 and the transfer regulation | An upload to a notebook service abroad |
-
-> **Method.** Name the kind before you argue about the data. The kind tells you which article to open.
-
-#### [day1#lawful-basis] A university's analysis rarely rests on consent
-
-*Lawful basis*
-
-- Consent is the default, and Article 6 lists cases that need none
-- **An agreement the student is party to**, or another law: enrolment, teaching, assessment, support
-- **Legitimate interest** of the controller: never for sensitive data
-- **Advertising** sent to a person needs prior consent, whatever else is true
-
-> **What goes wrong.** "They agreed to the terms at registration" used as a basis for anything. The basis covers the purposes in the notice. A new purpose needs its own gate.
-
-#### [day1#statistics-without-consent] Statistics without consent are allowed, on four duties
-
-*The analyst's own article*
-
-- **The law allows it when.** the data does not specifically identify the person, or the evidence of identity is destroyed before the data is disclosed (not for sensitive data), or another law or an agreement requires it.
-
-1. State the purpose in the **record of processing**
-2. Collect only the **minimum** the purpose needs
-3. **Pseudonymise** wherever the purpose can still be met
-4. Make sure the work has **no negative impact** on the people in the data
-
-#### [day1#sensitive-data] Health data sits in three ordinary-looking columns
-
-*Sensitive data*
-
-| Column | Why it is health data |
-| --- | --- |
-| `disability_type` | A health condition, stated |
-| `counselling_visits` | A health service received |
-| `advisor_note` | Free text: surgery, treatment, a hearing aid |
-
-- The PDPL's sensitive kinds include **health data**, ethnic origin, beliefs, criminal and biometric data
-- Health data: access for the **fewest staff** who need it to provide the service
-- Legitimate interest never covers it
-- A **registered or none** flag is still health data
-
-#### [day1#rights-and-retention] A student can ask what you hold, and the extract has an end date
-
-*Rights and retention*
-
-- **Rights:** to be informed, to access, to get a copy, to correct, to have data destroyed when no longer needed
-- The University answers within **30 days**
-- **Retention:** destroy personal data when the purpose is met; data that no longer identifies anyone may be kept
-
-- **What this means at your desk.** Know where every copy of an extract is. Give each extract a destruction date in the log. Keep the pseudonym key in the unit, so a student's rows can be found for an access request and nowhere else.
-
-#### [day1#disclosure-transfer-breach] Three words that are not synonyms: disclosure, transfer, breach
-
-*When data leaves*
-
-- **Disclosure.** Someone outside the controller gets access. Allowed only in listed cases, such as a public entity asking for a public-interest purpose.
-- **Transfer.** The data is processed outside the Kingdom. Needs an adequate level of protection or approved safeguards, and the minimum data.
-- **Breach.** Access nobody allowed: a lost laptop, a file sent to the wrong list. The University notifies the authority within 72 hours where harm is expected.
-
-> **Your part in a breach.** Tell the data protection officer at once. The 72 hours run from when the University knows, and you are the University.
-
-#### [day1#ask-the-dpo] The analyst prepares the decision; the data protection officer owns the hard ones
-
-*Who decides*
-
-- She monitors how the law is applied and supervises impact assessments
-- She receives data subjects' requests and reports breaches
-- She keeps the **record of processing** up to date
-
-- **Rule of thumb.** Inside the collection purpose: proceed, minimise, record. Anything else (a new purpose, sensitive data, a disclosure, a transfer, advertising): to her **before** any data is touched, with your note attached.
-
-#### [day1#check-kind-of-request] Which gate does this request pass through?
-
-*Checkpoint*
-
-**Question:** The alumni office asks the analyst for the grade averages of last year's graduates, to invite the top tenth to a paid executive programme run with a private partner. Which rule decides the answer?
-
-- A. Purpose limitation is satisfied, because the data stays inside the University
-- B. The sensitive-data rule, because grades are sensitive data
-- C. Purpose limitation and marketing consent: a new purpose that is advertising
-- D. The disclosure rule, because the alumni office is another entity
-
-#### [day1#lab-1-1] Five requests, which rules
-
-Lab 1.1 · 25 min
-
-Map five requests to the PDPL principles they engage, and write the note that says so for one of them.
-
-[D1_1_five_requests.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_1_five_requests.ipynb)
-
-- [ ] Read the five requests and the privacy notice (4 min)
-- [ ] Name the kind of processing each request is (5 min)
-- [ ] Mark the rules each request engages (8 min)
-- [ ] Flag the requests that go to the data protection officer (3 min)
-- [ ] Write the note for one request (5 min)
-- [ ] ✱ Stretch: Add a sixth request: a student asks for a copy of her data used in the analysis
-
-### Session 2: Purpose, minimisation and secondary use
-
-#### [day1#s2] Purpose, minimisation and secondary use
-
-*Session 2*
 
 - Write a purpose precise enough to decide each field against
 - Cut an extract to the fields the purpose needs, keeping, coarsening or dropping each with a reason
@@ -220,23 +92,22 @@ Map five requests to the PDPL principles they engage, and write the note that sa
 
 *Purpose*
 
-- **Too loose to decide anything.** "Understand student success." Every one of the 30 columns might help with that.
-- **Precise enough to cut with.** "Evaluate whether Awn's referrals in term 1 reached the students who ended the term struggling, by college and level, to decide whether to extend the rule."
+- **Too loose to decide anything.** "Understand student success." Every one of the 30 columns might help.
+- **Precise enough to cut with.** "Evaluate whether the referral rule's term 1 referrals reached the students who ended it struggling, by college and level, to decide on extending it."
 
 - It names the **decision**, the **population**, the **measure** and the **breakdown**
-- The law: collect for purposes directly related to the controller's own, and process only for those
 
 #### [day1#keep-coarsen-drop] Every field gets one of three verdicts
 
 *Minimisation*
 
-- **Keep.** The purpose needs it as it is: the rule's inputs, its output, the outcome, the breakdown.
-- **Coarsen.** The purpose needs a rougher form: a band for a date, a flag for a grade, a pseudonym for a student number.
+- **Keep.** The purpose needs it as it is.
+- **Coarsen.** The purpose needs a rougher form: a band, a flag, a pseudonym.
 - **Drop.** The purpose does not need it. "It might be useful" is not a need.
 
-> **The legal test.** Content limited to the minimum necessary for the purpose, and nothing that identifies a person once the purpose is achieved.
+> **The legal test.** Content limited to the minimum necessary for the purpose.
 
-#### [day1#thirty-to-eight] The Awn evaluation needs 8 of the registry's 30 columns
+#### [day1#thirty-to-eight] Evaluating the rule needs 8 of the registry's 30 columns
 
 *From the lab's run*
 
@@ -248,44 +119,29 @@ Map five requests to the PDPL principles they engage, and write the note that sa
 
 - **Kept:** college, level, admission route, attendance, midterm mark, referral, outcome
 - **Coarsened:** the student number, into a project pseudonym
-- **Dropped:** names, identity numbers, contacts, addresses, bank accounts, health fields, notes, and the exact term grade
+- **Dropped:** identity, contact, health, bank and free-text fields, and the exact term grade
 
-#### [day1#free-text] Pattern rules find the identifiers that have a shape, and miss the rest
+#### [day1#free-text] Pattern rules find identifiers that have a shape, and miss the rest
 
 *Personal data detection*
 
-| In 2,400 advisor notes | Notes | Found by a pattern? |
+| In 2,400 advisor notes | Notes | Pattern finds it? |
 | --- | --- | --- |
 | A mobile number | 180 | Yes |
 | An identity number | 70 | Yes |
 | A health remark | 210 | No |
 | Another student's name | 80 | No |
 
-```python
-re.search(r"\b05\d{8}\b", note)     # phone
-re.search(r"\b[12]\d{9}\b", note)   # identity
-```
-
 > **So.** A free-text column is dropped whole, not cleaned. Detection tools (regular expressions, Presidio) lower the risk; they do not certify a text.
-
-#### [day1#pseudonym-is-personal] "Anonymised" has a legal meaning, and your extract does not meet it
-
-*A word used loosely*
-
-- **Pseudonymised.** Identifiers replaced by a code. Someone holds the key, and each row is still one student. **Still personal data.** Every rule still applies.
-- **Anonymised.** Re-identification is **impossible**, the controller has assessed that, and keeps assessing it as methods change. Only then is it no longer personal data.
-
-> **At your desk.** Say "pseudonymised extract". Use a keyed hash with a key for this project only, so two extracts cannot be joined.
 
 #### [day1#secondary-use] A new purpose for old data is a new decision
 
 *Secondary use*
 
 - **Secondary use:** using data for a purpose other than the one it was collected for
-- The PDPL allows it only in listed cases: consent, a public entity acting in the public interest, data that no longer identifies anyone, and a few more
-- The **General Rules for Secondary Use of Data** govern requests between entities for the public interest or for research
+- Allowed only in listed cases, such as consent or a public entity acting in the public interest
 
-- **What the Rules ask of an applicant.** A legitimate purpose that is not profit-seeking. Only the minimum data for it. A request to the entity that is the source of the data, or proof of its approval. A rejection must give its reasons.
+- **The General Rules for Secondary Use of Data.** For requests between entities: a legitimate purpose that is not profit-seeking, the minimum data, and the source entity's approval.
 
 #### [day1#minimisation-log] The cut is a decision, so it leaves a log
 
@@ -293,31 +149,31 @@ re.search(r"\b[12]\d{9}\b", note)   # identity
 
 | Field | Decision | Reason |
 | --- | --- | --- |
-| `student_id` | coarsen | A project pseudonym keeps one row per student without the registry number |
-| `admission_route` | keep | Bridging-year entrants have no midterm mark; needed to read the rule's result |
+| `student_id` | coarsen | A project pseudonym keeps one row per student |
+| `admission_route` | keep | Bridging-year entrants have no midterm mark |
 | `term_gpa` | drop | The outcome flag already says struggled or not |
-| `advisor_note` | drop | Free text: cannot be checked field by field |
+| `advisor_note` | drop | Free text cannot be checked field by field |
 
-> **Who reads it.** The data owner who approves the extract, the reviewer who audits it, and you, six months later.
+> **Who reads it.** The data owner, the reviewer, and you, six months later.
 
 #### [day1#check-minimise] Which extract fits the purpose?
 
 *Checkpoint*
 
-**Question:** Purpose: "report the share of first-year students who end the term struggling, by college". Which extract is the minimum that serves it?
+**Question:** Purpose: "report the share of first-year students who end the term struggling, by college". Which extract is the minimum?
 
 - A. A pseudonym, the college, the level and the outcome flag, for first-year students
-- B. The same, plus the student number and email in case a college wants to follow up
+- B. The same, plus the student number and email in case a college follows up
 - C. The college, the level, the exact term grade and the date of birth
-- D. The college, the level and the outcome flag for all 18,000 students, filtered later
+- D. The college, the level and the outcome flag for all 18,000 students
 
-#### [day1#lab-1-2] Cut the extract
+#### [day1#lab-1-1] Cut the extract
 
-Lab 1.2 · 25 min
+Lab 1.1 · 25 min
 
 Cut an extract to the fields the purpose needs, recording why, and find the identifiers hiding in free text.
 
-[D1_2_cut_extract.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_2_cut_extract.ipynb)
+[D1_1_cut_extract.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_1_cut_extract.ipynb)
 
 - [ ] Read the purpose and the 30 columns of the registry (3 min)
 - [ ] Decide keep, coarsen or drop for each field, with a reason (8 min)
@@ -326,263 +182,409 @@ Cut an extract to the fields the purpose needs, recording why, and find the iden
 - [ ] Write the minimisation log (3 min)
 - [ ] ✱ Stretch: Decide the fields again for a second purpose, the partner's study, and say what makes it a secondary use
 
-### Session 3: Classifying data and outputs
+### Session 2: Pseudonymised data and its rights
 
-#### [day1#s3] Classifying data and outputs
+#### [day1#s2] Pseudonymised data and its rights
+
+*Session 2*
+
+- Explain why a pseudonymised extract is still personal data, and what would make it anonymous
+- Find a requester's rows in the extract and in every file made from it, through the holder of the key
+- Answer an access request and a correction within the deadline: restrict while checking, correct, and notify those who received the data
+
+#### [day1#pseudonym-is-personal] "Anonymised" has a legal meaning, and your extract does not meet it
+
+*A word used loosely*
+
+- **Pseudonymised.** Identifiers replaced by a code. Someone holds the key, and each row is still one student. **Still personal data.**
+- **Anonymised.** Re-identification is **impossible**, the controller has assessed that, and keeps assessing it. Only then is it no longer personal data.
+
+> **At your desk.** Say "pseudonymised extract". Every right still applies.
+
+#### [day1#key-finds-rows] The key that keeps it personal data is also how you find a student's rows
+
+*The other side of the key*
+
+1. **Request** a student number, verified
+2. **Key holder** the officer's office computes the project code
+3. **Rows** found in every file that uses that code
+
+> **Separation.** The analyst never holds the key. The key holder answers one lookup per request.
+
+#### [day1#every-copy] Every copy made from the extract holds the student's rows
+
+*Where the rows are*
+
+| Copy | Identifier | Held by |
+| --- | --- | --- |
+| Analysis extract | project code | the unit |
+| Advisor worklist | student number | advising office |
+| Low-attendance export | project code | analyst's laptop |
+| Bridging-year rows | another project's code | bridging programme office |
+| Engineering tutoring list | student number | tutoring programme |
+
+#### [day1#what-requests-ask] Each request turns into work on the data
+
+*From right to task*
+
+| Request | The analyst's work | Today |
+| --- | --- | --- |
+| Access | Find the rows in every copy; send a readable copy | Session 2 |
+| Correction | Restrict, verify, correct every copy, notify | Session 2 |
+| Consent withdrawal | Stop what rests on consent; keep the rest | Session 3 |
+| Destruction | Destroy, or keep with a reason | Session 4 |
+
+#### [day1#access-copy] An access answer is a readable copy of the student's data, and only theirs
+
+*Access*
+
+- A commonly used electronic format; printed if feasible
+- One row per file that holds the student, with who holds it
+- No data that identifies another person
+
+- **Our practice.** Leave out the project codes. They are internal keys, not the student's data, and they teach readers what a code looks like.
+
+#### [day1#another-student] A remark in the requester's worklist row names a second student
+
+*The rows of one student mention another*
+
+- **In the worklist.** "Attends with S017078; both missed the lab sessions in week 6."
+- **In the answer.** "Attends with [another student]; both missed the lab sessions in week 6."
+
+> **The rule.** Access must not adversely affect others' rights or disclose data that identifies another individual.
+
+#### [day1#correction-steps] A contested mark: restrict, verify, correct, notify
+
+*Correction*
+
+1. **Restrict** keep the rows, stop using them
+2. **Verify** check the evidence, then destroy it
+3. **Correct** in every copy
+4. **Notify** each party it was disclosed to
+
+> **In the lab.** Recorded 1.96, the marked script shows 3.40. Three copies hold the mark; two of them went to other offices.
+
+#### [day1#correction-ripples] A corrected mark changes what the analysis says
+
+*After the correction*
+
+**1.96 → 3.40** midterm mark, corrected
+
+- With the right mark and 80% attendance, the rule would not have referred this student
+- The referral happened; its record stays true
+- The evaluation now counts one referral caused by a recording error
+
+#### [day1#deadlines] Thirty days, one extension, and every request recorded
+
+*Deadlines*
+
+- **16 Nov** access request received
+- **16 Dec** answer due, 30 days
+- **15 Jan** latest, with one extension
+
+> **The extension.** Up to 30 more days, for disproportionate effort or many requests, told to the student in advance with the reason.
+
+#### [day1#identity-check] A caller with the right details is not a verified requester
+
+*Who is asking*
+
+- **The call.** A parent asks why an adult student was referred and what her marks are. The parent knows her number and birth date.
+- **The answer.** No data given. Explain how the student can ask through a verified channel. Log the call.
+
+#### [day1#request-log] The request log shows each right was answered on time
+
+*The evidence*
+
+| Id | Received | Kind | Identity | Due | Outcome |
+| --- | --- | --- | --- | --- | --- |
+| RQ-01 | 16 Nov | access | portal | 16 Dec | Copy from 4 files |
+| RQ-02 | 18 Nov | correction | student card | 18 Dec | 3 copies corrected, 2 offices told |
+| RQ-03 | 19 Nov | access by another | not verified | 19 Dec | Refused, channel explained |
+
+#### [day1#check-rights] Where do you look for the student's rows?
+
+*Checkpoint*
+
+**Question:** A verified student asks for their data. The extract uses a project code; a copy sent to another office used a second code. What do you search?
+
+- A. Only the files that carry the student number
+- B. The student number and the evaluation's code, in every file
+- C. Every file in the inventory, with the key holder's code for each project
+- D. The unit's own files; the other office answers for its copy
+
+#### [day1#lab-1-2] Access and correction through the key
+
+Lab 1.2 · 25 min
+
+Find one student's rows in five files through the key holder, answer an access request and carry out a correction with its notices.
+
+[D1_2_rights_requests.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_2_rights_requests.ipynb)
+
+- [ ] Read the three requests and the inventory of copies (4 min)
+- [ ] Find the requester's rows through the key holder's lookup (6 min)
+- [ ] Answer the access request without disclosing another student (5 min)
+- [ ] Restrict, verify and correct a contested mark, then list who to notify (6 min)
+- [ ] Log each request with its dates and deadline (4 min)
+- [ ] ✱ Stretch: A correction changes a count in a table that was already released: decide whether the release is reissued, and log why
+
+### Session 3: Withdrawal: what stops, what stays
+
+#### [day1#s3] Withdrawal: what stops, what stays
 
 *Session 3*
 
-- Classify a dataset or an output with the impact questions of the Data Classification Policy
-- Apply the highest-level rule to combined data and say when an aggregate can be Public
-- Name the control each level requires, including what may be entered into an AI tool
+- Tell which datasets of an analysis rest on consent and which rest on another legal basis
+- Apply a withdrawal to the next run of an analysis, to the files that hold the student's rows and to the parties who received them
+- Explain why results computed before the withdrawal stay lawful, and what changes at the next refresh
 
-#### [day1#outputs-are-data] A table, a chart and a list are data, and each needs a level
+#### [day1#survey-case] An optional survey, run on consent, linked to the extract
 
-*The idea of this session*
+*The case*
 
-- The policy covers all data a public entity **receives, produces or manages**, in any form
-- An output does **not inherit** the level of its source
-- Classify **when you create it**: until someone does, it is treated as Restricted
+- **1,200** students answered
+- **15 Nov** first results published
+- **37** withdrew, from 20 Nov
 
-- **In the Awn evaluation.** One Restricted registry produces a Restricted extract, a Restricted worklist, a Restricted draft table and, after approval, a Public table of referral rates by college.
+- Wellbeing score, stress and sleep: health-related, so consent was explicit
+- Answers joined to college and referral through the project code
 
-#### [day1#four-levels-recap] The level follows the impact of disclosure
+#### [day1#basis-per-file] Withdrawal reaches what rests on consent, file by file
 
-*Recap from the pre-work*
+*First question*
 
-| Level | Impact | What it looks like at a university |
+| File | Basis | Withdrawal reaches it? |
 | --- | --- | --- |
-| Top Secret | High | Not in a student-success unit |
-| Secret | Medium | Not in a student-success unit |
-| Restricted | Low | Student records, the extract, a named worklist, a draft with small cells |
-| Public | None | The timetable, a released table of rates by college |
+| Survey answers | consent | Yes |
+| Answers joined to the extract | made from the answers | Yes |
+| Counselling contact list | consent | Yes |
+| Analysis extract | support duties | No |
+| Published report | identifies nobody | No |
+| Drive backup | copies | Follows its files |
 
-> **Why not Secret?** The policy rates the disclosure of an individual's personal information as a low impact. Low impact leads to Restricted or Public.
+#### [day1#what-stops] From the withdrawal on, consent-based processing stops
 
-#### [day1#low-impact-route] Low impact needs two more questions
+*What stops*
 
-*Restricted or Public?*
+- Stop without undue delay
+- Consent was the only basis for the answers, so they are **destroyed**, not only skipped
+- Files made from them go with them
 
-1. **Impact is low** harm to individuals is limited and short-term
-2. **Would disclosure conflict with a law?** Yes: Restricted
-3. **Do the benefits of openness outweigh the harm?** Yes: Public. No: Restricted
+> **Not enough.** A filter in the notebook leaves the rows on the drive.
 
-- **The extract.** Rows about single students. Disclosure would break the PDPL. Restricted at the first question.
-- **Rates by college.** Nobody is identified, no law is broken, publishing helps students and the public. Public.
+#### [day1#what-stays] Work done before the withdrawal stays lawful
 
-#### [day1#highest-level] A joined file takes the highest level of its parts
+*What stays*
 
-*Combined data*
+- **The published report.** Published 15 Nov, before every withdrawal. It is not recalled.
+- **The registry extract.** Rests on another basis. The student's row stays; only the survey link goes.
 
-1. **Timetable** Public
-2. **joined to the registry** Restricted
-3. **Attendance by time of day, per student** Restricted
+#### [day1#consent-design] Ask for consent only where consent is the basis
 
-- The policy's fourth principle: the **highest level of protection** for an integrated dataset
-- The reverse also happens: an **aggregate** of Restricted rows can be Public
-- So the level is set for each output, by what that output would reveal
+*A design lesson*
 
-#### [day1#controls-by-level] The level tells you how to mark, open, store, send and end the data
+- **Consent you do not need.** If the registry data were also put "on consent", a withdrawal would seem to reach the referral rule itself.
+- **Consent that fits.** An optional survey the student may refuse with no effect on their studies.
 
-*Controls*
+#### [day1#next-refresh] New figures are computed on 1,163 respondents
 
-| Control | Restricted item | Public item |
+*The next refresh*
+
+| Figure | Published | Refresh |
 | --- | --- | --- |
-| Protective marking | Marked on the file and in the email | None needed |
-| Access | Need to know, least privilege | Open |
-| Storage | Not left unattended; encrypted | Anywhere |
-| Sharing | An agreed secure channel | Any channel |
-| Retention and disposal | On the schedule, disposal logged | On the schedule |
-| Before release | Second-person check, owner's approval | Done |
+| Mean wellbeing, referred | 5.36 | 5.35 |
+| Mean wellbeing, not referred | 6.49 | 6.51 |
+| High stress, Computing | 20.4% | 21.4% |
 
-#### [day1#ai-tools] Only Public data goes into a generative AI tool
+> **Small is not the reason.** The report stays because it was lawful when made.
 
-*What may go into AI tools*
+#### [day1#as-easy] Withdrawing must be as easy as consenting
 
-**Analyst:** Here are 200 rows of the extract. Summarise the patterns by college.
+*How they withdrew*
 
-**Hosted assistant (weak example):** Happy to help. I have stored your file...
+- **16** at the advising desk
+- **12** in the survey portal
+- **9** by email
 
-- Government employees enter **nothing classified Restricted or higher**, and nothing unclassified
-- A pseudonymised extract is Restricted: **no**
-- A released table of rates: **yes**
-- Asking for **code** without pasting data: yes
+> **So.** A desk request counts the day it is made. Nobody is sent back to the form.
 
-#### [day1#who-classifies] You propose a level; the data owner classifies; a reviewer checks
+#### [day1#notify-recipients] Tell each recipient, and ask it to destroy the rows
 
-*Roles and time*
+*Data that left the unit*
 
-1. **Analyst** proposes a level and controls for each output
-2. **Data owner** (the registrar) classifies
-3. **Reviewer** in the data management office checks within a month
+- **Counselling service.** Received 103 contact rows; 9 belong to students who withdrew. Ask it to stop and destroy them, and to confirm.
+- **Drive backup.** Not edited. The destroyed answers age out on its 90-day cycle.
 
-> **Levels change.** Set the trigger when you classify: "Restricted until the release is approved", "Public from the publication date". Record it in the register.
+#### [day1#withdrawal-log] One log line per withdrawal
 
-#### [day1#check-classify-output] What level is this output today?
+*The evidence*
+
+| Respondent | Received | Channel | Answers | Counselling |
+| --- | --- | --- | --- | --- |
+| W0031 | 20 Nov | survey portal | destroyed | not held |
+| … | … | … | … | … |
+| **37 lines** | 37 destroyed | 9 asked to destroy |  |  |
+
+#### [day1#check-withdraw] What does a withdrawal change?
 
 *Checkpoint*
 
-**Question:** You compute a table of registered-disability counts by college and nationality group from the pseudonymised extract. Two cells are under 10 and one is 1. Nobody has reviewed it. What is its level now?
+**Question:** A respondent withdraws after the report is published. The student also has a row in the registry extract. What changes?
 
-- A. Public, because it is an aggregate with no names
-- B. Restricted, because every output of a Restricted source stays Restricted
-- C. Secret, because it contains health data
-- D. Restricted, because a cell of 1 can single out a student, until it is suppressed and checked
+- A. The report is recalled and the extract row is deleted
+- B. The survey answers are destroyed; the report and the extract row stay
+- C. The answers are excluded from new analyses but kept on file
+- D. The answers are destroyed and the extract row too
 
-#### [day1#lab-1-3] Classify and control
+#### [day1#lab-1-3] Thirty-seven withdrawals
 
 Lab 1.3 · 25 min
 
-Classify four datasets and three outputs and name each control.
+Apply 37 consent withdrawals to a survey linked to the extract: what stops, what is destroyed, who is told, and which numbers change.
 
-[D1_3_classify_control.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_3_classify_control.ipynb)
+[D1_3_consent_withdrawal.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_3_consent_withdrawal.ipynb)
 
-- [ ] Run the impact questions on the four datasets (7 min)
-- [ ] Classify the three outputs (6 min)
-- [ ] Apply the highest-level rule to a joined file (3 min)
-- [ ] Name the controls for each item (6 min)
-- [ ] Decide what may be entered into an AI tool (3 min)
-- [ ] ✱ Stretch: Set a declassification trigger for the referral table and say who approves it
+- [ ] Sort the study's files by their legal basis (4 min)
+- [ ] Remove the withdrawn students from the consent-based files and rerun the analysis (7 min)
+- [ ] Decide which released numbers stay and which change at the next refresh (6 min)
+- [ ] List the recipients to notify and the destruction requests to send (4 min)
+- [ ] Log the withdrawals with their dates (4 min)
+- [ ] ✱ Stretch: One withdrawing student is also in the registry extract used to evaluate the referral rule: decide what the withdrawal changes there
 
-### Session 4: Sharing requests
+### Session 4: Destroy or retain
 
-#### [day1#s4] Sharing requests
+#### [day1#s4] Destroy or retain
 
 *Session 4*
 
-- Assess a sharing request against the tests of the Data Sharing Policy and the rules for secondary use
-- Choose the form of release: record level, pseudonymised or aggregate
-- Draft approval conditions under the policy's control headings and name who signs
+- Decide for each copy of an analysis whether to destroy it, retain it until a stated date, or keep it because it identifies nobody
+- Find the copies an analysis leaves behind: extracts, notebook outputs, exports, attachments and backups
+- Write destruction log entries that a reviewer can check
 
-#### [day1#sharing-is-expected] The policy expects you to share, and tells you how
+#### [day1#purpose-ends] When the purpose is met, the data that served it goes
 
-*The starting point*
+*The end of a purpose*
 
-- Its first principle is a **data sharing culture**: entities share what they produce
-- The other seven principles are the conditions: legitimate purpose, authorised access, transparency, accountability, security, ethical use, one source of truth
-- For personal data the **PDPL's disclosure cases** apply on top
+**10 Dec** evaluation report approved
 
-- **The analyst's part.** You will be the person who knows what the data contains. You prepare the assessment and the conditions. The data management office decides, with the data protection officer.
+- Destroy without undue delay once the data is no longer needed for its purpose
+- Every copy, including backups
 
-#### [day1#parties-and-route] A request has three roles and one front door
+#### [day1#reasons-to-keep] Three reasons a copy may outlive the purpose
 
-*Parties and route*
+*The exceptions*
 
-| Role | In the case |
+- **It identifies nobody.** Released, checked aggregates may be kept.
+- **A rule sets a period.** Keep for that period or until the purpose is met, whichever is longer, then destroy.
+- **A court case.** Keep what is closely related until the procedure ends.
+
+#### [day1#three-verdicts] Every copy gets one of three verdicts
+
+*Twelve copies*
+
+- **7** destroy
+- **2** retain for a set period
+- **3** keep: identifies nobody
+
+- **Retain:** the advisor worklist (records schedule) and the request log (five years)
+- **Keep:** the released table, the report and the minimisation log
+
+#### [day1#working-files] Working files are the copies nobody thinks of as data
+
+*What goes*
+
+| Copy | Why it is personal data |
 | --- | --- |
-| Data requester | Masarat Labour Market Observatory |
-| Data sharing entity | Al-Qimam University |
-| Data source entity | The University for marks; another entity for identity numbers |
+| Analysis extract | Pseudonymised rows |
+| Low-attendance export | Pseudonymised rows |
+| Evaluation notebook | Prints 20 rows in its outputs |
+| Emailed draft table | Small cells, in two mailboxes |
 
-- The front door is the **data management office**, never an analyst's inbox
-- Requests for analytical purposes go to the **National Data Bank** first
-- Between government entities: the **controls template**. With a private entity: a **data sharing agreement**
+#### [day1#disclosed-copies] You cannot delete another office's copy; you notify and ask
 
-#### [day1#three-tests] Three tests decide whether sharing can go ahead
+*Copies sent away*
 
-*The assessment*
+1. **Notify** the bridging office and the tutoring programme
+2. **Ask** destroy by the due date
+3. **Record** the confirmation in the log
 
-- **1 · Legitimate purpose.** A legal basis or a justified operational need. For the Observatory: its mandate, a public-interest purpose. **Met.**
-- **2 · Minimum data.** Only what the purpose needs. It asked for 11 fields of all 18,000 students. **Not met.**
-- **3 · The source's consent.** Needed for fields the University is not the source of. **Met with conditions.**
+#### [day1#missed-copies] The project folder holds four copies nobody listed
 
-> **Time.** The office assesses within 10 business days and gives its reasons in writing. A rejected request may be corrected and sent again.
+*The folder knows more than the inventory*
 
-#### [day1#form-of-release] Choose the least revealing form that still serves the purpose
-
-*In what form*
-
-| Form | What leaves | Serves a linkage study? |
-| --- | --- | --- |
-| Aggregate | Counts and averages by programme | No |
-| Pseudonymised | Rows under a code only the University can reverse | No |
-| Record level, minimised | Rows with the identity number and the few fields needed | Yes |
-
-- **11 × 18,000** fields and students asked for
-- **5 × 3,612** offered: final-year students, five fields
-
-#### [day1#eight-headings] Eight headings turn "yes, but" into something signable
-
-*The conditions*
-
-1. **Legal basis:** the purpose, and no other use
-2. **Authorisation:** named people, need to know
-3. **Data type:** the fields, the format, the detail
-4. **Pre-processing:** masking, aggregation before or after
-
-5. **Sharing means:** the channel; retention and destruction
-6. **Usage and protection:** the level, limits, onward use
-7. **Duration and termination:** end date, what happens then
-8. **Liability:** who answers for what
-
-> **Read the request for its weak points.** "By email", "and its contractors", "a consulting firm", "kept for future studies": each one becomes a condition.
-
-#### [day1#who-signs] The level of the data decides who signs
-
-*The decision record*
-
-| Level of the shared data | Who signs for the sharing entity |
+| Path | What it holds |
 | --- | --- |
-| Secret, Top Secret | The head of the entity or a delegate |
-| Restricted | The director of the data management office |
-| Public | No assessment or agreement needed |
+| `exports/extract_final_v2.csv` | A second copy of the extract |
+| `notebooks/scratch_checks.ipynb` | 15 printed rows |
+| `scratch/merge_debug.csv` | Student numbers beside their codes |
+| `Downloads/worklist_week42.csv` | A downloaded worklist |
 
-- The record names the decision, the level, the signatory and who was consulted
-- It goes into the **record of processing** and the office's log of requests
-- Sharing records are kept for **five years** after the request ends
+#### [day1#backups] Backups are copies too, and they set the real end date
 
-#### [day1#a-fact-changes] Change one fact and the decision changes with it
+*Backups*
 
-*Decisions move*
+**10 Dec** report approved → **9 Jan** working files destroyed → **9 Apr** last copy leaves the backups
 
-| If the request changed to | What now applies |
-| --- | --- |
-| A private company as requester | A data sharing agreement, a licence under the secondary-use rules, no profit-seeking purpose, and a different PDPL disclosure case |
-| Analysts outside the Kingdom | The transfer rules: adequate protection or approved safeguards |
-| Disability status added | Sensitive data: the narrowest reading of every test |
-| Aggregates only | Small-cell rules, and perhaps a Public table |
+> **So.** "We deleted it" on 10 Dec would be untrue for four months.
 
-> **In the capstone.** The assessor changes one fact of your partner's request and you revise the decision aloud.
+#### [day1#destruction-log] A destruction log a reviewer can check line by line
 
-#### [day1#check-sharing] What is the right first answer to this request?
+*The evidence*
+
+| Item | Rule | Due | How | Confirmed by |
+| --- | --- | --- | --- | --- |
+| C01 extract | W | 9 Jan | delete the file |  |
+| C06 bridging rows | D | 9 Jan | ask the office, confirm in writing |  |
+| C12 backup | B | 9 Apr | rotation, no edit |  |
+
+> **Eleven lines.** Seven inventory copies and four found in the folder.
+
+#### [day1#court-hold] A court case holds the copies closely related to it
+
+*When a case arrives*
+
+- A referred student's appeal reaches a court
+- Hold that student's worklist row, the request log entries and the evidence still held
+- Destroy them when the judicial procedure ends; log the hold and its release
+
+#### [day1#check-retain] Which copy may the unit keep?
 
 *Checkpoint*
 
-**Question:** A government health authority emails the analyst: "For a wellbeing study, send names and counselling visit counts of all students." What comes first?
+**Question:** The evaluation report was approved. No retention rule covers these copies. Which one may the unit keep?
 
-- A. Send it: a public entity asked, for the public interest
-- B. Forward it to the data management office and the data protection officer, with your assessment
-- C. Refuse: counselling data is health data and is never shared
-- D. Send pseudonymised rows instead, which removes the names
+- A. The pseudonymised extract, since it holds no names
+- B. The notebook, once its outputs are hidden on screen
+- C. The bridging office's copy, since it is not on the unit's drive
+- D. The released referral-rate table, checked for small cells
 
-#### [day1#lab-1-4] The Observatory's request
+#### [day1#lab-1-4] Twelve copies, three verdicts
 
 Lab 1.4 · 25 min
 
-Assess a partner's sharing request and draft the approval conditions.
+Give each copy of the referral rule's evaluation a verdict (destroy, retain until a date, or keep), find the copies the inventory missed and write the destruction log.
 
-[D1_4_sharing_request.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_4_sharing_request.ipynb)
+[D1_4_destroy_or_retain.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_4_destroy_or_retain.ipynb)
 
-- [ ] Read the request and name the parties and the route (4 min)
-- [ ] Assess it against the three tests (6 min)
-- [ ] Choose the form of release (5 min)
-- [ ] Draft the conditions under the eight control headings (7 min)
-- [ ] Fill the decision record and name who signs (3 min)
-- [ ] ✱ Stretch: The partner adds a consultant outside the Kingdom: revise the decision
+- [ ] Read the inventory of copies and the retention rules (4 min)
+- [ ] Give each copy a verdict with its reason (8 min)
+- [ ] Find the copies the inventory missed in the project folder (5 min)
+- [ ] Write the destruction log (5 min)
+- [ ] Compute the date the last identifying copy goes (3 min)
+- [ ] ✱ Stretch: A student's appeal reaches a court: decide which copies the case puts on hold and until when
 
 #### [day1#wrap-up] Three things to keep
 
 *Day 1*
 
-- **Name the kind first.** Inside the purpose, a new purpose, a disclosure, a transfer. The kind tells you which rule to open and who decides.
-- **The purpose cuts the data.** Keep, coarsen or drop, with a reason in a log. Thirty columns became eight.
-- **Outputs get a level and requests get conditions.** Classify what you produce. Answer a partner with a form of release and eight conditions.
+- **The purpose cuts the data.** Keep, coarsen or drop, with a reason in a log.
+- **Rights reach every copy.** A pseudonymised extract is personal data. Find the rows through the key holder.
+- **Every copy has an end.** Destroy, retain for a set period, or keep because it identifies nobody. Log it.
 
-#### [day1#next] Day 2: fair and safe outputs
+#### [day1#next] Day 2: safe outputs and fair data
 
 *Tomorrow*
 
-A table that looks harmless and points at one student. A rule that looks neutral and is wrong more often for two groups.
+A table that looks harmless and points at one student. Bias that enters the data before any model is trained.
 
 - Bring: your setup, working
 - Recall: a confidence interval for a proportion

@@ -1,0 +1,13 @@
+copy,description,place,holds,made_for,made_on,basis
+C01,Analysis extract,"unit drive, referral_eval/data/analysis_extract.csv",pseudonymised rows,the evaluation,2026-10-06,the university's support duties (privacy notice)
+C02,Low-attendance export,"unit drive, referral_eval/exports/low_attendance.csv",pseudonymised rows,the evaluation,2026-10-14,the university's support duties (privacy notice)
+C03,Evaluation notebook with printed rows,"unit drive, referral_eval/notebooks/referral_eval.ipynb",pseudonymised rows,the evaluation,2026-11-28,the university's support duties (privacy notice)
+C04,Draft disability table with small cells,mailboxes of the analyst and the reviewer,small-cell draft,the evaluation,2026-11-20,the university's support duties (privacy notice)
+C05,"Advisor worklist from the referral rule, term 1",advising system,identified rows,advising students,2026-10-11,advising duty; the university's records schedule
+C06,Bridging-year rows,bridging programme office,pseudonymised rows,"the evaluation, disclosed",2026-11-04,the university's support duties (privacy notice)
+C07,Engineering tutoring list,engineering tutoring programme,identified rows,"the evaluation's tutoring pilot, disclosed",2026-11-03,the university's support duties (privacy notice)
+C08,Request log of the unit,"unit drive, referral_eval/logs/request_log.csv",identified rows,records of requests,2026-11-16,duty to record requests (Implementing Regulation Art. 3)
+C09,Minimisation log,"unit drive, referral_eval/logs/minimisation_log.csv",no student data,the evaluation,2026-10-06,none needed: no personal data
+C10,Released table: referral rate by college,university website,checked aggregates,release,2026-12-10,release policy: checked aggregates
+C11,"Evaluation report, approved","unit drive, referral_eval/report/referral_evaluation_report.md",checked aggregates,release,2026-12-10,release policy: checked aggregates
+C12,Nightly backup of the unit drive,IT backup service,"backup of C01, C02, C03, C08, C09, C11",backup,nightly,copies of the files it holds

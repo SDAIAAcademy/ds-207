@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T17:17:44Z",
-    "version": "2027.1.0",
-    "commit": "88e9b2b"
+    "at": "2026-12-15T10:11:47Z",
+    "version": "2027.2.0",
+    "commit": "7ce8abb"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ds-207",
     "code": "DS-207",
-    "version": "2027.1.0",
-    "title": "Responsible Data Practice and Conduct in Analytical Work",
-    "tagline": "Handle an analytical request lawfully and fairly: test it against the PDPL, classify and share with conditions, release tables that single nobody out, compare groups honestly, document the work and hold the conversation that rescopes an unsafe request",
-    "description": "Participants handle an analytical engagement for a fictional university's student-success unit. They test requests against the Personal Data Protection Law (PDPL), classify the data and decide what may be shared with a government partner, suppress small cells in aggregate outputs, compare outcome and error rates across student groups, keep an analysis log and a datasheet, and handle three stakeholder conversations: scoping, pushing back on an unsafe request and explaining limits. Deeper de-identification and fairness audits are in DS-309.",
+    "version": "2027.2.0",
+    "title": "Responsible Data Practice in Analytical Work",
+    "tagline": "Handle personal data and fairness in an analysis: cut the extract to its purpose, carry out the rights that reach it, release tables that single nobody out, measure bias in the data before anyone trains on it, check proxies, feedback loops and human review, and write the impact assessment",
+    "description": "Participants handle an analytical engagement for a fictional university's student-success unit. They cut an extract to its purpose, treat the pseudonymised extract as the personal data it still is, carry out access, correction and consent-withdrawal requests, and decide what to destroy and what to retain. They suppress small cells in aggregate outputs, measure where bias enters the data before a model is trained (who is in it, who has labels, who each cleaning step drops) and name the bias with the national guide. On the last day they test a planned referral model for a proxy target, a feedback loop and automation bias in its human review, and write the privacy impact assessment that processing health data requires. The law's vocabulary comes from FN-106; measured re-identification risk, differencing attacks and fairness metrics for models are in DS-309.",
     "track": "data-science",
     "track_name": "Data Science Track",
     "level": 200,
@@ -50,15 +50,15 @@
     "outcomes": [
       {
         "id": "LO1",
-        "text": "Explain the PDPL principles and the classification and sharing rules an analysis engages, from lawful basis to data subjects' rights and transfer, given five analysis requests from the case",
-        "level": "Awareness",
-        "evidence": "a note per request naming the rules engaged, at least four of five right"
+        "text": "Cut an analysis extract to what its purpose needs and recognise when a new request is a secondary use, given the 30-column student registry and a stated purpose",
+        "level": "Applied",
+        "evidence": "a minimised extract with a log that gives each field's verdict and reason"
       },
       {
         "id": "LO2",
-        "text": "Classify the datasets and outputs of an analysis and decide what may be shared, with whom and in what form, given the student records, a partner's sharing request and the classification policy",
+        "text": "Carry out access, correction and consent-withdrawal requests and the destroy-or-retain duty on a pseudonymised extract and every copy made from it, given a batch of requests and an inventory of copies",
         "level": "Applied",
-        "evidence": "a classification and sharing table with the control each decision requires"
+        "evidence": "a request log, a corrected extract and a destruction log that a reviewer can check against the law's deadlines"
       },
       {
         "id": "LO3",
@@ -68,26 +68,26 @@
       },
       {
         "id": "LO4",
-        "text": "Analyse referral and error rates across student groups and report differences with their uncertainty and possible causes, given a support-referral rule and its results by group",
+        "text": "Measure where bias enters a dataset before a model is trained (who is in it, who has labels, who has values missing, who each cleaning step drops) and name the bias type behind a gap with the check that separates two candidates, given the referral data and the national bias guide",
         "level": "Applied",
-        "evidence": "rates with intervals and two possible bias types with the check that separates them"
+        "evidence": "a bias profile of the training data and two gaps named with the check that separated them"
       },
       {
         "id": "LO5",
-        "text": "Prepare a datasheet and an analysis log that let a reviewer trace each result to its data, decisions and approvals, given the case analysis and a template",
+        "text": "Detect a proxy target, a feedback loop and automation bias in a referral system and propose the measurement that keeps each visible, given the rule's history and the advisors' review log",
         "level": "Applied",
-        "evidence": "a datasheet and log a peer uses to answer five audit questions"
+        "evidence": "three measured findings, each with a proposed control and what it costs"
       },
       {
         "id": "LO6",
-        "text": "Lead a stakeholder conversation that rescopes an unsafe or unclear request into a lawful, answerable question, and record the agreement, given a role-played sponsor asking for an individual-level risk list",
-        "level": "Performance",
-        "evidence": "an observed role-play scored on a rubric and a written scope note"
+        "text": "Prepare a privacy impact assessment for an analysis of sensitive data, with impacts rated by severity and likelihood, measures, residual risk and the changes that trigger a new assessment, given a planned referral model and a template",
+        "level": "Applied",
+        "evidence": "an impact assessment that a data protection officer can act on"
       }
     ],
     "case_study": {
-      "name": "Al-Qimam University, Student Success Unit",
-      "summary": "Al-Qimam University is a fictional public university with six colleges. Its Student Success Unit runs Awn, a rule that refers students to academic support from attendance and midterm marks, and its analyst is asked to evaluate the rule, publish tables, answer a government partner and serve three sponsors. All 18,000 student records are synthetic, generated with a fixed seed, and planted with the problems the labs find: identifiers in free-text notes, small cells that a subtraction recovers, attendance that is under-recorded for one group, marks that are missing for another, a gap that vanishes inside colleges, and a sharing request that asks for too much."
+      "name": "A public university, Student Success Unit",
+      "summary": "The case organisation is a fictional public university with six colleges. Its Student Success Unit runs a referral rule that refers students to academic support from attendance and midterm marks, and plans to replace it with a model trained on past terms. Its analyst evaluates the rule, answers students' requests about their data, publishes tables and prepares the training data and the impact assessment. All 18,000 student records are synthetic, generated with a fixed seed, and planted with the problems the labs find: identifiers in free-text notes, a student's rows in five copies, small cells that a subtraction recovers, attendance that is under-recorded for one group, marks that are missing for another, a cleaning step that drops one group, a label that stands in for need, and a review that rarely disagrees."
     },
     "days": [
       {
@@ -96,8 +96,8 @@
         "n": 1,
         "number": 1,
         "label": "Day 1",
-        "title": "Lawful analysis",
-        "subtitle": "Test the request, cut the data, classify it and decide what a partner may have",
+        "title": "Personal data in a dataset",
+        "subtitle": "Cut the extract to its purpose, keep treating it as personal data, and carry out the rights and duties that reach it",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day1.html",
         "md": "../slides/day1.md",
@@ -106,51 +106,6 @@
           {
             "n": 1,
             "label": "Session 1",
-            "title": "What the law asks of an analyst",
-            "summary": "Name the rules a request engages, and know when to ask before touching data",
-            "outcomes": [
-              "Name the PDPL rules an analysis request engages, from lawful basis to transfer",
-              "Distinguish analysis inside the collection purpose from a new purpose, a disclosure and a transfer",
-              "Decide which requests go to the data protection officer before any data is touched"
-            ],
-            "lo": [
-              "LO1"
-            ],
-            "minutes": 50,
-            "lab": {
-              "id": "1.1",
-              "title": "Five requests, which rules",
-              "summary": "Map five requests to the PDPL principles they engage, and write the note that says so for one of them.",
-              "minutes": 25,
-              "href": "../labs/D1_1_five_requests.ipynb",
-              "steps": [
-                {
-                  "text": "Read the five requests and the privacy notice",
-                  "minutes": 4
-                },
-                {
-                  "text": "Name the kind of processing each request is",
-                  "minutes": 5
-                },
-                {
-                  "text": "Mark the rules each request engages",
-                  "minutes": 8
-                },
-                {
-                  "text": "Flag the requests that go to the data protection officer",
-                  "minutes": 3
-                },
-                {
-                  "text": "Write the note for one request",
-                  "minutes": 5
-                }
-              ],
-              "stretch": "Add a sixth request: a student asks for a copy of her data used in the analysis"
-            }
-          },
-          {
-            "n": 2,
-            "label": "Session 2",
             "title": "Purpose, minimisation and secondary use",
             "summary": "The purpose decides the fields; a new purpose is a new decision",
             "outcomes": [
@@ -159,16 +114,15 @@
               "Recognise a secondary use and name what the law and the national rules require before it starts"
             ],
             "lo": [
-              "LO1",
-              "LO2"
+              "LO1"
             ],
             "minutes": 50,
             "lab": {
-              "id": "1.2",
+              "id": "1.1",
               "title": "Cut the extract",
               "summary": "Cut an extract to the fields the purpose needs, recording why, and find the identifiers hiding in free text.",
               "minutes": 25,
-              "href": "../labs/D1_2_cut_extract.ipynb",
+              "href": "../labs/D1_1_cut_extract.ipynb",
               "steps": [
                 {
                   "text": "Read the purpose and the 30 columns of the registry",
@@ -195,14 +149,59 @@
             }
           },
           {
+            "n": 2,
+            "label": "Session 2",
+            "title": "Pseudonymised data and its rights",
+            "summary": "A project pseudonym hides the registry number, not the student: access and correction requests still reach every row and every copy",
+            "outcomes": [
+              "Explain why a pseudonymised extract is still personal data, and what would make it anonymous",
+              "Find a requester's rows in the extract and in every file made from it, through the holder of the key",
+              "Answer an access request and a correction within the deadline: restrict while checking, correct, and notify those who received the data"
+            ],
+            "lo": [
+              "LO2"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "1.2",
+              "title": "Access and correction through the key",
+              "summary": "Find one student's rows in five files through the key holder, answer an access request and carry out a correction with its notices.",
+              "minutes": 25,
+              "href": "../labs/D1_2_rights_requests.ipynb",
+              "steps": [
+                {
+                  "text": "Read the three requests and the inventory of copies",
+                  "minutes": 4
+                },
+                {
+                  "text": "Find the requester's rows through the key holder's lookup",
+                  "minutes": 6
+                },
+                {
+                  "text": "Answer the access request without disclosing another student",
+                  "minutes": 5
+                },
+                {
+                  "text": "Restrict, verify and correct a contested mark, then list who to notify",
+                  "minutes": 6
+                },
+                {
+                  "text": "Log each request with its dates and deadline",
+                  "minutes": 4
+                }
+              ],
+              "stretch": "A correction changes a count in a table that was already released: decide whether the release is reissued, and log why"
+            }
+          },
+          {
             "n": 3,
             "label": "Session 3",
-            "title": "Classifying data and outputs",
-            "summary": "Tables, charts and lists get a level, and the level sets the controls",
+            "title": "Withdrawal: what stops, what stays",
+            "summary": "Withdrawal stops processing that rests on consent from now on; it does not undo lawful past work or reach data held on another basis",
             "outcomes": [
-              "Classify a dataset or an output with the impact questions of the Data Classification Policy",
-              "Apply the highest-level rule to combined data and say when an aggregate can be Public",
-              "Name the control each level requires, including what may be entered into an AI tool"
+              "Tell which datasets of an analysis rest on consent and which rest on another legal basis",
+              "Apply a withdrawal to the next run of an analysis, to the files that hold the student's rows and to the parties who received them",
+              "Explain why results computed before the withdrawal stay lawful, and what changes at the next refresh"
             ],
             "lo": [
               "LO2"
@@ -210,44 +209,44 @@
             "minutes": 50,
             "lab": {
               "id": "1.3",
-              "title": "Classify and control",
-              "summary": "Classify four datasets and three outputs and name each control.",
+              "title": "Thirty-seven withdrawals",
+              "summary": "Apply 37 consent withdrawals to a survey linked to the extract: what stops, what is destroyed, who is told, and which numbers change.",
               "minutes": 25,
-              "href": "../labs/D1_3_classify_control.ipynb",
+              "href": "../labs/D1_3_consent_withdrawal.ipynb",
               "steps": [
                 {
-                  "text": "Run the impact questions on the four datasets",
+                  "text": "Sort the study's files by their legal basis",
+                  "minutes": 4
+                },
+                {
+                  "text": "Remove the withdrawn students from the consent-based files and rerun the analysis",
                   "minutes": 7
                 },
                 {
-                  "text": "Classify the three outputs",
+                  "text": "Decide which released numbers stay and which change at the next refresh",
                   "minutes": 6
                 },
                 {
-                  "text": "Apply the highest-level rule to a joined file",
-                  "minutes": 3
+                  "text": "List the recipients to notify and the destruction requests to send",
+                  "minutes": 4
                 },
                 {
-                  "text": "Name the controls for each item",
-                  "minutes": 6
-                },
-                {
-                  "text": "Decide what may be entered into an AI tool",
-                  "minutes": 3
+                  "text": "Log the withdrawals with their dates",
+                  "minutes": 4
                 }
               ],
-              "stretch": "Set a declassification trigger for the referral table and say who approves it"
+              "stretch": "One withdrawing student is also in the registry extract used to evaluate the referral rule: decide what the withdrawal changes there"
             }
           },
           {
             "n": 4,
             "label": "Session 4",
-            "title": "Sharing requests",
-            "summary": "Judge a partner's request, then answer with a form of release and conditions",
+            "title": "Destroy or retain",
+            "summary": "Destroy when the purpose ends, keep only what a law requires or what identifies nobody, and prove it with a log",
             "outcomes": [
-              "Assess a sharing request against the tests of the Data Sharing Policy and the rules for secondary use",
-              "Choose the form of release: record level, pseudonymised or aggregate",
-              "Draft approval conditions under the policy's control headings and name who signs"
+              "Decide for each copy of an analysis whether to destroy it, retain it until a stated date, or keep it because it identifies nobody",
+              "Find the copies an analysis leaves behind: extracts, notebook outputs, exports, attachments and backups",
+              "Write destruction log entries that a reviewer can check"
             ],
             "lo": [
               "LO2"
@@ -255,33 +254,33 @@
             "minutes": 50,
             "lab": {
               "id": "1.4",
-              "title": "The Observatory's request",
-              "summary": "Assess a partner's sharing request and draft the approval conditions.",
+              "title": "Twelve copies, three verdicts",
+              "summary": "Give each copy of the referral rule's evaluation a verdict (destroy, retain until a date, or keep), find the copies the inventory missed and write the destruction log.",
               "minutes": 25,
-              "href": "../labs/D1_4_sharing_request.ipynb",
+              "href": "../labs/D1_4_destroy_or_retain.ipynb",
               "steps": [
                 {
-                  "text": "Read the request and name the parties and the route",
+                  "text": "Read the inventory of copies and the retention rules",
                   "minutes": 4
                 },
                 {
-                  "text": "Assess it against the three tests",
-                  "minutes": 6
+                  "text": "Give each copy a verdict with its reason",
+                  "minutes": 8
                 },
                 {
-                  "text": "Choose the form of release",
+                  "text": "Find the copies the inventory missed in the project folder",
                   "minutes": 5
                 },
                 {
-                  "text": "Draft the conditions under the eight control headings",
-                  "minutes": 7
+                  "text": "Write the destruction log",
+                  "minutes": 5
                 },
                 {
-                  "text": "Fill the decision record and name who signs",
+                  "text": "Compute the date the last identifying copy goes",
                   "minutes": 3
                 }
               ],
-              "stretch": "The partner adds a consultant outside the Kingdom: revise the decision"
+              "stretch": "A student's appeal reaches a court: decide which copies the case puts on hold and until when"
             }
           }
         ]
@@ -292,8 +291,8 @@
         "n": 2,
         "number": 2,
         "label": "Day 2",
-        "title": "Fair and safe outputs",
-        "subtitle": "Release tables that single nobody out, and compare groups with honest uncertainty",
+        "title": "Safe outputs and fair data",
+        "subtitle": "Release tables that single nobody out, and measure where bias enters the data before anyone trains on it",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day2.html",
         "md": "../slides/day2.md",
@@ -305,9 +304,9 @@
             "title": "Aggregate release and small cells",
             "summary": "An aggregate table can still point at one student",
             "outcomes": [
-              "Explain how a small cell, a total or a second release singles out a student",
+              "Explain how a small cell, a total or a rate of 0% or 100% singles out a student",
               "Apply a threshold rule with complementary suppression and log each suppressed cell",
-              "Test a release for recovery by subtraction and by differencing before it leaves"
+              "Choose between suppression, coarser categories and rounding by what the reader loses"
             ],
             "lo": [
               "LO3"
@@ -316,7 +315,7 @@
             "lab": {
               "id": "2.1",
               "title": "Suppress, then attack",
-              "summary": "Apply a threshold rule and test for singling out by differencing.",
+              "summary": "Apply a threshold rule, recover a suppressed cell from the totals, and repair the table.",
               "minutes": 25,
               "href": "../labs/D2_1_small_cells.ipynb",
               "steps": [
@@ -337,7 +336,7 @@
                   "minutes": 6
                 },
                 {
-                  "text": "Difference the table against an earlier release",
+                  "text": "Redesign the table as two one-way tables and compare",
                   "minutes": 5
                 }
               ],
@@ -366,7 +365,7 @@
               "href": "../labs/D2_2_bias_entry_points.ipynb",
               "steps": [
                 {
-                  "text": "Trace Awn's data from the event to the referral",
+                  "text": "Trace the referral rule's data from the event to the referral",
                   "minutes": 5
                 },
                 {
@@ -392,12 +391,12 @@
           {
             "n": 3,
             "label": "Session 3",
-            "title": "Comparing groups",
-            "summary": "Referral and error rates by group, each with its interval",
+            "title": "Measuring bias in a dataset before training",
+            "summary": "Before any model learns from the data, count who is in it, who has labels, who has values missing and whom each cleaning step drops",
             "outcomes": [
-              "Compute referral, false-referral and missed-student rates by group",
-              "Report each rate and each difference with a confidence interval",
-              "Check whether a gap survives inside colleges before explaining it"
+              "Compare each group's share of the training data with its share of the population the model will serve",
+              "Compute label rates and missing-value rates by group, and the rows each cleaning step drops by group",
+              "Find a selective row drop and choose a repair that keeps the group"
             ],
             "lo": [
               "LO4"
@@ -405,33 +404,33 @@
             "minutes": 50,
             "lab": {
               "id": "2.3",
-              "title": "Rates with intervals",
-              "summary": "Compare referral and error rates by group with intervals.",
+              "title": "A bias profile of the training data",
+              "summary": "Profile the planned training table by group, run the cleaning steps one at a time, and find the step that removes one group.",
               "minutes": 25,
-              "href": "../labs/D2_3_group_rates.ipynb",
+              "href": "../labs/D2_3_bias_profile.ipynb",
               "steps": [
                 {
-                  "text": "Build the four outcome counts by group",
+                  "text": "Compare group shares in the training table with the population",
                   "minutes": 5
                 },
                 {
-                  "text": "Compute the three rates with Wilson intervals",
-                  "minutes": 8
+                  "text": "Compute label rates by group",
+                  "minutes": 4
                 },
                 {
-                  "text": "Compute the differences with their intervals",
+                  "text": "Compute missing-value rates by group, column by column",
                   "minutes": 5
                 },
                 {
-                  "text": "Check the gender gap inside each college",
-                  "minutes": 5
+                  "text": "Run the cleaning steps one at a time and count the rows each drops by group",
+                  "minutes": 7
                 },
                 {
-                  "text": "Write the result in one sentence per gap",
-                  "minutes": 2
+                  "text": "Choose a repair for the step that drops one group",
+                  "minutes": 4
                 }
               ],
-              "stretch": "Compute the rates for one intersection of two groups and say what the interval allows you to claim"
+              "stretch": "Write the unit's flag rule (for example, a share ratio under 0.8) and apply it to every group of the profile"
             }
           },
           {
@@ -442,7 +441,7 @@
             "outcomes": [
               "Match an observed gap to candidate bias types in the AI Bias Reference Guide",
               "Design the check that separates two candidate causes",
-              "State what a fairness metric cannot settle and who decides the rest"
+              "Say what the check leaves open and who decides the rest"
             ],
             "lo": [
               "LO4"
@@ -487,8 +486,8 @@
         "n": 3,
         "number": 3,
         "label": "Day 3",
-        "title": "Professional conduct",
-        "subtitle": "Document the work so others can check it, and hold the three conversations",
+        "title": "Bias in use and the impact assessment",
+        "subtitle": "Check what the label stands for, what the system feeds back to itself and whether its human review is real, then write the impact assessment",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day3.html",
         "md": "../slides/day3.md",
@@ -497,12 +496,12 @@
           {
             "n": 1,
             "label": "Session 1",
-            "title": "Datasheets and analysis logs",
-            "summary": "A reviewer must be able to trace a number to data, decisions and approvals",
+            "title": "Proxy targets",
+            "summary": "A label that is easy to record can stand in for the need it was meant to measure, and fail one group more than the others",
             "outcomes": [
-              "Fill a datasheet that states what the data is, how it was collected and what it must not be used for",
-              "Keep an analysis log in which every decision has a reason, a date and an approver",
-              "Tie a release to a version so a result can be traced and rerun"
+              "Tell the decision's real target from the proxy that the data records",
+              "Measure how far the proxy and the target disagree, by group",
+              "Choose a better label or a correction, and state what it still misses"
             ],
             "lo": [
               "LO5"
@@ -510,170 +509,168 @@
             "minutes": 50,
             "lab": {
               "id": "3.1",
-              "title": "Datasheet and log",
-              "summary": "Fill a datasheet and log three decisions with their approver, then let a peer audit them.",
+              "title": "Visits are not need",
+              "summary": "Compare a label built from support-centre visits with the outcome it stands in for, by group, and see whom a list ranked on it misses.",
               "minutes": 25,
-              "href": "../labs/D3_1_datasheet_log.ipynb",
+              "href": "../labs/D3_1_proxy_target.ipynb",
               "steps": [
                 {
-                  "text": "Fill the datasheet from the data and the notice",
-                  "minutes": 8
+                  "text": "Read the proposed label and the decision it serves",
+                  "minutes": 3
                 },
                 {
-                  "text": "Log three decisions with reason, date and approver",
-                  "minutes": 6
-                },
-                {
-                  "text": "Tag the release with its file fingerprints",
-                  "minutes": 4
-                },
-                {
-                  "text": "Swap with a peer and answer five audit questions",
+                  "text": "Cross the proxy with the outcome it stands for",
                   "minutes": 5
                 },
                 {
-                  "text": "Fix what the peer could not answer",
-                  "minutes": 2
+                  "text": "Compute by group how often the proxy misses a struggling student",
+                  "minutes": 6
+                },
+                {
+                  "text": "Rank students on each label and compare who reaches the top of the list",
+                  "minutes": 7
+                },
+                {
+                  "text": "Recommend a label and state what it still misses",
+                  "minutes": 4
                 }
               ],
-              "stretch": "Add a decision record for the choice of threshold, with the options that were rejected"
+              "stretch": "Build a label that combines the two and say what new error it brings"
             }
           },
           {
             "n": 2,
             "label": "Session 2",
-            "title": "Scoping with a sponsor",
-            "summary": "A vague request becomes a decision, a population, a measure and a criterion",
+            "title": "Feedback loops",
+            "summary": "When the system decides whose outcome gets recorded, next year's data confirms this year's choices",
             "outcomes": [
-              "Ask the questions that turn a request into a decision, a population, a measure and a time frame",
-              "Agree success criteria and what is out of scope before any analysis starts",
-              "Record the agreement in a scope note the sponsor confirms"
+              "Recognise a feedback loop in which a system's choices produce its next labels",
+              "Simulate several terms of retraining on the outcomes the system itself selected",
+              "Keep a share of decisions drawn by lot, and measure what it reveals"
             ],
             "lo": [
-              "LO6"
+              "LO5"
             ],
             "minutes": 50,
             "lab": {
               "id": "3.2",
-              "title": "Scope in six minutes",
-              "summary": "Turn a vague request into a question in a timed role-play, in threes, and write the scope note.",
+              "title": "Three terms of retraining",
+              "summary": "Simulate three terms in which advisors record need only for referred students and contacts are reallocated on those records, then add a share drawn by lot.",
               "minutes": 25,
-              "href": "../labs/D3_2_scoping_roleplay.ipynb",
+              "href": "../labs/D3_2_feedback_loop.ipynb",
               "steps": [
                 {
-                  "text": "Read the brief and your role card",
+                  "text": "Read how labels are recorded after a referral",
                   "minutes": 3
                 },
                 {
-                  "text": "Round 1: analyst, sponsor, observer",
+                  "text": "Run three terms of retuning on the recorded labels",
+                  "minutes": 7
+                },
+                {
+                  "text": "Track the referral share and the hidden need by group",
                   "minutes": 6
                 },
                 {
-                  "text": "Round 2: rotate the roles",
+                  "text": "Add referrals drawn by lot and run the three terms again",
                   "minutes": 6
                 },
                 {
-                  "text": "Round 3: rotate the roles",
-                  "minutes": 6
-                },
-                {
-                  "text": "Write your scope note",
-                  "minutes": 4
+                  "text": "State the cost of the lottery and what it reveals",
+                  "minutes": 3
                 }
               ],
-              "stretch": "Send the scope note as a five-line message and ask the sponsor to confirm one sentence"
+              "stretch": "Change the size of the share drawn by lot and find the smallest one that still shows the drift"
             }
           },
           {
             "n": 3,
             "label": "Session 3",
-            "title": "Pushing back without obstructing",
-            "summary": "Name the harm and the rule, offer an alternative, escalate when needed",
+            "title": "Automation bias and human review",
+            "summary": "A review that agrees with the system almost every time may be a stamp, not a check",
             "outcomes": [
-              "Refuse an unsafe request by naming the harm and the rule, not by citing policy at the sponsor",
-              "Offer a lawful alternative that serves the sponsor's decision",
-              "Recognise when to escalate to the data protection officer and record the agreement"
+              "Measure whether reviewers add information: agreement, overrides, time per case and results on seeded cases",
+              "Tell a reviewer who rubber-stamps from a system that is simply right",
+              "Design a review that can disagree: a first look without the score, seeded cases and recorded reasons"
             ],
             "lo": [
-              "LO6"
+              "LO5"
             ],
             "minutes": 50,
             "lab": {
               "id": "3.3",
-              "title": "The risk list",
-              "summary": "Role-play a request for a risk list and agree a lawful alternative.",
+              "title": "Is the review real?",
+              "summary": "Read a term of advisors' review records, measure agreement, overrides and time per case, and score the review on seeded cases.",
               "minutes": 25,
-              "href": "../labs/D3_3_pushback_roleplay.ipynb",
+              "href": "../labs/D3_3_review_log.ipynb",
               "steps": [
                 {
-                  "text": "Read the request and prepare two alternatives",
-                  "minutes": 5
+                  "text": "Read the review log and how cases reach a reviewer",
+                  "minutes": 3
                 },
                 {
-                  "text": "Round 1: analyst, sponsor, observer",
-                  "minutes": 5
+                  "text": "Compute agreement and override rates by reviewer",
+                  "minutes": 6
                 },
                 {
-                  "text": "Round 2: rotate the roles",
-                  "minutes": 5
+                  "text": "Compare time per case for agreements and overrides",
+                  "minutes": 4
                 },
                 {
-                  "text": "Round 3: rotate the roles",
-                  "minutes": 5
+                  "text": "Score each reviewer on the seeded cases",
+                  "minutes": 7
                 },
                 {
-                  "text": "Record the agreement and the escalation",
+                  "text": "Propose two changes to the review and the measure for each",
                   "minutes": 5
                 }
               ],
-              "stretch": "The sponsor insists: write the three-line escalation to the data protection officer"
+              "stretch": "Estimate how many seeded cases a term needs to tell a 90% catch rate from 60%"
             }
           },
           {
             "n": 4,
             "label": "Session 4",
-            "title": "Explaining limits",
-            "summary": "Say what the result does not show and what it must not be used for",
+            "title": "The impact assessment for sensitive data",
+            "summary": "Health data, linked sources or automated decisions need a written assessment before the work starts, and again when it changes",
             "outcomes": [
-              "State what an analysis cannot show, separately from how uncertain it is",
-              "Write a limits statement a non-specialist cannot misread",
-              "Choose the capstone engagement and list what its pack must contain"
+              "Recognise when an analysis needs an impact assessment under the PDPL Implementing Regulation",
+              "Write the assessment's elements for a planned analysis: purpose and basis, data and sources, necessity, impacts with severity and likelihood, and measures",
+              "Name the changes in scope or design that trigger a new assessment, and choose the capstone engagement"
             ],
             "lo": [
-              "LO4",
-              "LO5",
               "LO6"
             ],
             "minutes": 50,
             "lab": {
               "id": "3.4",
-              "title": "Three sentences and the capstone case",
-              "summary": "Write a three-sentence limits statement and choose the capstone case.",
+              "title": "Assess the referral model",
+              "summary": "Write the impact assessment of the planned referral model from the template, rate four impacts and choose the capstone engagement.",
               "minutes": 25,
-              "href": "../labs/D3_4_limits_statement.ipynb",
+              "href": "../labs/D3_4_impact_assessment.ipynb",
               "steps": [
                 {
-                  "text": "Read the result and its interval",
-                  "minutes": 3
+                  "text": "Decide which triggers of the regulation apply",
+                  "minutes": 4
                 },
                 {
-                  "text": "List what the analysis cannot show",
+                  "text": "Fill purpose, basis, data, sources and recipients",
                   "minutes": 5
                 },
                 {
-                  "text": "Write the three-sentence limits statement",
+                  "text": "Rate four impacts by severity and likelihood",
                   "minutes": 7
                 },
                 {
-                  "text": "Test it against four misreadings",
+                  "text": "Choose a measure for each and rate what remains",
                   "minutes": 5
                 },
                 {
-                  "text": "Choose the capstone engagement and open its files",
-                  "minutes": 5
+                  "text": "List the changes that trigger a new assessment and choose the capstone case",
+                  "minutes": 4
                 }
               ],
-              "stretch": "Rewrite the statement for a student newspaper, without a number that could mislead"
+              "stretch": "Rewrite the assessment after the unit adds the counselling register as a source"
             }
           }
         ]
@@ -685,7 +682,7 @@
         "number": null,
         "label": "Capstone",
         "title": "Capstone: the responsible-practice pack",
-        "subtitle": "Eight-minute defences: six to present the pack with a short role-play inside, two for the assessor's changed fact",
+        "subtitle": "Eight-minute defences: six to present the pack, two for the assessor's changed fact",
         "shape": "",
         "deck": "../slides/capstone.html",
         "md": "../slides/capstone.md",
@@ -694,30 +691,30 @@
       }
     ],
     "capstone": {
-      "summary": "A responsible-practice pack for one of three synthetic engagements (sharing decision, suppressed tables and log, group comparison, datasheet, analysis log, scope note) in a public repository; eight-minute defence that includes a short role-play",
-      "submission": "A public GitHub repository holding the responsible-practice pack for one of the three synthetic engagements: the sharing decision with its conditions, the suppressed tables with the suppression log, the group comparison with intervals and named bias types, the datasheet, the analysis log and the scope note, with a README that links each part and states who approved each release and what the analysis must not be used for. Then an eight-minute defence: six minutes on the pack, including a two-minute role-play with the sponsor, and two minutes in which the assessor changes one fact of the request and the participant revises the sharing decision.",
+      "summary": "A responsible-practice pack for one of three synthetic engagements (minimised extract and log, rights and destruction logs, suppressed tables, a bias profile of the training data, proxy, feedback and review checks, impact assessment) in a public repository; eight-minute defence with a changed fact",
+      "submission": "A public GitHub repository holding the responsible-practice pack for one of the three synthetic engagements: the minimised extract's log, the request and destruction logs, the suppressed tables with the suppression log, the bias profile of the training data with two named bias types, the proxy, feedback-loop and review checks with a proposed control for each, and the privacy impact assessment, with a README that links each part and states what the analysis must not be used for. Then an eight-minute defence: six minutes on the pack, and two minutes in which the assessor changes one fact of the engagement and the participant revises the impact assessment.",
       "talk_minutes": 6,
       "qa_minutes": 2,
       "rubric": [
         {
-          "criterion": "Legal and classification decisions",
-          "weight": 25
+          "criterion": "Minimisation and rights",
+          "weight": 20
         },
         {
           "criterion": "Release tables and suppression",
           "weight": 20
         },
         {
-          "criterion": "Group comparison",
+          "criterion": "Bias profile of the data",
           "weight": 20
         },
         {
-          "criterion": "Documentation",
+          "criterion": "Proxy, feedback and review checks",
           "weight": 20
         },
         {
-          "criterion": "Scope note",
-          "weight": 15
+          "criterion": "Impact assessment",
+          "weight": 20
         }
       ]
     },
@@ -758,7 +755,7 @@
       {
         "slot": "Documentation templates",
         "examples": [
-          "Markdown datasheet templates in Git",
+          "Markdown impact assessment and log templates in Git",
           "Quarto documents"
         ]
       }
@@ -824,31 +821,35 @@
         ]
       },
       {
-        "group": "Disclosure control, fairness and documentation",
+        "group": "Disclosure control, bias and human review",
         "items": [
           {
             "title": "Frequently Asked Questions: Disclosure Avoidance (Privacy Technical Assistance Center, US Department of Education)",
             "url": "https://studentprivacy.ed.gov/sites/default/files/resource_document/file/FAQs_disclosure_avoidance_0.pdf"
           },
           {
-            "title": "Gebru et al., Datasheets for Datasets",
-            "url": "https://arxiv.org/abs/1803.09010"
-          },
-          {
             "title": "Suresh and Guttag, A Framework for Understanding Sources of Harm throughout the Machine Learning Life Cycle",
             "url": "https://arxiv.org/abs/1901.10002"
           },
           {
-            "title": "Kleinberg, Mullainathan and Raghavan, Inherent Trade-Offs in the Fair Determination of Risk Scores",
-            "url": "https://arxiv.org/abs/1609.05807"
-          },
-          {
-            "title": "Chouldechova, Fair prediction with disparate impact",
-            "url": "https://arxiv.org/abs/1610.07524"
-          },
-          {
             "title": "Barocas, Hardt and Narayanan, Fairness and Machine Learning",
             "url": "https://fairmlbook.org/"
+          },
+          {
+            "title": "Obermeyer, Powers, Vogeli and Mullainathan, Dissecting racial bias in an algorithm used to manage the health of populations (Science, 2019)",
+            "url": "https://www.science.org/doi/10.1126/science.aax2342"
+          },
+          {
+            "title": "Lakkaraju et al., The Selective Labels Problem (KDD 2017)",
+            "url": "https://dl.acm.org/doi/10.1145/3097983.3098066"
+          },
+          {
+            "title": "Ensign et al., Runaway Feedback Loops in Predictive Policing",
+            "url": "https://arxiv.org/abs/1706.09847"
+          },
+          {
+            "title": "Goddard, Roudsari and Wyatt, Automation bias: a systematic review of frequency, effect mediators, and mitigators (JAMIA, 2012)",
+            "url": "https://academic.oup.com/jamia/article/19/1/121/732254"
           }
         ]
       },

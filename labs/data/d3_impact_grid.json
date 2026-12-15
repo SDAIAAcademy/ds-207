@@ -1,0 +1,29 @@
+{
+ "severity": [
+  "low",
+  "medium",
+  "high"
+ ],
+ "likelihood": [
+  "unlikely",
+  "possible",
+  "likely"
+ ],
+ "level": {
+  "low": {
+   "unlikely": "low",
+   "possible": "low",
+   "likely": "medium"
+  },
+  "medium": {
+   "unlikely": "low",
+   "possible": "medium",
+   "likely": "high"
+  },
+  "high": {
+   "unlikely": "medium",
+   "possible": "high",
+   "likely": "high"
+  }
+ }
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "I1",
+  "impact": "A struggling student who works or studies remotely is ranked low and not contacted, fails the term and may lose a stipend.",
+  "kind": "financial and material",
+  "severity": "high",
+  "likelihood": "likely",
+  "level": "high",
+  "evidence": "Trained on visits, the list reaches 18% of struggling students who work; trained on the outcome, 56%."
+ },
+ {
+  "id": "I2",
+  "impact": "Disability status reaches advisors who do not need it, through worklists that show the model's inputs.",
+  "kind": "psychological and social",
+  "severity": "high",
+  "likelihood": "possible",
+  "level": "high",
+  "evidence": "The planned worklist shows the model's inputs, which include the disability fields."
+ },
+ {
+  "id": "I3",
+  "impact": "A student who is fine is labelled 'at risk' in a system, and the label follows the student into later terms.",
+  "kind": "psychological and social",
+  "severity": "low",
+  "likelihood": "likely",
+  "level": "medium",
+  "evidence": "Of the 2,040 students on the outcome-trained list, 773 did not struggle."
+ },
+ {
+  "id": "I4",
+  "impact": "Advisors contact students on the model's word alone, so its errors reach students without a real review.",
+  "kind": "psychological",
+  "severity": "medium",
+  "likelihood": "likely",
+  "level": "high",
+  "evidence": "Three of twelve advisors agreed with every case in under 15 seconds and caught 3 of 24 seeded errors."
+ }
+]
