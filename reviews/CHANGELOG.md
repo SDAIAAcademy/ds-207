@@ -8,10 +8,11 @@ practice-bank key changed.
 
 - Changed: day 1 opens with a recap of the law's terms that the course uses, one line each (slide `from-fn106`, now "What this course assumes"); the slides no longer presume another course.
 - Changed: terms are introduced where first needed, problem first and name last (among them small cell, suppression, bias, share ratio, selective row drop, proxy label, feedback loop, selective labels, automation bias, seeded cases and privacy impact assessment); recap lines for the label, the confidence interval and the processor.
-- Changed: headings of predict-then-reveal slides are now questions, with the answer in the last reveal; kickers name ideas, not lab steps.
+- Changed: a slide that asks the room to predict no longer shows the answer before the press: its heading is a question or names the topic, and the finding is the last reveal; kickers name ideas, not lab steps.
 - Added: day 2 slide `outcome-definition`, split from `thresholds-and-labels` (one idea per slide).
-- Changed: 106 of 138 content slides reveal their points in steps; speaker notes follow the reveal.
-- Changed: the pre-work works without FN-106 notes (the instruments are linked) and says that Day 1 recaps the law's terms.
+- Changed: 108 of 138 content slides reveal their points in steps; speaker notes follow the reveal.
+- Added: day 1 slide `course-map`, the engine's course map, after the agenda; `course.json` lists the 31 terms the slides define, for the engine's term checks.
+- Changed: the pre-work works without FN-106: each basic topic names the part of the instrument to read, and Day 1's recap asks for the learners' sentences.
 
 ## 2027.2.0 (2026-12-15)
 
