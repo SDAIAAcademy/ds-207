@@ -1,13 +1,13 @@
 <!-- academy:title -->
-# Responsible Data Practice and Conduct in Analytical Work
+# Responsible Data Practice in Analytical Work
 
-الممارسة المسؤولة للبيانات وقواعد السلوك في العمل التحليلي
+الممارسة المسؤولة للبيانات في العمل التحليلي
 
 Data Science Track · SDAIA Academy · DS-207 · Level 200
 
-Handle an analytical request lawfully and fairly: test it against the PDPL, classify and share with conditions, release tables that single nobody out, compare groups honestly, document the work and hold the conversation that rescopes an unsafe request
+Handle personal data and fairness in an analysis: cut the extract to its purpose, carry out the rights that reach it, release tables that single nobody out, measure bias in the data before anyone trains on it, check proxies, feedback loops and human review, and write the impact assessment
 
-Participants handle an analytical engagement for a fictional university's student-success unit. They test requests against the Personal Data Protection Law (PDPL), classify the data and decide what may be shared with a government partner, suppress small cells in aggregate outputs, compare outcome and error rates across student groups, keep an analysis log and a datasheet, and handle three stakeholder conversations: scoping, pushing back on an unsafe request and explaining limits. Deeper de-identification and fairness audits are in DS-309.
+Participants handle an analytical engagement for a fictional university's student-success unit. They cut an extract to its purpose, treat the pseudonymised extract as the personal data it still is, carry out access, correction and consent-withdrawal requests, and decide what to destroy and what to retain. They suppress small cells in aggregate outputs, measure where bias enters the data before a model is trained (who is in it, who has labels, who each cleaning step drops) and name the bias with the national guide. On the last day they test a planned referral model for a proxy target, a feedback loop and automation bias in its human review, and write the privacy impact assessment that processing health data requires. The law's vocabulary comes from FN-106; measured re-identification risk, differencing attacks and fairness metrics for models are in DS-309.
 
 **Format:** Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -18,27 +18,27 @@ Participants handle an analytical engagement for a fictional university's studen
 
 | | Outcomes | Level | Evidence |
 |---|---|---|---|
-| LO1 | Explain the PDPL principles and the classification and sharing rules an analysis engages, from lawful basis to data subjects' rights and transfer, given five analysis requests from the case | Awareness | a note per request naming the rules engaged, at least four of five right |
-| LO2 | Classify the datasets and outputs of an analysis and decide what may be shared, with whom and in what form, given the student records, a partner's sharing request and the classification policy | Applied | a classification and sharing table with the control each decision requires |
+| LO1 | Cut an analysis extract to what its purpose needs and recognise when a new request is a secondary use, given the 30-column student registry and a stated purpose | Applied | a minimised extract with a log that gives each field's verdict and reason |
+| LO2 | Carry out access, correction and consent-withdrawal requests and the destroy-or-retain duty on a pseudonymised extract and every copy made from it, given a batch of requests and an inventory of copies | Applied | a request log, a corrected extract and a destruction log that a reviewer can check against the law's deadlines |
 | LO3 | Apply aggregation and small-cell suppression to results tables and check that no student can be singled out, given draft tables by college, nationality and disability status | Applied | release-ready tables and a log of each suppressed cell and the reason |
-| LO4 | Analyse referral and error rates across student groups and report differences with their uncertainty and possible causes, given a support-referral rule and its results by group | Applied | rates with intervals and two possible bias types with the check that separates them |
-| LO5 | Prepare a datasheet and an analysis log that let a reviewer trace each result to its data, decisions and approvals, given the case analysis and a template | Applied | a datasheet and log a peer uses to answer five audit questions |
-| LO6 | Lead a stakeholder conversation that rescopes an unsafe or unclear request into a lawful, answerable question, and record the agreement, given a role-played sponsor asking for an individual-level risk list | Performance | an observed role-play scored on a rubric and a written scope note |
+| LO4 | Measure where bias enters a dataset before a model is trained (who is in it, who has labels, who has values missing, who each cleaning step drops) and name the bias type behind a gap with the check that separates two candidates, given the referral data and the national bias guide | Applied | a bias profile of the training data and two gaps named with the check that separated them |
+| LO5 | Detect a proxy target, a feedback loop and automation bias in a referral system and propose the measurement that keeps each visible, given the rule's history and the advisors' review log | Applied | three measured findings, each with a proposed control and what it costs |
+| LO6 | Prepare a privacy impact assessment for an analysis of sensitive data, with impacts rated by severity and likelihood, measures, residual risk and the changes that trigger a new assessment, given a planned referral model and a template | Applied | an impact assessment that a data protection officer can act on |
 
 <!-- academy:units -->
 ## Units
 
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
-| Day 1 | Lawful analysis | What the law asks of an analyst; Purpose, minimisation and secondary use; Classifying data and outputs; Sharing requests | [`slides/day1.html`](slides/day1.html) |
-| Day 2 | Fair and safe outputs | Aggregate release and small cells; Where bias enters; Comparing groups; Naming the bias | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Professional conduct | Datasheets and analysis logs; Scoping with a sponsor; Pushing back without obstructing; Explaining limits | [`slides/day3.html`](slides/day3.html) |
+| Day 1 | Personal data in a dataset | Purpose, minimisation and secondary use; Pseudonymised data and its rights; Withdrawal: what stops, what stays; Destroy or retain | [`slides/day1.html`](slides/day1.html) |
+| Day 2 | Safe outputs and fair data | Aggregate release and small cells; Where bias enters; Measuring bias in a dataset before training; Naming the bias | [`slides/day2.html`](slides/day2.html) |
+| Day 3 | Bias in use and the impact assessment | Proxy targets; Feedback loops; Automation bias and human review; The impact assessment for sensitive data | [`slides/day3.html`](slides/day3.html) |
 | Capstone | Capstone: the responsible-practice pack |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
 ## Case study
 
-**Al-Qimam University, Student Success Unit.** Al-Qimam University is a fictional public university with six colleges. Its Student Success Unit runs Awn, a rule that refers students to academic support from attendance and midterm marks, and its analyst is asked to evaluate the rule, publish tables, answer a government partner and serve three sponsors. All 18,000 student records are synthetic, generated with a fixed seed, and planted with the problems the labs find: identifiers in free-text notes, small cells that a subtraction recovers, attendance that is under-recorded for one group, marks that are missing for another, a gap that vanishes inside colleges, and a sharing request that asks for too much.
+**Al-Qimam University, Student Success Unit.** Al-Qimam University is a fictional public university with six colleges. Its Student Success Unit runs Awn, a rule that refers students to academic support from attendance and midterm marks, and plans to replace it with a model trained on past terms. Its analyst evaluates the rule, answers students' requests about their data, publishes tables and prepares the training data and the impact assessment. All 18,000 student records are synthetic, generated with a fixed seed, and planted with the problems the labs find: identifiers in free-text notes, a student's rows in five copies, small cells that a subtraction recovers, attendance that is under-recorded for one group, marks that are missing for another, a cleaning step that drops one group, a label that stands in for need, and a review that rarely disagrees.
 
 <!-- academy:labs -->
 ## Labs
@@ -47,25 +47,25 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Five requests, which rules | [`D1_1_five_requests.ipynb`](labs/D1_1_five_requests.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_1_five_requests.ipynb) |
-| 1.2 | Day 1 · Session 2 | Cut the extract | [`D1_2_cut_extract.ipynb`](labs/D1_2_cut_extract.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_2_cut_extract.ipynb) |
-| 1.3 | Day 1 · Session 3 | Classify and control | [`D1_3_classify_control.ipynb`](labs/D1_3_classify_control.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_3_classify_control.ipynb) |
-| 1.4 | Day 1 · Session 4 | The Observatory's request | [`D1_4_sharing_request.ipynb`](labs/D1_4_sharing_request.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_4_sharing_request.ipynb) |
+| 1.1 | Day 1 · Session 1 | Cut the extract | [`D1_1_cut_extract.ipynb`](labs/D1_1_cut_extract.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_1_cut_extract.ipynb) |
+| 1.2 | Day 1 · Session 2 | Access and correction through the key | [`D1_2_rights_requests.ipynb`](labs/D1_2_rights_requests.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_2_rights_requests.ipynb) |
+| 1.3 | Day 1 · Session 3 | Thirty-seven withdrawals | [`D1_3_consent_withdrawal.ipynb`](labs/D1_3_consent_withdrawal.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_3_consent_withdrawal.ipynb) |
+| 1.4 | Day 1 · Session 4 | Twelve copies, three verdicts | [`D1_4_destroy_or_retain.ipynb`](labs/D1_4_destroy_or_retain.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D1_4_destroy_or_retain.ipynb) |
 | 2.1 | Day 2 · Session 1 | Suppress, then attack | [`D2_1_small_cells.ipynb`](labs/D2_1_small_cells.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_1_small_cells.ipynb) |
 | 2.2 | Day 2 · Session 2 | Four entry points | [`D2_2_bias_entry_points.ipynb`](labs/D2_2_bias_entry_points.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_2_bias_entry_points.ipynb) |
-| 2.3 | Day 2 · Session 3 | Rates with intervals | [`D2_3_group_rates.ipynb`](labs/D2_3_group_rates.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_3_group_rates.ipynb) |
+| 2.3 | Day 2 · Session 3 | A bias profile of the training data | [`D2_3_bias_profile.ipynb`](labs/D2_3_bias_profile.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_3_bias_profile.ipynb) |
 | 2.4 | Day 2 · Session 4 | Two gaps, two names | [`D2_4_name_the_bias.ipynb`](labs/D2_4_name_the_bias.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D2_4_name_the_bias.ipynb) |
-| 3.1 | Day 3 · Session 1 | Datasheet and log | [`D3_1_datasheet_log.ipynb`](labs/D3_1_datasheet_log.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_1_datasheet_log.ipynb) |
-| 3.2 | Day 3 · Session 2 | Scope in six minutes | [`D3_2_scoping_roleplay.ipynb`](labs/D3_2_scoping_roleplay.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_2_scoping_roleplay.ipynb) |
-| 3.3 | Day 3 · Session 3 | The risk list | [`D3_3_pushback_roleplay.ipynb`](labs/D3_3_pushback_roleplay.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_3_pushback_roleplay.ipynb) |
-| 3.4 | Day 3 · Session 4 | Three sentences and the capstone case | [`D3_4_limits_statement.ipynb`](labs/D3_4_limits_statement.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_4_limits_statement.ipynb) |
+| 3.1 | Day 3 · Session 1 | Visits are not need | [`D3_1_proxy_target.ipynb`](labs/D3_1_proxy_target.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_1_proxy_target.ipynb) |
+| 3.2 | Day 3 · Session 2 | Three terms of retraining | [`D3_2_feedback_loop.ipynb`](labs/D3_2_feedback_loop.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_2_feedback_loop.ipynb) |
+| 3.3 | Day 3 · Session 3 | Is the review real? | [`D3_3_review_log.ipynb`](labs/D3_3_review_log.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_3_review_log.ipynb) |
+| 3.4 | Day 3 · Session 4 | Assess the referral model | [`D3_4_impact_assessment.ipynb`](labs/D3_4_impact_assessment.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-207/blob/main/labs/D3_4_impact_assessment.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
 
-A responsible-practice pack for one of three synthetic engagements (sharing decision, suppressed tables and log, group comparison, datasheet, analysis log, scope note) in a public repository; eight-minute defence that includes a short role-play
+A responsible-practice pack for one of three synthetic engagements (minimised extract and log, rights and destruction logs, suppressed tables, a bias profile of the training data, proxy, feedback and review checks, impact assessment) in a public repository; eight-minute defence with a changed fact
 
-**Submission:** a public GitHub repository holding the pack, with a README that links each part and states who approved each release and what the analysis must not be used for. The defence takes eight minutes: six on the pack, including a two-minute role-play with the sponsor, and two in which the assessor changes one fact of the partner's request and the participant revises the sharing decision.
+**Submission:** A public GitHub repository holding the responsible-practice pack for one of the three synthetic engagements: the minimised extract's log, the request and destruction logs, the suppressed tables with the suppression log, the bias profile of the training data with two named bias types, the proxy, feedback-loop and review checks with a proposed control for each, and the privacy impact assessment, with a README that links each part and states what the analysis must not be used for. Then an eight-minute defence: six minutes on the pack, and two minutes in which the assessor changes one fact of the engagement and the participant revises the impact assessment.
 
 ## Prerequisites
 
@@ -82,7 +82,7 @@ Each line is a capability; the examples are interchangeable.
 - **Dataframes and analytical SQL engine:** DuckDB, Polars, pandas
 - **Personal data detection:** Presidio, regular-expression rules
 - **Group metrics:** Fairlearn, grouped metrics written in SQL or pandas
-- **Documentation templates:** Markdown datasheet templates in Git, Quarto documents
+- **Documentation templates:** Markdown impact assessment and log templates in Git, Quarto documents
 <!-- /academy:tools -->
 
 <!-- academy:sources -->
@@ -108,14 +108,15 @@ Each line is a capability; the examples are interchangeable.
 - [Generative AI Guidelines for Government (SDAIA)](https://sdaia.gov.sa/en/SDAIA/about/Files/GenAIGuidelinesForGovernmentENCompressed.pdf)
 - [Regulations and policies index (SDAIA)](https://sdaia.gov.sa/en/SDAIA/about/Pages/RegulationsAndPolicies.aspx)
 
-### Disclosure control, fairness and documentation
+### Disclosure control, bias and human review
 
 - [Frequently Asked Questions: Disclosure Avoidance (Privacy Technical Assistance Center, US Department of Education)](https://studentprivacy.ed.gov/sites/default/files/resource_document/file/FAQs_disclosure_avoidance_0.pdf)
-- [Gebru et al., Datasheets for Datasets](https://arxiv.org/abs/1803.09010)
 - [Suresh and Guttag, A Framework for Understanding Sources of Harm throughout the Machine Learning Life Cycle](https://arxiv.org/abs/1901.10002)
-- [Kleinberg, Mullainathan and Raghavan, Inherent Trade-Offs in the Fair Determination of Risk Scores](https://arxiv.org/abs/1609.05807)
-- [Chouldechova, Fair prediction with disparate impact](https://arxiv.org/abs/1610.07524)
 - [Barocas, Hardt and Narayanan, Fairness and Machine Learning](https://fairmlbook.org/)
+- [Obermeyer, Powers, Vogeli and Mullainathan, Dissecting racial bias in an algorithm used to manage the health of populations (Science, 2019)](https://www.science.org/doi/10.1126/science.aax2342)
+- [Lakkaraju et al., The Selective Labels Problem (KDD 2017)](https://dl.acm.org/doi/10.1145/3097983.3098066)
+- [Ensign et al., Runaway Feedback Loops in Predictive Policing](https://arxiv.org/abs/1706.09847)
+- [Goddard, Roudsari and Wyatt, Automation bias: a systematic review of frequency, effect mediators, and mitigators (JAMIA, 2012)](https://academic.oup.com/jamia/article/19/1/121/732254)
 
 ### Tools
 

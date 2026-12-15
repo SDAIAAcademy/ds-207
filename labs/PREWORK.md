@@ -35,7 +35,7 @@ page: <https://sdaia.gov.sa/en/SDAIA/about/Pages/RegulationsAndPolicies.aspx>.
 |---|---|---|---|
 | 1 | [Personal Data Protection Law](https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf) | Articles 10, 15 and 27 | When may data be collected or processed for a purpose other than the one it was collected for? What does the law ask of processing for scientific, research or statistical purposes? |
 | 2 | [General Rules for Secondary Use of Data](https://sdaia.gov.sa/Documents/GeneralRulesForSecondaryUseOfData_EN.pdf) | The definitions and the principles | What is "secondary use"? Name two conditions a secondary use must meet. |
-| 3 | [AI Bias Reference Guide](https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/EN-AI-BIAS.pdf) | The entries on measurement, coverage, aggregation and automation bias | For each of the four: one sentence, and one example from your own work. |
+| 3 | [AI Bias Reference Guide](https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/EN-AI-BIAS.pdf) | The entries on measurement, coverage, feedback loop and automation bias | For each of the four: one sentence, and one example from your own work. |
 
 ## Part 3 · Entry quiz (about 15 minutes)
 
