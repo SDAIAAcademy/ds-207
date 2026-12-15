@@ -1,5 +1,18 @@
 # Changes
 
+## 2027.3.0 (2026-12-15)
+
+Pacing pass: each term is introduced where the course first needs it, and slides reveal their
+points in the order the trainer speaks them. No topic, notebook, dataset, solution, checkpoint key or
+practice-bank key changed.
+
+- Changed: day 1 opens with a recap of the law's terms that the course uses, one line each (slide `from-fn106`, now "What this course assumes"); the slides no longer presume another course.
+- Changed: terms are introduced where first needed, problem first and name last (among them small cell, suppression, bias, share ratio, selective row drop, proxy label, feedback loop, selective labels, automation bias, seeded cases and privacy impact assessment); recap lines for the label, the confidence interval and the processor.
+- Changed: headings of predict-then-reveal slides are now questions, with the answer in the last reveal; kickers name ideas, not lab steps.
+- Added: day 2 slide `outcome-definition`, split from `thresholds-and-labels` (one idea per slide).
+- Changed: 106 of 138 content slides reveal their points in steps; speaker notes follow the reveal.
+- Changed: the pre-work works without FN-106 notes (the instruments are linked) and says that Day 1 recaps the law's terms.
+
 ## 2027.2.0 (2026-12-15)
 
 Aligned with the Data Science badge track. FN-106 already teaches the law, classification and

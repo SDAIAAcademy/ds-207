@@ -1,22 +1,22 @@
 # Pre-work: back to the law and the classification levels
 
-Do this before Day 1. It takes about two hours. You revisit what FN-106 (Responsible Data and AI
-Practice in the Kingdom) taught about the Personal Data Protection Law and data
-classification, read three short parts that are new, and take an entry quiz of ten questions.
+Do this before Day 1. It takes about two hours. You revisit the basics of the Personal Data
+Protection Law and data classification, which FN-106 (Responsible Data and AI Practice in the
+Kingdom) teaches, read three short parts that are new, and take an entry quiz of ten questions.
 
-This course does not teach the law again. It starts from the summaries below and asks a
+Day 1 recaps the terms of the law that the course uses, one line each. The course then asks a
 different question: what do they mean for someone who analyses data?
 
 **AI policy for the pre-work.** An assistant may tutor you through an instrument, but check every
 answer against the official text: assistants invent article numbers. Take the entry quiz without
 an assistant.
 
-## Part 1 · Revisit your FN-106 summaries (about 70 minutes)
+## Part 1 · Revisit the basics (about 70 minutes)
 
-Open your notes and the session summaries of FN-106. For each row, write two sentences of your
-own before you look anything up.
+If you took FN-106, open your notes and its session summaries; if not, use the instruments
+linked below. For each row, write two sentences of your own before you look anything up.
 
-| # | From FN-106 | Write, from memory |
+| # | Topic (taught in FN-106) | Write, from memory |
 |---|---|---|
 | 1 | Day 1 · Where personal data flows | What makes data "personal"? Which kinds does the law call sensitive? |
 | 2 | Day 1 · Lawful basis and minimisation | When may data be processed without consent? What does "minimum necessary" ask you to do? |
