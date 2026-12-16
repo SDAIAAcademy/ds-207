@@ -1258,7 +1258,7 @@ Course map: Day 3 of 3, session 1 of 4
 *What the label stands for*
 
 - **The target.** What the decision needs: the students who will struggle without support.
-- **What is recorded.** A proxy label is recorded and stands in for the target. Arabic: اسم بالوكالة.
+- **What is recorded.** A proxy label is recorded and stands in for the target. Arabic: تسمية بالوكالة.
 
 > **The question.** For whom does the proxy differ from the target?
 

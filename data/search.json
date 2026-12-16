@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T21:39:32Z",
+    "at": "2026-12-16T12:59:05Z",
     "version": "2027.3.0",
-    "commit": "f150d79"
+    "commit": "3180cae"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1005,7 +1005,7 @@
       "n": 6,
       "session": 1,
       "title": "A model learns the label it is given, not the decision you meant",
-      "text": "What the label stands for A model learns the label it is given, not the decision you meant The target What the decision needs: the students who will struggle without support. What is recorded A proxy label is recorded and stands in for the target. Arabic: اسم بالوكالة. The question. For whom does the proxy differ from the target? Later, in DS-310: proxies for a late outcome when a question is framed, and guarding one that carries a target.",
+      "text": "What the label stands for A model learns the label it is given, not the decision you meant The target What the decision needs: the students who will struggle without support. What is recorded A proxy label is recorded and stands in for the target. Arabic: تسمية بالوكالة. The question. For whom does the proxy differ from the target? Later, in DS-310: proxies for a late outcome when a question is framed, and guarding one that carries a target.",
       "href": "../slides/day3.html#target-and-proxy"
     },
     {
