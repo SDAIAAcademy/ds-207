@@ -191,4 +191,4 @@ A responsible-practice pack for one of three synthetic engagements (minimised ex
 
 SDAIA Academy · Data Science Track · Responsible Data Practice in Analytical Work
 
-Course version 2027.3.0 · engine 1.1.0 · built 2026-12-15 · commit f150d79
+Course version 2027.3.0 · engine 1.1.1 · built 2026-12-15 · commit f150d79
