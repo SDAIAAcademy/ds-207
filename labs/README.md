@@ -43,7 +43,7 @@ use Python and pandas only, on a laptop or in Google Colab.
 | File | What it is |
 |---|---|
 | `data/students.csv` | 18,000 synthetic student records, 30 columns, with free-text advisor notes |
-| `data/analysis_extract.csv` | The pseudonymised extract used from Day 2 on |
+| `data/analysis_extract.csv` | The pseudonymised extract used from Lab 1.2 on |
 | `data/roll_call_audit.csv` | A hand roll call used to check the attendance record |
 | `data/privacy_notice.md`, `data/release_policy.md` | The university's notice to students and the unit's release policy (threshold of 10) |
 | `data/d1_*`, `data/d2_*`, `data/d3_*` | The requests, survey files, copies, cleaning steps, label candidates and review log of each day's labs |

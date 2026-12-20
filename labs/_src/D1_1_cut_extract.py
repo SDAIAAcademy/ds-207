@@ -77,7 +77,7 @@ def decide() -> dict[str, tuple[str, str]]:
     d["student_id"] = ("coarsen", "a project pseudonym keeps one row per student without the registry number")
     d["college"] = ("keep", "the result is reported by college")
     d["level_year"] = ("keep", "the result is reported by level")
-    d["admission_route"] = ("keep", "bridging-year entrants have no midterm mark; needed to read the rule's result")
+    d["admission_route"] = ("keep", "many bridging-year entrants have no midterm mark; needed to read the rule's result")
     d["attendance_rate"] = ("keep", "an input of the rule")
     d["midterm_gpa"] = ("keep", "an input of the rule")
     d["rule_referred"] = ("keep", "what is being evaluated")
@@ -221,4 +221,4 @@ log[log["decision"] != "drop"]
 # </details>
 #
 # **Carry forward.** The decision table is the model for the capstone's extract. Day 2 starts from
-# `data/analysis_extract.csv`, this extract plus four group fields approved for the comparison.
+# `data/analysis_extract.csv`, this extract plus five group fields approved for the comparison.

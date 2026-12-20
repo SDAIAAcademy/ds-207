@@ -1,5 +1,19 @@
 # Changes
 
+## 2027.4.1 (2026-12-20)
+
+Corrections from a check of every figure against the labs and the sources. No topic, dataset, lab
+result, checkpoint key or practice-bank key changed.
+
+- Corrected: day 3 `cost-as-need`: the rise from 17.7% to 46.5% is the study's simulation with the disparity removed, not the result of a health-based label.
+- Corrected: day 2 `approved-extract` and Lab 1.1: five group fields are added to the extract, with first generation.
+- Corrected: day 1 `minimisation-log` and Lab 1.1: many bridging-year entrants have no midterm mark, not all of them.
+- Corrected: day 2 `gap-b-result`: without a mark, about four in five struggling students are missed.
+- Corrected: Lab 2.3's answer gives the drop rates of the comparison groups, 4% and 7%; Lab 2.4 and the answer key say that the 59% false-referral rate is for the 242 students with both a registered disability and a remote accommodation.
+- Corrected: day 3 `by-advisor` (agreement with the model's cases; seeded cases come later), `necessity` (the admission route is a model input) and the notes of `when-required` (Article 22 covers products and services offered to the public); the notes of day 2 `six-stages` name all seven sources of harm.
+- Corrected: the case summary (a student's rows are in four of five copies), the lab guide (the extract is used from Lab 1.2 on) and the answer key for Lab 3.3 and the housing engagement (82% of non-Saudi distances are 0).
+- Clarified: the stem of day 2 `check-entry-point` and one option of `q-pia-02`, so that only the key fits.
+
 ## 2027.4.0 (2026-12-20)
 
 Questions the screen had already answered. No topic, figure, dataset, lab code, checkpoint key or

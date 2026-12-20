@@ -612,7 +612,7 @@
         "Severity high, likelihood unlikely, level medium; evidence: the vendor has tested the model carefully",
         "Level low, because the stipend is small and students can ask for support themselves",
         "Severity high, likelihood likely, level high; evidence: 18% reached against 56% on the outcome label",
-        "Severity high, likelihood possible, level high; evidence: the real rate is unknown before the model runs"
+        "Severity high, likelihood possible, level high; evidence: left blank until the model has run"
       ],
       "correct": [
         2

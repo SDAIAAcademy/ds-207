@@ -263,7 +263,8 @@ print(decision)
 # <details><summary>Answers</summary>
 #
 # 1. The loss is not spread evenly: 36% of non-Saudi students and 32% of students with a remote
-#    accommodation, against almost nobody in other groups. A per-group drop rate is the answer.
+#    accommodation, against 4% of Saudi students and 7% of students without the accommodation.
+#    A per-group drop rate is the answer.
 # 2. Not by itself: groups can differ in how often they struggle. You need the rates to read
 #    every other measure, and a rate that differs because of how the label is recorded is a
 #    question for Day 3.

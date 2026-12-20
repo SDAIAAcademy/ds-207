@@ -206,7 +206,7 @@ def conclusions() -> dict[str, dict]:
     # BEGIN SOLUTION
     return {
         "A": {"supported": "measurement bias",
-              "evidence": "The card record is about 17 points below the roll call for students with a remote accommodation; their false-referral rate is 59% against 4% for other students with a registered disability.",
+              "evidence": "The card record is about 17 points below the roll call for students with a remote accommodation; among students with a registered disability, the false-referral rate is 59% with the accommodation and 4% without.",
               "fix": "Feed approved remote attendance into the record, or exclude the attendance signal for these students until it is.",
               "open": "The 187 students with a registered disability and no remote accommodation are a small group: a moderate gap for them could hide inside the interval."},
         "B": {"supported": "coverage bias",

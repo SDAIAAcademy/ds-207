@@ -29,7 +29,7 @@
       <li class="frag">Checks by group <b>do</b> need them</li>
       <li class="frag">Disability status is health data</li>
     </ul>
-    <div class="card c-teal frag"><h4>Log entry L002, approved by the data protection officer</h4><p class="small mb0">Gender, nationality group, disability status and remote accommodation are added for group checks, inside the unit, reported in aggregate.</p></div>
+    <div class="card c-teal frag"><h4>Log entry L002, approved by the data protection officer</h4><p class="small mb0">Gender, nationality group, disability status, first generation and remote accommodation are added for group checks, inside the unit, reported in aggregate.</p></div>
   </div>
   <aside class="notes"><p>Ask: can the unit check the rule by group without the group fields? Press 1: no. Press 2: disability status is health data. Press 3: the log entry, approved by the data protection officer. The file is <code>labs/data/analysis_extract.csv</code>, 18,000 rows and 13 columns. Nationality has been coarsened to Saudi and non-Saudi. Make the point that measuring fairness needs the sensitive fields; refusing to hold them does not make a rule fair, it makes its errors invisible. The approval is one more line of the kind of log Lab 1.1 writes: field, decision, reason, approver.</p></aside>
 </section>
@@ -199,7 +199,7 @@
     <div class="card flat c-navy frag" data-frag="c"><h4>6 · Reporting</h4><p class="small mb0">One rate for the whole university</p></div>
   </div>
   <div class="callout tip mt frag" data-frag="d"><b>At each stage, ask:</b> for whom could this step go wrong more often?</div>
-  <aside class="notes"><p>Press 1: the two inputs. Press 2: the rule's design, its limits and the outcome it is judged on. Press 3: what happens after the decision. Press 4: the question to ask at every stage. The stages are in <code>labs/data/referral_pipeline.json</code>, with one sentence each. The framework behind the walk is the life-cycle view of sources of harm: historical, representation, measurement, aggregation, evaluation and deployment.</p><p>Sources: Suresh and Guttag, A Framework for Understanding Sources of Harm throughout the Machine Learning Life Cycle.</p></aside>
+  <aside class="notes"><p>Press 1: the two inputs. Press 2: the rule's design, its limits and the outcome it is judged on. Press 3: what happens after the decision. Press 4: the question to ask at every stage. The stages are in <code>labs/data/referral_pipeline.json</code>, with one sentence each. The framework behind the walk is the life-cycle view of sources of harm: historical, representation, measurement, aggregation, learning, evaluation and deployment.</p><p>Sources: Suresh and Guttag, A Framework for Understanding Sources of Harm throughout the Machine Learning Life Cycle.</p></aside>
 </section>
 
 <section class="slide" id="recording-gap" data-lo="LO4">
@@ -279,7 +279,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>Where did the bias enter?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A library fines late returns. Evening students are fined twice as often. Returns are logged when staff scan the book; the desk closes before evening classes end, and the drop box is scanned next morning. Where is the gap from?</p>
+    <p class="lead">A library fines late returns. Evening students are fined twice as often. Returns are logged when staff scan the book; the desk closes before evening classes end, and the drop box is scanned next morning. On these facts, where is the gap from?</p>
     <div class="opts">
       <div class="opt" data-ok>Recording: the return time is logged later than the true return for one group</div>
       <div class="opt" data-why="Jumps to behaviour before checking the record: the data cannot yet tell late returns from late scans">Outcome: evening students return books later</div>
@@ -535,7 +535,7 @@
     </table>
     <ul class="bullets">
       <li><b>Candidates:</b> coverage (no marks) or aggregation (limits that do not fit)</li>
-      <li class="frag" data-frag="a">With a mark, similar rates; without one, three in four missed</li>
+      <li class="frag" data-frag="a">With a mark, similar rates; without one, about four in five missed</li>
       <li class="frag" data-frag="b"><b>Coverage bias.</b> Bring the bridging marks into the registry</li>
     </ul>
   </div>
