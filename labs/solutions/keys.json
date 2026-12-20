@@ -68,7 +68,7 @@
   },
   "housing": {
    "bias_group": "nationality_group",
-   "bias_note": "non-Saudi students have no home address in the Kingdom on file, so the distance is recorded as 0",
+   "bias_note": "non-Saudi students have no home address in the Kingdom on file, so the distance is recorded as 0 for most (353 of 429)",
    "missing_group": "disability_status",
    "missing_note": "income documents of students with a registered disability are filed with the disability office and not copied, so the band is blank for about half of them",
    "proxy": "complaints_filed",

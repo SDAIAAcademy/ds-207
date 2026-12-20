@@ -34,10 +34,8 @@ generative AI tool. You defend every sentence live.
 
 | Part | Share of the result |
 |---|---|
-| Supervised check, without AI, with scenario items in the style of the badge exam | 20% |
-| The pack, scored on the rubric above | 60% |
-| The live defence | 20% |
+| The pack, scored on the rubric above | 75% |
+| The live defence | 25% |
 
-To pass you need 70% overall and at least 60% on both the pack's rubric and the supervised
-check. The supervised check is proctored. The certificate is a certificate of completion with
-assessed work.
+To pass you need 70% overall and at least 60% on the pack's rubric. The certificate is a
+certificate of completion with assessed work.

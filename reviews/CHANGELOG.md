@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+The course text promises only what the course has, and two plain errors in the data are corrected. No lab computation, classification, practice question or checkpoint key changed.
+
+- Removed: the supervised check, which the course does not contain, from the capstone brief and the notes of day 3 and the capstone day.
+- Changed, marks: the 20% of the removed check is shared between the other two parts. The pack counts 75% (was 60%) and the live defence 25% (was 20%). The points inside the rubric are unchanged.
+- Changed, passing: 70% overall and at least 60% on the pack's rubric.
+- Kept: the pre-work with its entry quiz, which is a self-check outside the grade, and the follow-up task.
+- Fixed, trainers' key file of the housing engagement (`labs/solutions/keys.json`): the distance of non-Saudi students is recorded as 0 for most (353 of 429), not for all. The written answer key already said so.
+- Fixed, Lab 1.4: the folder list dates the request log 19 November 2026, the day of the last request it holds, not 12 November, before the first one arrived.
+
 ## 2027.4.1 (2026-12-20)
 
 Corrections from a check of every figure against the labs and the sources. No topic, dataset, lab
