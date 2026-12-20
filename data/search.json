@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-16T12:59:05Z",
-    "version": "2027.3.0",
-    "commit": "3180cae"
+    "at": "2026-12-20T02:26:55Z",
+    "version": "2027.4.0",
+    "commit": "1546642"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1374,7 +1374,7 @@
       "n": 47,
       "session": 4,
       "title": "The day's measurements are the evidence for the ratings",
-      "text": "Ratings you can check The day's measurements are the evidence for the ratings Impact Rating Evidence I1 Working students not contacted high, likely Visits label reaches 18% of them I2 Disability status shown to advisors high, possible Worklists show model inputs I3 \"At risk\" label follows a student low, likely 773 of 2,040 listed did not struggle I4 Contact on the model's word alone medium, likely 3 of 24 seeded cases caught",
+      "text": "Ratings you can check The day's measurements are the evidence for the ratings Impact Rating Evidence I1 Working students not contacted high, likely Visits label reaches 18% of them I2 Disability status shown to advisors high, possible Worklists show model inputs I3 \"At risk\" label follows a student low, likely On the outcome list, 773 of 2,040 did not struggle I4 Contact on the model's word alone medium, likely 3 of 24 seeded cases caught",
       "href": "../slides/day3.html#evidence-ratings"
     },
     {

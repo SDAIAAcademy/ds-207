@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-16T12:59:05Z",
-    "version": "2027.3.0",
-    "commit": "3180cae"
+    "at": "2026-12-20T02:26:55Z",
+    "version": "2027.4.0",
+    "commit": "1546642"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 4,
     "slides": 170,
-    "words": 10294,
+    "words": 10297,
     "notes": 154,
     "notes_ratio": 0.91,
     "activities": 14,
@@ -467,7 +467,7 @@
       "label": "Day 3",
       "title": "Bias in use and the impact assessment",
       "slides": 55,
-      "words": 3181,
+      "words": 3184,
       "notes": 50,
       "notes_ratio": 0.91,
       "activities": 5,
@@ -630,7 +630,7 @@
           "label": "Session 4",
           "title": "The impact assessment for sensitive data",
           "slides": 15,
-          "words": 892,
+          "words": 895,
           "notes": 14,
           "notes_ratio": 0.93,
           "activities": 1,

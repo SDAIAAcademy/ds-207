@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Practice in Analytical Work"
 code: "DS-207"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -509,7 +509,7 @@ Course map: Day 3 of 3, session 4 of 4
 | --- | --- | --- |
 | I1 Working students not contacted | high, likely | Visits label reaches 18% of them |
 | I2 Disability status shown to advisors | high, possible | Worklists show model inputs |
-| I3 "At risk" label follows a student | low, likely | 773 of 2,040 listed did not struggle |
+| I3 "At risk" label follows a student | low, likely | On the outcome list, 773 of 2,040 did not struggle |
 | I4 Contact on the model's word alone | medium, likely | 3 of 24 seeded cases caught |
 
 #### [day3#measures-residual] The four measures and the levels they leave
