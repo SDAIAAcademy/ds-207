@@ -46,7 +46,7 @@
     <div class="card c-amber frag"><h4>A total</h4><p class="small mb0">Hide the 1 and print the row total: the reader subtracts and has it back.</p></div>
     <div class="card c-purple frag"><h4>All or none</h4><p class="small mb0">"All 14 students of a programme were referred": no small cell, and each student's status is known.</p></div>
   </div>
-  <aside class="notes"><p>Ask the heading's question and take two answers. Then one press per way: a small cell, a total, all or none. A 1 is a person to anyone who knows that college. Ask who the attacker is: not a hacker, a classmate, a lecturer, a journalist. The US Department of Education's guidance uses a "reasonable person in the school community" as the standard. The third card is group disclosure: nobody is singled out, yet everyone in the group is described, so rates of 0% and 100% in small groups are checked as well as counts. A fourth way, two releases that differ by a few students, is DS-309's subject (differencing attacks); here, keep a register of every table you release.</p><p>Sources: Privacy Technical Assistance Center, Frequently Asked Questions: Disclosure Avoidance.</p></aside>
+  <aside class="notes"><p>The session's first outcome names the three ways: a small cell, a total, a rate of 0% or 100%. Ask: how can a rate of 100% point at a student when no count in the table is small? Take two answers. Then one press per way; the third answers the question. A 1 is a person to anyone who knows that college. Ask who the attacker is: not a hacker, a classmate, a lecturer, a journalist. The US Department of Education's guidance uses a "reasonable person in the school community" as the standard. The third card is group disclosure: nobody is singled out, yet everyone in the group is described, so rates of 0% and 100% in small groups are checked as well as counts. A fourth way, two releases that differ by a few students, is DS-309's subject (differencing attacks); here, keep a register of every table you release.</p><p>Sources: Privacy Technical Assistance Center, Frequently Asked Questions: Disclosure Avoidance.</p></aside>
 </section>
 
 <section class="slide" id="threshold-rule" data-lo="LO3">
@@ -81,7 +81,7 @@
       <div class="callout warn"><b>One student.</b> The 1 is a health fact about a nameable person.</div>
     </div>
   </div>
-  <aside class="notes"><p>This is table T3 of Lab 2.1, computed from the synthetic registry. Ask the room to find the problem before you press; the press shows the count and the verdict. Then ask: is 8 a problem? Under the unit's rule, yes.</p></aside>
+  <aside class="notes"><p>This is table T3 of Lab 2.1, computed from the synthetic registry. The highlighted 1 is the student of this session's first slide. Ask: how many cells of this table may not leave the unit? Press: five, and why the 1 is the worst of them. Anyone who left out the two 8s has forgotten the rule: no count from 1 to 9.</p></aside>
 </section>
 
 <section class="slide" id="subtraction-attack" data-lo="LO3">
@@ -104,7 +104,7 @@
       <div class="callout warn mt-s frag"><b>All five come back.</b> Suppression changed how the table looks, not what it reveals.</div>
     </div>
   </div>
-  <aside class="notes"><p>Ask the heading's question; most rooms say yes. Press 1: two subtractions. Press 2: every hidden cell comes back. Demonstration: run task 3 of the lab. The function recovers every cell that is the only suppressed one in its row or column. This is the most common real mistake in published tables: a "c" beside an exact total.</p></aside>
+  <aside class="notes"><p>It is not safe: the card on totals said so at the start of the session. Ask: how many of the five hidden counts can you get back? Give the room a minute with the table. Press 1: two of the subtractions. Press 2: all five come back. Demonstration: run task 3 of the lab. The function recovers every cell that is the only suppressed one in its row or column. This is the most common real mistake in published tables: a "c" beside an exact total.</p></aside>
 </section>
 
 <section class="slide" id="complementary" data-lo="LO3">
@@ -313,7 +313,7 @@
   </div>
   <div class="callout recap mt"><b>Recap.</b> A <dfn>label</dfn> is the recorded outcome a model learns to predict; here, whether a student struggled.</div>
   <div class="callout tip mt frag"><b>Four questions per group.</b> Who is in it? Who has the label? Who has values missing? Whom did each step drop?</div>
-  <aside class="notes"><p>The pipeline and the recap show first; the recap line is all the room needs. Ask: what would you check before anyone trains? Then press for the four questions. The case moves on: the unit plans to replace the referral rule with a model trained on this term's records, and a vendor has cleaned the pseudonymised extract into a training table. Nothing is trained in this course. The point is that every measure here can be computed before training, when a repair is still cheap. Measures of a trained model's errors by group are in AE-201 and DS-309.</p></aside>
+  <aside class="notes"><p>The pipeline and the recap show first; the recap line is all the room needs. The case moves on: the unit plans to replace the referral rule with a model trained on the last three terms, and a vendor has cleaned the newest of them, this term's pseudonymised extract, into a training table. Ask: the model is trained next month; why check the table now, and not the model's errors later? Because a repair is still cheap, and because the rows a step dropped are in no later error count on this table. Then press: the four checks of the section slide, as questions to put to each group. Nothing is trained in this course. Measures of a trained model's errors by group are in AE-201 and DS-309.</p></aside>
 </section>
 
 <section class="slide" id="four-measures" data-lo="LO4">
@@ -354,7 +354,7 @@
     <tr><td>Women</td><td class="num">45.7%</td><td class="num">45.7%</td><td class="num frag" data-frag="a">1.00</td></tr>
   </table>
   <p class="caption frag" data-frag="b">Bridging-year entrants carry less than half their weight.</p>
-  <aside class="notes"><p>Ask which group is furthest from its weight. Press 1: the ratios. Press 2: the verdict. Task 1 of Lab 2.3. A ratio is a weight, not a count: 917 bridging-year rows remain, which sounds like plenty, yet the model is fitted as if the group were 5.5% of the students. The guide's name for data that under-represents part of the population is coverage bias, the same name as yesterday's missing marks.</p><p>Sources: AI Bias Reference Guide, coverage bias.</p></aside>
+  <aside class="notes"><p>Ask which group is furthest from its weight. Press 1: the ratios. Press 2: the verdict. Task 1 of Lab 2.3. A ratio is a weight, not a count: 917 bridging-year rows remain, which sounds like plenty, yet the model is fitted as if the group were 5.5% of the students. The guide's name for data that under-represents part of the population is coverage bias, the same name as session 2's missing marks.</p><p>Sources: AI Bias Reference Guide, coverage bias.</p></aside>
 </section>
 
 <section class="slide" id="label-rates" data-lo="LO4">
@@ -401,7 +401,7 @@
     </ul>
     <div class="card c-coral frag"><h4><dfn data-term="selective row drop|selective drop">Selective row drop</dfn></h4><p class="small mb0">A step that removes one group far more than others. A defective record looks like an outlier.</p></div>
   </div>
-  <aside class="notes"><p>The rule shows first; ask whom it will drop. Press 1: the record is low for one group. Press 2: whom the rule drops. Press 3: the name for it. The vendor's step text calls these rows "card faults". It is half right: the record is faulty, and the fault belongs to a group. Dropping the rows hides the defect and the group together. Ask: what would the model learn about remote students from 204 rows chosen because their record happened to be less wrong?</p></aside>
+  <aside class="notes"><p>The rule shows first; the last table showed whom it hits: remote students. Ask: why does a rule that names no group fall on one? Press 1: the record is low for that group, as session 2's audit found. Press 2: the counts. Press 3: the name for it. The vendor's step text calls these rows "card faults". It is half right: the record is faulty, and the fault belongs to a group. Dropping the rows hides the defect and the group together. Ask: what would the model learn about remote students from 204 rows chosen because their record happened to be less wrong?</p></aside>
 </section>
 
 <section class="slide" id="flag-not-drop" data-lo="LO4">

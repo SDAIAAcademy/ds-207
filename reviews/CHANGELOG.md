@@ -1,5 +1,15 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+Questions the screen had already answered. No topic, figure, dataset, lab code, checkpoint key or
+practice-bank key changed.
+
+- Changed: thirteen trainer questions asked for something that the section slide, the heading or an earlier press had already shown. Each now asks for something the room has not seen: day 1 `pseudonym-is-personal`, `key-finds-rows`, `correction-steps`, `what-stays`; day 2 `aggregates-disclose`, `draft-table`, `subtraction-attack`, `model-learns-data`, `outlier-is-a-group`; day 3 `how-it-learns`, `lot-reveals`, `agreement-headline`, `seeded-cases`. The notes of `loop-defined` no longer ask for the link that its heading names.
+- Corrected: the planned model is trained on the last three terms, and the vendor's training table is the newest of them (`model-learns-data`, Lab 2.3), in line with Day 3's plan and the plan file.
+- Corrected: `evidence-ratings` now says that its count for impact I3 (773 of 2,040) is from the list trained on the term outcome; its notes and Lab 3.4 give the count on the visits list, 836. The rating is the same.
+- Corrected: the notes of `share-ratios` place the missing marks in session 2 of the same day.
+
 ## 2027.3.0 (2026-12-15)
 
 Pacing pass: each term is introduced where the course first needs it, and slides reveal their
