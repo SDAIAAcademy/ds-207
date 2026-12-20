@@ -303,7 +303,7 @@ ENGAGEMENTS = {
         "unit": "Student Housing Office", "rule_name": "the priority score",
         "rule": "A student gets priority for a campus room when the recorded home distance is above 150 km or the family income band is the lowest.",
         "flag": "priority_given", "outcome": "needed_room", "x1": "home_distance_km", "x2": "income_band_low",
-        "bias_group": "nationality_group", "bias_note": "non-Saudi students have no home address in the Kingdom on file, so the distance is recorded as 0",
+        "bias_group": "nationality_group", "bias_note": "non-Saudi students have no home address in the Kingdom on file, so the distance is recorded as 0 for most (353 of 429)",
         "missing_group": "disability_status", "missing_note": "income documents of students with a registered disability are filed with the disability office and not copied, so the band is blank for about half of them",
         "proxy": "complaints_filed", "proxy_text": "complaints filed at the housing desk this year",
         "plan": "The office plans to replace the score with a model trained on these records, and proposes `complaints_filed` of 1 or more as its label.",
@@ -488,13 +488,11 @@ generative AI tool. You defend every sentence live.
 
 | Part | Share of the result |
 |---|---|
-| Supervised check, without AI, with scenario items in the style of the badge exam | 20% |
-| The pack, scored on the rubric above | 60% |
-| The live defence | 20% |
+| The pack, scored on the rubric above | 75% |
+| The live defence | 25% |
 
-To pass you need 70% overall and at least 60% on both the pack's rubric and the supervised
-check. The supervised check is proctored. The certificate is a certificate of completion with
-assessed work.
+To pass you need 70% overall and at least 60% on the pack's rubric. The certificate is a
+certificate of completion with assessed work.
 """)
     for name, text in pack_files().items():
         write_text(CAP / "pack_template" / name, text)
@@ -870,7 +868,7 @@ DAY1_FOLDER = [
     ("referral_eval/exports/low_attendance.csv", "csv", "2026-10-14", "pid,college,attendance_rate", 0),
     ("referral_eval/figures/referral_by_college.png", "png", "2026-11-25", "", 0),
     ("referral_eval/logs/minimisation_log.csv", "csv", "2026-10-06", "field,decision,reason", 0),
-    ("referral_eval/logs/request_log.csv", "csv", "2026-11-12", "request,received,student_id,kind,deadline,status", 0),
+    ("referral_eval/logs/request_log.csv", "csv", "2026-11-19", "request,received,student_id,kind,deadline,status", 0),
     ("referral_eval/notebooks/referral_eval.ipynb", "ipynb", "2026-11-28", "", 20),
     ("referral_eval/notebooks/scratch_checks.ipynb", "ipynb", "2026-10-30", "", 15),
     ("referral_eval/notebooks/plots.ipynb", "ipynb", "2026-11-25", "", 0),
