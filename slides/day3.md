@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Practice in Analytical Work"
 code: "DS-207"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -86,7 +86,7 @@ Later, in DS-310: proxies for a late outcome when a question is framed, and guar
 - The target was health need; the label was cost
 - Patients with less access to care cost less at the same illness
 - At the same score, Black patients were considerably sicker
-- With a health-based label, their share of extra help rose from 17.7% to 46.5%
+- Removing the disparity would raise their share of extra help from 17.7% to 46.5%
 
 #### [day3#visits-label] The vendor proposes "used the support centre" as the label
 
@@ -350,7 +350,7 @@ Course map: Day 3 of 3, session 3 of 4
 
 > **Both explanations predict 97.1%.** Look for evidence on which they disagree.
 
-#### [day3#by-advisor] Four of twelve advisors never removed a case
+#### [day3#by-advisor] Four of twelve advisors agreed with every case the model listed
 
 *By advisor*
 
@@ -486,7 +486,7 @@ Course map: Day 3 of 3, session 4 of 4
 
 *Element e*
 
-- **Model inputs.** College, level, midterm marks, attendance, logins. The label: the term outcome.
+- **Model inputs.** College, level, admission route, midterm marks, attendance, logins. The label: the term outcome.
 - **Held by the disability office.** Disability and accommodation fields, used only to check reach by group, in aggregate.
 
 #### [day3#rating-grid] Rate each impact by severity and likelihood

@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Practice in Analytical Work"
 code: "DS-207"
-version: "2027.4.0"
+version: "2027.4.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -16,7 +16,7 @@ Participants handle an analytical engagement for a fictional university's studen
 
 - **Audience:** Practitioners. Graduates and early-career analysts who have completed the FN courses or passed the placement test, and analysts moving into data science.
 - **Prerequisites:** FN-106 Responsible Data and AI Practice in the Kingdom; Computes rates and a confidence interval for a proportion by group in SQL or a dataframe; Has written a short analytical report for a non-specialist reader
-- **Case study:** A public university, Student Success Unit: The case organisation is a fictional public university with six colleges. Its Student Success Unit runs a referral rule that refers students to academic support from attendance and midterm marks, and plans to replace it with a model trained on past terms. Its analyst evaluates the rule, answers students' requests about their data, publishes tables and prepares the training data and the impact assessment. All 18,000 student records are synthetic, generated with a fixed seed, and planted with the problems the labs find: identifiers in free-text notes, a student's rows in five copies, small cells that a subtraction recovers, attendance that is under-recorded for one group, marks that are missing for another, a cleaning step that drops one group, a label that stands in for need, and a review that rarely disagrees.
+- **Case study:** A public university, Student Success Unit: The case organisation is a fictional public university with six colleges. Its Student Success Unit runs a referral rule that refers students to academic support from attendance and midterm marks, and plans to replace it with a model trained on past terms. Its analyst evaluates the rule, answers students' requests about their data, publishes tables and prepares the training data and the impact assessment. All 18,000 student records are synthetic, generated with a fixed seed, and planted with the problems the labs find: identifiers in free-text notes, a student's rows in four of five copies, small cells that a subtraction recovers, attendance that is under-recorded for one group, marks that are missing for another, a cleaning step that drops one group, a label that stands in for need, and a review that rarely disagrees.
 
 ## Outcomes
 
@@ -179,7 +179,7 @@ Course map: Day 1 of 3, session 1 of 4
 | Field | Decision | Reason |
 | --- | --- | --- |
 | `student_id` | coarsen | A project pseudonym keeps one row per student |
-| `admission_route` | keep | Bridging-year entrants have no midterm mark |
+| `admission_route` | keep | Many bridging-year entrants have no midterm mark |
 | `term_gpa` | drop | The outcome flag already says struggled or not |
 | `advisor_note` | drop | Free text cannot be checked field by field |
 
@@ -667,7 +667,7 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - Checks by group **do** need them
 - Disability status is health data
 
-- **Log entry L002, approved by the data protection officer.** Gender, nationality group, disability status and remote accommodation are added for group checks, inside the unit, reported in aggregate.
+- **Log entry L002, approved by the data protection officer.** Gender, nationality group, disability status, first generation and remote accommodation are added for group checks, inside the unit, reported in aggregate.
 
 ### Session 1: Aggregate release and small cells
 
@@ -894,7 +894,7 @@ Course map: Day 2 of 3, session 2 of 4
 
 *Checkpoint*
 
-**Question:** A library fines late returns. Evening students are fined twice as often. Returns are logged when staff scan the book; the desk closes before evening classes end, and the drop box is scanned next morning. Where is the gap from?
+**Question:** A library fines late returns. Evening students are fined twice as often. Returns are logged when staff scan the book; the desk closes before evening classes end, and the drop box is scanned next morning. On these facts, where is the gap from?
 
 - A. Recording: the return time is logged later than the true return for one group
 - B. Outcome: evening students return books later
@@ -1140,7 +1140,7 @@ Two gaps are clear, A and B; the third interval includes zero.
 | Mark missing | 76.7% (65.8 to 84.9) | 86.2% (77.4 to 91.9) |
 
 - **Candidates:** coverage (no marks) or aggregation (limits that do not fit)
-- With a mark, similar rates; without one, three in four missed
+- With a mark, similar rates; without one, about four in five missed
 - **Coverage bias.** Bring the bridging marks into the registry
 
 #### [day2#name-decides-fix] Where each conclusion would have led
@@ -1271,7 +1271,7 @@ Later, in DS-310: proxies for a late outcome when a question is framed, and guar
 - The target was health need; the label was cost
 - Patients with less access to care cost less at the same illness
 - At the same score, Black patients were considerably sicker
-- With a health-based label, their share of extra help rose from 17.7% to 46.5%
+- Removing the disparity would raise their share of extra help from 17.7% to 46.5%
 
 #### [day3#visits-label] The vendor proposes "used the support centre" as the label
 
@@ -1535,7 +1535,7 @@ Course map: Day 3 of 3, session 3 of 4
 
 > **Both explanations predict 97.1%.** Look for evidence on which they disagree.
 
-#### [day3#by-advisor] Four of twelve advisors never removed a case
+#### [day3#by-advisor] Four of twelve advisors agreed with every case the model listed
 
 *By advisor*
 
@@ -1671,7 +1671,7 @@ Course map: Day 3 of 3, session 4 of 4
 
 *Element e*
 
-- **Model inputs.** College, level, midterm marks, attendance, logins. The label: the term outcome.
+- **Model inputs.** College, level, admission route, midterm marks, attendance, logins. The label: the term outcome.
 - **Held by the disability office.** Disability and accommodation fields, used only to check reach by group, in aggregate.
 
 #### [day3#rating-grid] Rate each impact by severity and likelihood

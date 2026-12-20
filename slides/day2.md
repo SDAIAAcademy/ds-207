@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Practice in Analytical Work"
 code: "DS-207"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -51,7 +51,7 @@ Data Science Track · 3 teaching days + capstone day · 4 sessions · 4 labs · 
 - Checks by group **do** need them
 - Disability status is health data
 
-- **Log entry L002, approved by the data protection officer.** Gender, nationality group, disability status and remote accommodation are added for group checks, inside the unit, reported in aggregate.
+- **Log entry L002, approved by the data protection officer.** Gender, nationality group, disability status, first generation and remote accommodation are added for group checks, inside the unit, reported in aggregate.
 
 ### Session 1: Aggregate release and small cells
 
@@ -278,7 +278,7 @@ Course map: Day 2 of 3, session 2 of 4
 
 *Checkpoint*
 
-**Question:** A library fines late returns. Evening students are fined twice as often. Returns are logged when staff scan the book; the desk closes before evening classes end, and the drop box is scanned next morning. Where is the gap from?
+**Question:** A library fines late returns. Evening students are fined twice as often. Returns are logged when staff scan the book; the desk closes before evening classes end, and the drop box is scanned next morning. On these facts, where is the gap from?
 
 - A. Recording: the return time is logged later than the true return for one group
 - B. Outcome: evening students return books later
@@ -524,7 +524,7 @@ Two gaps are clear, A and B; the third interval includes zero.
 | Mark missing | 76.7% (65.8 to 84.9) | 86.2% (77.4 to 91.9) |
 
 - **Candidates:** coverage (no marks) or aggregation (limits that do not fit)
-- With a mark, similar rates; without one, three in four missed
+- With a mark, similar rates; without one, about four in five missed
 - **Coverage bias.** Bring the bridging marks into the registry
 
 #### [day2#name-decides-fix] Where each conclusion would have led

@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Practice in Analytical Work"
 code: "DS-207"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -163,7 +163,7 @@ Course map: Day 1 of 3, session 1 of 4
 | Field | Decision | Reason |
 | --- | --- | --- |
 | `student_id` | coarsen | A project pseudonym keeps one row per student |
-| `admission_route` | keep | Bridging-year entrants have no midterm mark |
+| `admission_route` | keep | Many bridging-year entrants have no midterm mark |
 | `term_gpa` | drop | The outcome flag already says struggled or not |
 | `advisor_note` | drop | Free text cannot be checked field by field |
 

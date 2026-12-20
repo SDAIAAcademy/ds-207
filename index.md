@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Practice in Analytical Work"
 code: "DS-207"
-version: "2027.4.0"
+version: "2027.4.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-207/index.html"
@@ -23,7 +23,7 @@ Participants handle an analytical engagement for a fictional university's studen
 
 ## The case study
 
-**A public university, Student Success Unit.** The case organisation is a fictional public university with six colleges. Its Student Success Unit runs a referral rule that refers students to academic support from attendance and midterm marks, and plans to replace it with a model trained on past terms. Its analyst evaluates the rule, answers students' requests about their data, publishes tables and prepares the training data and the impact assessment. All 18,000 student records are synthetic, generated with a fixed seed, and planted with the problems the labs find: identifiers in free-text notes, a student's rows in five copies, small cells that a subtraction recovers, attendance that is under-recorded for one group, marks that are missing for another, a cleaning step that drops one group, a label that stands in for need, and a review that rarely disagrees.
+**A public university, Student Success Unit.** The case organisation is a fictional public university with six colleges. Its Student Success Unit runs a referral rule that refers students to academic support from attendance and midterm marks, and plans to replace it with a model trained on past terms. Its analyst evaluates the rule, answers students' requests about their data, publishes tables and prepares the training data and the impact assessment. All 18,000 student records are synthetic, generated with a fixed seed, and planted with the problems the labs find: identifiers in free-text notes, a student's rows in four of five copies, small cells that a subtraction recovers, attendance that is under-recorded for one group, marks that are missing for another, a cleaning step that drops one group, a label that stands in for need, and a review that rarely disagrees.
 
 ## The course
 
@@ -191,4 +191,4 @@ A responsible-practice pack for one of three synthetic engagements (minimised ex
 
 SDAIA Academy · Data Science Track · Responsible Data Practice in Analytical Work
 
-Course version 2027.4.0 · engine 1.1.1 · built 2026-12-20 · commit 1546642
+Course version 2027.4.1 · engine 1.1.2 · built 2026-12-20 · commit c41661e

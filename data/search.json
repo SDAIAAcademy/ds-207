@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T02:26:55Z",
-    "version": "2027.4.0",
-    "commit": "1546642"
+    "at": "2026-12-20T09:00:20Z",
+    "version": "2027.4.1",
+    "commit": "c41661e"
   },
   "lang": "en",
   "dir": "ltr",
@@ -132,7 +132,7 @@
       "n": 14,
       "session": 1,
       "title": "The cut is a decision, so it leaves a log",
-      "text": "Recording why The cut is a decision, so it leaves a log Field Decision Reason student_id coarsen A project pseudonym keeps one row per student admission_route keep Bridging-year entrants have no midterm mark term_gpa drop The outcome flag already says struggled or not advisor_note drop Free text cannot be checked field by field Who reads it. The registrar, the reviewer, and you, six months later.",
+      "text": "Recording why The cut is a decision, so it leaves a log Field Decision Reason student_id coarsen A project pseudonym keeps one row per student admission_route keep Many bridging-year entrants have no midterm mark term_gpa drop The outcome flag already says struggled or not advisor_note drop Free text cannot be checked field by field Who reads it. The registrar, the reviewer, and you, six months later.",
       "href": "../slides/day1.html#minimisation-log"
     },
     {
@@ -546,7 +546,7 @@
       "n": 4,
       "session": 0,
       "title": "Today's extract and the group fields",
-      "text": "Where today starts Today's extract and the group fields Yesterday's extract dropped the group fields: its purpose did not need them Checks by group do need them Disability status is health data Log entry L002, approved by the data protection officer Gender, nationality group, disability status and remote accommodation are added for group checks, inside the unit, reported in aggregate.",
+      "text": "Where today starts Today's extract and the group fields Yesterday's extract dropped the group fields: its purpose did not need them Checks by group do need them Disability status is health data Log entry L002, approved by the data protection officer Gender, nationality group, disability status, first generation and remote accommodation are added for group checks, inside the unit, reported in aggregate.",
       "href": "../slides/day2.html#approved-extract"
     },
     {
@@ -726,7 +726,7 @@
       "n": 24,
       "session": 2,
       "title": "Where did the bias enter?",
-      "text": "Checkpoint Where did the bias enter? A library fines late returns. Evening students are fined twice as often. Returns are logged when staff scan the book; the desk closes before evening classes end, and the drop box is scanned next morning. Where is the gap from? Recording: the return time is logged later than the true return for one group Outcome: evening students return books later Thresholds: the loan period is too short for evening students Reporting: the fine rate is reported for all students together",
+      "text": "Checkpoint Where did the bias enter? A library fines late returns. Evening students are fined twice as often. Returns are logged when staff scan the book; the desk closes before evening classes end, and the drop box is scanned next morning. On these facts, where is the gap from? Recording: the return time is logged later than the true return for one group Outcome: evening students return books later Thresholds: the loan period is too short for evening students Reporting: the fine rate is reported for all students together",
       "href": "../slides/day2.html#check-entry-point"
     },
     {
@@ -906,7 +906,7 @@
       "n": 44,
       "session": 4,
       "title": "Compare students with a mark and without one: where does the gap go?",
-      "text": "Gap B · missed students, non-Saudi Compare students with a mark and without one: where does the gap go? Missed rate Saudi non-Saudi Mark present 41.6% (39.4 to 43.9) 45.9% (37.6 to 54.3) Mark missing 76.7% (65.8 to 84.9) 86.2% (77.4 to 91.9) Candidates: coverage (no marks) or aggregation (limits that do not fit) With a mark, similar rates; without one, three in four missed Coverage bias. Bring the bridging marks into the registry",
+      "text": "Gap B · missed students, non-Saudi Compare students with a mark and without one: where does the gap go? Missed rate Saudi non-Saudi Mark present 41.6% (39.4 to 43.9) 45.9% (37.6 to 54.3) Mark missing 76.7% (65.8 to 84.9) 86.2% (77.4 to 91.9) Candidates: coverage (no marks) or aggregation (limits that do not fit) With a mark, similar rates; without one, about four in five missed Coverage bias. Bring the bridging marks into the registry",
       "href": "../slides/day2.html#gap-b-result"
     },
     {
@@ -1014,7 +1014,7 @@
       "n": 7,
       "session": 1,
       "title": "A health system ranked patients by past cost of care",
-      "text": "A published case A health system ranked patients by past cost of care The target was health need; the label was cost Patients with less access to care cost less at the same illness At the same score, Black patients were considerably sicker With a health-based label, their share of extra help rose from 17.7% to 46.5%",
+      "text": "A published case A health system ranked patients by past cost of care The target was health need; the label was cost Patients with less access to care cost less at the same illness At the same score, Black patients were considerably sicker Removing the disparity would raise their share of extra help from 17.7% to 46.5%",
       "href": "../slides/day3.html#cost-as-need"
     },
     {
@@ -1256,8 +1256,8 @@
       "id": "by-advisor",
       "n": 34,
       "session": 3,
-      "title": "Four of twelve advisors never removed a case",
-      "text": "By advisor Four of twelve advisors never removed a case Advisor Agreement Median seconds A03 100% 7 A06 100% 38 A07 100% 7 A11 100% 9 Other eight 92 to 99% 43 to 63",
+      "title": "Four of twelve advisors agreed with every case the model listed",
+      "text": "By advisor Four of twelve advisors agreed with every case the model listed Advisor Agreement Median seconds A03 100% 7 A06 100% 38 A07 100% 7 A11 100% 9 Other eight 92 to 99% 43 to 63",
       "href": "../slides/day3.html#by-advisor"
     },
     {
@@ -1356,7 +1356,7 @@
       "n": 45,
       "session": 4,
       "title": "Where the disability fields go",
-      "text": "Element e Where the disability fields go Model inputs College, level, midterm marks, attendance, logins. The label: the term outcome. Held by the disability office Disability and accommodation fields, used only to check reach by group, in aggregate.",
+      "text": "Element e Where the disability fields go Model inputs College, level, admission route, midterm marks, attendance, logins. The label: the term outcome. Held by the disability office Disability and accommodation fields, used only to check reach by group, in aggregate.",
       "href": "../slides/day3.html#necessity"
     },
     {

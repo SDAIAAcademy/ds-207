@@ -6,7 +6,7 @@
     "code": "DS-207",
     "title": "Responsible Data Practice in Analytical Work",
     "lang": "en",
-    "version": "2027.4.0"
+    "version": "2027.4.1"
   },
   "questions": [
     {
@@ -191,7 +191,7 @@
     {
       "id": "check-entry-point-q1",
       "type": "single",
-      "prompt": "A library fines late returns. Evening students are fined twice as often. Returns are logged when staff scan the book; the desk closes before evening classes end, and the drop box is scanned next morning. Where is the gap from?",
+      "prompt": "A library fines late returns. Evening students are fined twice as often. Returns are logged when staff scan the book; the desk closes before evening classes end, and the drop box is scanned next morning. On these facts, where is the gap from?",
       "options": [
         "Recording: the return time is logged later than the true return for one group",
         "Outcome: evening students return books later",
@@ -1057,7 +1057,7 @@
         "Severity high, likelihood unlikely, level medium; evidence: the vendor has tested the model carefully",
         "Level low, because the stipend is small and students can ask for support themselves",
         "Severity high, likelihood likely, level high; evidence: 18% reached against 56% on the outcome label",
-        "Severity high, likelihood possible, level high; evidence: the real rate is unknown before the model runs"
+        "Severity high, likelihood possible, level high; evidence: left blank until the model has run"
       ],
       "correct": [
         2
