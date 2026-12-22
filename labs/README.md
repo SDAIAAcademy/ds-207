@@ -44,6 +44,7 @@ use Python and pandas only, on a laptop or in Google Colab.
 advising office gets its worklist from 11 October. Term 1 ends on 29 October. The unit cuts the
 extract, which holds the term's results, on 1 November. The evaluation report is approved on 10
 December.
+
 | File | What it is |
 |---|---|
 | `data/students.csv` | 18,000 synthetic student records, 30 columns, with free-text advisor notes |
