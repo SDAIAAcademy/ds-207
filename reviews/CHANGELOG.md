@@ -2,7 +2,7 @@
 
 ## 2027.6.0 (2026-12-22)
 
-Source: the Director's answers of 22 December 2026 (point C12, option b). No question key, slide id, count or due date changed.
+No question key, slide id, count or due date changed.
 
 - The case now has one calendar, written in `labs/README.md`. The rule refers students from 27 September to 8 October 2026 (it said 18 to 29 October), so the worklists of 11 and 16 October can hold them. Term 1 ends on 29 October.
 - The extract, the minimisation log and the file that joins student numbers to codes are dated 1 November (they said 6 and 7 October), after the end of term 1 and before the first copies left the unit on 3 November. Lab 1.1 says so.
