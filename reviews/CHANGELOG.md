@@ -1,5 +1,15 @@
 # Changes
 
+## 2027.6.0 (2026-12-22)
+
+Source: the Director's answers of 22 December 2026 (point C12, option b). No question key, slide id, count or due date changed.
+
+- The case now has one calendar, written in `labs/README.md`. The rule refers students from 27 September to 8 October 2026 (it said 18 to 29 October), so the worklists of 11 and 16 October can hold them. Term 1 ends on 29 October.
+- The extract, the minimisation log and the file that joins student numbers to codes are dated 1 November (they said 6 and 7 October), after the end of term 1 and before the first copies left the unit on 3 November. Lab 1.1 says so.
+- Files made from the extract follow it: the low-attendance export 2 November (14 October), `clean.py` 2 November (8 October), `rates.py` 5 November (21 October) and the scratch notebook 8 November (30 October).
+- The low-attendance export is on the unit drive everywhere: `every-copy` (day 1), Lab 1.2 and practice question `q-rights-01` put it on the analyst's laptop. The stored answer of Lab 1.2 follows.
+- All twelve labs were run before and after: every check passes and the printed results are the same.
+
 ## 2027.5.0 (2026-12-20)
 
 The course text promises only what the course has, and two plain errors in the data are corrected. No lab computation, classification, practice question or checkpoint key changed.

@@ -49,7 +49,8 @@ students = U.load("students.csv")
 # %% [markdown]
 # ## 1 · The purpose and the columns (3')
 #
-# The purpose, as agreed with the director of the unit:
+# Term 1 ended on 29 October 2026, and the unit cuts the extract on 1 November. The purpose, as
+# agreed with the director of the unit:
 
 # %%
 PURPOSE = ("Evaluate whether the referral rule's referrals in term 1 of 2026-27 reached the students who ended the term "
