@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Practice in Analytical Work"
 code: "DS-207"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "capstone"
 day: 4
 language: "en"

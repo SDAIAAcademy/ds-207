@@ -6,7 +6,7 @@
     "code": "DS-207",
     "title": "Responsible Data Practice in Analytical Work",
     "lang": "en",
-    "version": "2027.5.0"
+    "version": "2027.6.0"
   },
   "questions": [
     {
@@ -492,7 +492,7 @@
     {
       "id": "q-rights-01",
       "type": "single",
-      "prompt": "A verified student asks the unit for a copy of their data. The student entered through the bridging year and was referred because attendance was below 75%. The unit's inventory:\nExtract: all 18,000 students; code of project A; held by the unit;\nWorklist: 2,040 referred students; student number; advising office;\nExport: 688 students with attendance below 75%; code of project A; analyst's laptop;\nBridging file: 2,166 bridging-year students; code of project B; bridging office.\nWhich files must the answer cover?",
+      "prompt": "A verified student asks the unit for a copy of their data. The student entered through the bridging year and was referred because attendance was below 75%. The unit's inventory:\nExtract: all 18,000 students; code of project A; held by the unit;\nWorklist: 2,040 referred students; student number; advising office;\nExport: 688 students with attendance below 75%; code of project A; the unit's shared drive;\nBridging file: 2,166 bridging-year students; code of project B; bridging office.\nWhich files must the answer cover?",
       "options": [
         "Only the worklist, because it is the one file that carries the student number",
         "The worklist and the extract, found through the key holder's code for project A",

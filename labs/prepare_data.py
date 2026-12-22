@@ -17,6 +17,7 @@ import hmac
 import json
 import math
 import random
+from datetime import date, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -24,6 +25,10 @@ DATA = HERE / "data"
 CAP = HERE / "capstone"
 SEED = 207
 TERM = "2026-27 term 1"
+# The calendar of the case: the rule refers students from 27 September to 8 October 2026, the worklist goes out from
+# 11 October, term 1 ends on 29 October, the extract with the term's results is cut on 1 November, and the evaluation
+# report is approved on 10 December.
+RULE_RUNS_FROM = date(2026, 9, 27)
 PROJECT_KEY = "referral-evaluation-2026-t1-lab-key"
 
 COLLEGES = {
@@ -142,7 +147,7 @@ def make_students(rng: random.Random) -> tuple[list[dict], list[dict]]:
                 "attendance_rate": f"{recorded_att:.3f}", "midterm_gpa": "" if midterm_missing else f"{midterm:.2f}",
                 "lms_logins": max(0, int(rng.gauss(46 - 9 * u, 9))),
                 "rule_referred": "yes" if referred else "no",
-                "referral_date": f"2026-10-{rng.randint(18, 29):02d}" if referred else "",
+                "referral_date": str(RULE_RUNS_FROM + timedelta(days=rng.randint(0, 11))) if referred else "",
                 "term_gpa": f"{term_gpa:.2f}", "term_outcome": "struggled" if struggled else "ok", "advisor_note": "",
             })
             truth.append({"student_id": sid, "true_attendance": true_att})
@@ -757,7 +762,7 @@ def make_day1_rights(rows: list[dict], rng: random.Random) -> dict:
              "disclosed_to": "", "disclosed_on": ""},
             {"file": "d1_worklist.csv", "identifier": "student_id", "project": "", "held_by": "the advising office",
              "disclosed_to": "the advising office", "disclosed_on": "weekly in October 2026"},
-            {"file": "d1_low_attendance_export.csv", "identifier": "pid", "project": "referral-evaluation", "held_by": "the analyst's laptop",
+            {"file": "d1_low_attendance_export.csv", "identifier": "pid", "project": "referral-evaluation", "held_by": "the unit (unit drive)",
              "disclosed_to": "", "disclosed_on": ""},
             {"file": "d1_bridging_share.csv", "identifier": "pid_b", "project": "bridging-review", "held_by": "the bridging programme office",
              "disclosed_to": "the bridging programme office", "disclosed_on": "2026-11-04"},
@@ -832,15 +837,15 @@ def make_day1_survey(rows: list[dict], rng: random.Random) -> dict:
 
 DAY1_COPIES = [
     # copy, description, place, holds, made for, made on, basis
-    ("C01", "Analysis extract", "unit drive, referral_eval/data/analysis_extract.csv", "pseudonymised rows", "the evaluation", "2026-10-06", "the university's support duties (privacy notice)"),
-    ("C02", "Low-attendance export", "unit drive, referral_eval/exports/low_attendance.csv", "pseudonymised rows", "the evaluation", "2026-10-14", "the university's support duties (privacy notice)"),
+    ("C01", "Analysis extract", "unit drive, referral_eval/data/analysis_extract.csv", "pseudonymised rows", "the evaluation", "2026-11-01", "the university's support duties (privacy notice)"),
+    ("C02", "Low-attendance export", "unit drive, referral_eval/exports/low_attendance.csv", "pseudonymised rows", "the evaluation", "2026-11-02", "the university's support duties (privacy notice)"),
     ("C03", "Evaluation notebook with printed rows", "unit drive, referral_eval/notebooks/referral_eval.ipynb", "pseudonymised rows", "the evaluation", "2026-11-28", "the university's support duties (privacy notice)"),
     ("C04", "Draft disability table with small cells", "mailboxes of the analyst and the reviewer", "small-cell draft", "the evaluation", "2026-11-20", "the university's support duties (privacy notice)"),
     ("C05", "Advisor worklist from the referral rule, term 1", "advising system", "identified rows", "advising students", "2026-10-11", "advising duty; the university's records schedule"),
     ("C06", "Bridging-year rows", "bridging programme office", "pseudonymised rows", "the evaluation, disclosed", "2026-11-04", "the university's support duties (privacy notice)"),
     ("C07", "Engineering tutoring list", "engineering tutoring programme", "identified rows", "the evaluation's tutoring pilot, disclosed", "2026-11-03", "the university's support duties (privacy notice)"),
     ("C08", "Request log of the unit", "unit drive, referral_eval/logs/request_log.csv", "identified rows", "records of requests", "2026-11-16", "duty to record requests (Implementing Regulation Art. 3)"),
-    ("C09", "Minimisation log", "unit drive, referral_eval/logs/minimisation_log.csv", "no student data", "the evaluation", "2026-10-06", "none needed: no personal data"),
+    ("C09", "Minimisation log", "unit drive, referral_eval/logs/minimisation_log.csv", "no student data", "the evaluation", "2026-11-01", "none needed: no personal data"),
     ("C10", "Released table: referral rate by college", "university website", "checked aggregates", "release", "2026-12-10", "release policy: checked aggregates"),
     ("C11", "Evaluation report, approved", "unit drive, referral_eval/report/referral_evaluation_report.md", "checked aggregates", "release", "2026-12-10", "release policy: checked aggregates"),
     ("C12", "Nightly backup of the unit drive", "IT backup service", "backup of C01, C02, C03, C08, C09, C11", "backup", "nightly", "copies of the files it holds"),
@@ -861,20 +866,20 @@ DAY1_RULES = {
 DAY1_FOLDER = [
     # path, kind, modified, header (tabular files), printed rows (notebooks)
     ("referral_eval/README.md", "md", "2026-10-03", "", 0),
-    ("referral_eval/code/clean.py", "py", "2026-10-08", "", 0),
-    ("referral_eval/code/rates.py", "py", "2026-10-21", "", 0),
-    ("referral_eval/data/analysis_extract.csv", "csv", "2026-10-06", "pid,college,level_year,admission_route,attendance_rate,midterm_gpa,rule_referred,term_outcome", 0),
+    ("referral_eval/code/clean.py", "py", "2026-11-02", "", 0),
+    ("referral_eval/code/rates.py", "py", "2026-11-05", "", 0),
+    ("referral_eval/data/analysis_extract.csv", "csv", "2026-11-01", "pid,college,level_year,admission_route,attendance_rate,midterm_gpa,rule_referred,term_outcome", 0),
     ("referral_eval/exports/extract_final_v2.csv", "csv", "2026-11-18", "pid,college,level_year,admission_route,attendance_rate,midterm_gpa,rule_referred,term_outcome", 0),
-    ("referral_eval/exports/low_attendance.csv", "csv", "2026-10-14", "pid,college,attendance_rate", 0),
+    ("referral_eval/exports/low_attendance.csv", "csv", "2026-11-02", "pid,college,attendance_rate", 0),
     ("referral_eval/figures/referral_by_college.png", "png", "2026-11-25", "", 0),
-    ("referral_eval/logs/minimisation_log.csv", "csv", "2026-10-06", "field,decision,reason", 0),
+    ("referral_eval/logs/minimisation_log.csv", "csv", "2026-11-01", "field,decision,reason", 0),
     ("referral_eval/logs/request_log.csv", "csv", "2026-11-19", "request,received,student_id,kind,deadline,status", 0),
     ("referral_eval/notebooks/referral_eval.ipynb", "ipynb", "2026-11-28", "", 20),
-    ("referral_eval/notebooks/scratch_checks.ipynb", "ipynb", "2026-10-30", "", 15),
+    ("referral_eval/notebooks/scratch_checks.ipynb", "ipynb", "2026-11-08", "", 15),
     ("referral_eval/notebooks/plots.ipynb", "ipynb", "2026-11-25", "", 0),
     ("referral_eval/release/referral_rate_by_college.csv", "csv", "2026-12-10", "college,students,referred,referral_rate", 0),
     ("referral_eval/report/referral_evaluation_report.md", "md", "2026-12-10", "", 0),
-    ("referral_eval/scratch/merge_debug.csv", "csv", "2026-10-07", "student_id,pid,attendance_rate", 0),
+    ("referral_eval/scratch/merge_debug.csv", "csv", "2026-11-01", "student_id,pid,attendance_rate", 0),
     ("Downloads/worklist_week42.csv", "csv", "2026-10-16", "student_id,college,level_year,reason,attendance_rate,midterm_gpa,referral_date,advisor,remark", 0),
 ]
 

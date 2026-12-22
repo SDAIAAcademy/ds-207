@@ -1,7 +1,7 @@
 ---
 course: "Responsible Data Practice in Analytical Work"
 code: "DS-207"
-version: "2027.5.0"
+version: "2027.6.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -250,7 +250,7 @@ Course map: Day 1 of 3, session 2 of 4
 | --- | --- | --- |
 | Analysis extract | project code | the unit |
 | Advisor worklist | student number | advising office |
-| Low-attendance export | project code | analyst's laptop |
+| Low-attendance export | project code | the unit (drive) |
 | Bridging-year rows | another project's code | bridging programme office |
 | Engineering tutoring list | student number | tutoring programme |
 
